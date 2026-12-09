@@ -1,0 +1,1159 @@
+{
+  "benchmark_design": "3-Way Strictly Unseen Benchmark (Stock vs Opt V1 vs Opt V2) on COCO val2017 + CUB-200 official test + FGVC-Aircraft official images_test.txt (3,333 held-out) + Imagenette2-320 val. Bit-exact 0-LSB NeuPro-S forward + official ELF#2 XM6 Cv_Table & ClassEffectiveTh post-processing.",
+  "hardware_audits_v2": {
+    "animal": {
+      "role": "animal",
+      "file": "QDATA_ANI_V2.BIN",
+      "exact_bytes": 1083248,
+      "expected_bytes": 1083248,
+      "size_ok": true,
+      "sha256": "1be1ce6e46203a1cbd9b422a4f4c695a121553b01034874aa1ba5b5b9431e82d",
+      "crc32": "0xb6f4560e",
+      "roundtrip_0diff": true,
+      "pre14_all_zero": true,
+      "pre14_values": [
+        0,
+        0,
+        0
+      ],
+      "s2_zero_tap_violations": 0,
+      "illegal_header_or_graph_diffs": 0,
+      "param_bytes_modified": 559916,
+      "oracle_verify_images": 32,
+      "oracle_total_elements": 460800,
+      "oracle_bit_diffs": 0,
+      "oracle_max_lsb_err": 0,
+      "verify_set_wraps": 0,
+      "z8m1_file": "QDATA_ANI_V2_Z8M1.BIN",
+      "z8m1_bytes": 1083312,
+      "z8m1_sha256": "02b492eb66620104c8fcd3975e86d9356db49991c18795ce7fdff0bfbf0a132e",
+      "z8m1_crc32": "0xa3813066"
+    },
+    "vehicle": {
+      "role": "vehicle",
+      "file": "QDATA_VEH_V2.BIN",
+      "exact_bytes": 1042864,
+      "expected_bytes": 1042864,
+      "size_ok": true,
+      "sha256": "70e33d0ffe4d7abf89d7da9423f60b15fd84b1ad54a0674fcb9145ac267f9f0e",
+      "crc32": "0xfd11e614",
+      "roundtrip_0diff": true,
+      "pre14_all_zero": true,
+      "pre14_values": [
+        0,
+        0,
+        0
+      ],
+      "s2_zero_tap_violations": 0,
+      "illegal_header_or_graph_diffs": 0,
+      "param_bytes_modified": 551477,
+      "oracle_verify_images": 32,
+      "oracle_total_elements": 399360,
+      "oracle_bit_diffs": 0,
+      "oracle_max_lsb_err": 0,
+      "verify_set_wraps": 0,
+      "z8m1_file": "QDATA_VEH_V2_Z8M1.BIN",
+      "z8m1_bytes": 1042928,
+      "z8m1_sha256": "34d3206dff4aa136bbc38daea3a7d63d04cf125057dfc185b783f14ab4eb0122",
+      "z8m1_crc32": "0xb6e98158"
+    }
+  },
+  "original_route_b_3way": {
+    "animal": {
+      "stock": {
+        "total_evals": 1400,
+        "total_wraps": 4444,
+        "suites": {
+          "standard_clean": {
+            "n_images": 500,
+            "tp": 265,
+            "fp": 64,
+            "fn": 591,
+            "precision_pct": 80.55,
+            "recall_pct": 30.96,
+            "f1_pct": 44.73,
+            "image_detect_rate_pct": 61.0,
+            "subpart_dets": 395,
+            "wraps": 2234,
+            "cub_bird_head_recall_pct": 66.33,
+            "cub_bird_eye_recall_pct": 54.33
+          },
+          "small_target_lt64": {
+            "n_images": 150,
+            "tp": 15,
+            "fp": 26,
+            "fn": 178,
+            "precision_pct": 36.59,
+            "recall_pct": 7.77,
+            "f1_pct": 12.82,
+            "image_detect_rate_pct": 14.0,
+            "subpart_dets": 26,
+            "wraps": 76
+          },
+          "low_light_high_iso": {
+            "n_images": 150,
+            "tp": 1,
+            "fp": 0,
+            "fn": 280,
+            "precision_pct": 100.0,
+            "recall_pct": 0.36,
+            "f1_pct": 0.71,
+            "image_detect_rate_pct": 0.67,
+            "subpart_dets": 0,
+            "wraps": 0,
+            "cub_bird_head_recall_pct": 0.0,
+            "cub_bird_eye_recall_pct": 0.0
+          },
+          "defocus_motion_blur": {
+            "n_images": 150,
+            "tp": 46,
+            "fp": 12,
+            "fn": 235,
+            "precision_pct": 79.31,
+            "recall_pct": 16.37,
+            "f1_pct": 27.14,
+            "image_detect_rate_pct": 39.33,
+            "subpart_dets": 46,
+            "wraps": 12,
+            "cub_bird_head_recall_pct": 28.07,
+            "cub_bird_eye_recall_pct": 17.74
+          },
+          "cluttered_occluded": {
+            "n_images": 150,
+            "tp": 58,
+            "fp": 28,
+            "fn": 223,
+            "precision_pct": 67.44,
+            "recall_pct": 20.64,
+            "f1_pct": 31.61,
+            "image_detect_rate_pct": 47.33,
+            "subpart_dets": 72,
+            "wraps": 428,
+            "cub_bird_head_recall_pct": 45.61,
+            "cub_bird_eye_recall_pct": 32.26
+          },
+          "non_target_negatives": {
+            "n_images": 300,
+            "total_fp_boxes": 41,
+            "fp_per_img": 0.1367,
+            "zero_fp_frame_rate_pct": 87.33,
+            "wraps": 1694
+          }
+        }
+      },
+      "v1": {
+        "total_evals": 1400,
+        "total_wraps": 0,
+        "suites": {
+          "standard_clean": {
+            "n_images": 500,
+            "tp": 333,
+            "fp": 52,
+            "fn": 523,
+            "precision_pct": 86.49,
+            "recall_pct": 38.9,
+            "f1_pct": 53.67,
+            "image_detect_rate_pct": 70.6,
+            "subpart_dets": 637,
+            "wraps": 0,
+            "cub_bird_head_recall_pct": 72.36,
+            "cub_bird_eye_recall_pct": 81.25
+          },
+          "small_target_lt64": {
+            "n_images": 150,
+            "tp": 59,
+            "fp": 14,
+            "fn": 134,
+            "precision_pct": 80.82,
+            "recall_pct": 30.57,
+            "f1_pct": 44.36,
+            "image_detect_rate_pct": 42.67,
+            "subpart_dets": 38,
+            "wraps": 0
+          },
+          "low_light_high_iso": {
+            "n_images": 150,
+            "tp": 31,
+            "fp": 1,
+            "fn": 250,
+            "precision_pct": 96.88,
+            "recall_pct": 11.03,
+            "f1_pct": 19.81,
+            "image_detect_rate_pct": 28.67,
+            "subpart_dets": 52,
+            "wraps": 0,
+            "cub_bird_head_recall_pct": 14.04,
+            "cub_bird_eye_recall_pct": 27.42
+          },
+          "defocus_motion_blur": {
+            "n_images": 150,
+            "tp": 81,
+            "fp": 11,
+            "fn": 200,
+            "precision_pct": 88.04,
+            "recall_pct": 28.83,
+            "f1_pct": 43.43,
+            "image_detect_rate_pct": 66.0,
+            "subpart_dets": 120,
+            "wraps": 0,
+            "cub_bird_head_recall_pct": 43.86,
+            "cub_bird_eye_recall_pct": 61.29
+          },
+          "cluttered_occluded": {
+            "n_images": 150,
+            "tp": 84,
+            "fp": 21,
+            "fn": 197,
+            "precision_pct": 80.0,
+            "recall_pct": 29.89,
+            "f1_pct": 43.52,
+            "image_detect_rate_pct": 61.33,
+            "subpart_dets": 149,
+            "wraps": 0,
+            "cub_bird_head_recall_pct": 49.12,
+            "cub_bird_eye_recall_pct": 59.68
+          },
+          "non_target_negatives": {
+            "n_images": 300,
+            "total_fp_boxes": 17,
+            "fp_per_img": 0.0567,
+            "zero_fp_frame_rate_pct": 95.0,
+            "wraps": 0
+          }
+        }
+      },
+      "v2": {
+        "total_evals": 1400,
+        "total_wraps": 0,
+        "suites": {
+          "standard_clean": {
+            "n_images": 500,
+            "tp": 341,
+            "fp": 42,
+            "fn": 515,
+            "precision_pct": 89.03,
+            "recall_pct": 39.84,
+            "f1_pct": 55.04,
+            "image_detect_rate_pct": 71.6,
+            "subpart_dets": 650,
+            "wraps": 0,
+            "cub_bird_head_recall_pct": 70.35,
+            "cub_bird_eye_recall_pct": 82.21
+          },
+          "small_target_lt64": {
+            "n_images": 150,
+            "tp": 49,
+            "fp": 15,
+            "fn": 144,
+            "precision_pct": 76.56,
+            "recall_pct": 25.39,
+            "f1_pct": 38.13,
+            "image_detect_rate_pct": 35.33,
+            "subpart_dets": 29,
+            "wraps": 0
+          },
+          "low_light_high_iso": {
+            "n_images": 150,
+            "tp": 33,
+            "fp": 4,
+            "fn": 248,
+            "precision_pct": 89.19,
+            "recall_pct": 11.74,
+            "f1_pct": 20.75,
+            "image_detect_rate_pct": 34.67,
+            "subpart_dets": 67,
+            "wraps": 0,
+            "cub_bird_head_recall_pct": 17.54,
+            "cub_bird_eye_recall_pct": 35.48
+          },
+          "defocus_motion_blur": {
+            "n_images": 150,
+            "tp": 84,
+            "fp": 8,
+            "fn": 197,
+            "precision_pct": 91.3,
+            "recall_pct": 29.89,
+            "f1_pct": 45.04,
+            "image_detect_rate_pct": 66.0,
+            "subpart_dets": 131,
+            "wraps": 0,
+            "cub_bird_head_recall_pct": 45.61,
+            "cub_bird_eye_recall_pct": 62.9
+          },
+          "cluttered_occluded": {
+            "n_images": 150,
+            "tp": 86,
+            "fp": 13,
+            "fn": 195,
+            "precision_pct": 86.87,
+            "recall_pct": 30.6,
+            "f1_pct": 45.26,
+            "image_detect_rate_pct": 63.33,
+            "subpart_dets": 153,
+            "wraps": 0,
+            "cub_bird_head_recall_pct": 45.61,
+            "cub_bird_eye_recall_pct": 62.9
+          },
+          "non_target_negatives": {
+            "n_images": 300,
+            "total_fp_boxes": 10,
+            "fp_per_img": 0.0333,
+            "zero_fp_frame_rate_pct": 97.33,
+            "wraps": 0
+          }
+        }
+      }
+    },
+    "vehicle": {
+      "stock": {
+        "total_evals": 1349,
+        "total_wraps": 2529,
+        "suites": {
+          "standard_clean": {
+            "n_images": 449,
+            "tp": 125,
+            "fp": 12,
+            "fn": 1055,
+            "precision_pct": 91.24,
+            "recall_pct": 10.59,
+            "f1_pct": 18.98,
+            "image_detect_rate_pct": 35.63,
+            "subpart_dets": 76,
+            "wraps": 1454
+          },
+          "small_target_lt64": {
+            "n_images": 150,
+            "tp": 2,
+            "fp": 0,
+            "fn": 229,
+            "precision_pct": 100.0,
+            "recall_pct": 0.87,
+            "f1_pct": 1.72,
+            "image_detect_rate_pct": 1.33,
+            "subpart_dets": 1,
+            "wraps": 188
+          },
+          "low_light_high_iso": {
+            "n_images": 150,
+            "tp": 1,
+            "fp": 0,
+            "fn": 417,
+            "precision_pct": 100.0,
+            "recall_pct": 0.24,
+            "f1_pct": 0.48,
+            "image_detect_rate_pct": 1.33,
+            "subpart_dets": 1,
+            "wraps": 8
+          },
+          "defocus_motion_blur": {
+            "n_images": 150,
+            "tp": 17,
+            "fp": 0,
+            "fn": 401,
+            "precision_pct": 100.0,
+            "recall_pct": 4.07,
+            "f1_pct": 7.82,
+            "image_detect_rate_pct": 26.0,
+            "subpart_dets": 29,
+            "wraps": 106
+          },
+          "cluttered_occluded": {
+            "n_images": 150,
+            "tp": 27,
+            "fp": 4,
+            "fn": 391,
+            "precision_pct": 87.1,
+            "recall_pct": 6.46,
+            "f1_pct": 12.03,
+            "image_detect_rate_pct": 23.33,
+            "subpart_dets": 19,
+            "wraps": 288
+          },
+          "non_target_negatives": {
+            "n_images": 300,
+            "total_fp_boxes": 10,
+            "fp_per_img": 0.0333,
+            "zero_fp_frame_rate_pct": 96.67,
+            "wraps": 485
+          }
+        }
+      },
+      "v1": {
+        "total_evals": 1349,
+        "total_wraps": 0,
+        "suites": {
+          "standard_clean": {
+            "n_images": 449,
+            "tp": 267,
+            "fp": 95,
+            "fn": 913,
+            "precision_pct": 73.76,
+            "recall_pct": 22.63,
+            "f1_pct": 34.63,
+            "image_detect_rate_pct": 59.91,
+            "subpart_dets": 124,
+            "wraps": 0
+          },
+          "small_target_lt64": {
+            "n_images": 150,
+            "tp": 38,
+            "fp": 5,
+            "fn": 193,
+            "precision_pct": 88.37,
+            "recall_pct": 16.45,
+            "f1_pct": 27.74,
+            "image_detect_rate_pct": 26.67,
+            "subpart_dets": 3,
+            "wraps": 0
+          },
+          "low_light_high_iso": {
+            "n_images": 150,
+            "tp": 46,
+            "fp": 14,
+            "fn": 372,
+            "precision_pct": 76.67,
+            "recall_pct": 11.0,
+            "f1_pct": 19.25,
+            "image_detect_rate_pct": 38.67,
+            "subpart_dets": 25,
+            "wraps": 0
+          },
+          "defocus_motion_blur": {
+            "n_images": 150,
+            "tp": 60,
+            "fp": 19,
+            "fn": 358,
+            "precision_pct": 75.95,
+            "recall_pct": 14.35,
+            "f1_pct": 24.14,
+            "image_detect_rate_pct": 46.0,
+            "subpart_dets": 39,
+            "wraps": 0
+          },
+          "cluttered_occluded": {
+            "n_images": 150,
+            "tp": 68,
+            "fp": 26,
+            "fn": 350,
+            "precision_pct": 72.34,
+            "recall_pct": 16.27,
+            "f1_pct": 26.56,
+            "image_detect_rate_pct": 45.33,
+            "subpart_dets": 35,
+            "wraps": 0
+          },
+          "non_target_negatives": {
+            "n_images": 300,
+            "total_fp_boxes": 14,
+            "fp_per_img": 0.0467,
+            "zero_fp_frame_rate_pct": 95.33,
+            "wraps": 0
+          }
+        }
+      },
+      "v2": {
+        "total_evals": 1349,
+        "total_wraps": 0,
+        "suites": {
+          "standard_clean": {
+            "n_images": 449,
+            "tp": 276,
+            "fp": 122,
+            "fn": 904,
+            "precision_pct": 69.35,
+            "recall_pct": 23.39,
+            "f1_pct": 34.98,
+            "image_detect_rate_pct": 58.13,
+            "subpart_dets": 100,
+            "wraps": 0
+          },
+          "small_target_lt64": {
+            "n_images": 150,
+            "tp": 44,
+            "fp": 9,
+            "fn": 187,
+            "precision_pct": 83.02,
+            "recall_pct": 19.05,
+            "f1_pct": 30.99,
+            "image_detect_rate_pct": 32.0,
+            "subpart_dets": 6,
+            "wraps": 0
+          },
+          "low_light_high_iso": {
+            "n_images": 150,
+            "tp": 64,
+            "fp": 32,
+            "fn": 354,
+            "precision_pct": 66.67,
+            "recall_pct": 15.31,
+            "f1_pct": 24.9,
+            "image_detect_rate_pct": 46.0,
+            "subpart_dets": 24,
+            "wraps": 0
+          },
+          "defocus_motion_blur": {
+            "n_images": 150,
+            "tp": 81,
+            "fp": 22,
+            "fn": 337,
+            "precision_pct": 78.64,
+            "recall_pct": 19.38,
+            "f1_pct": 31.09,
+            "image_detect_rate_pct": 52.67,
+            "subpart_dets": 38,
+            "wraps": 0
+          },
+          "cluttered_occluded": {
+            "n_images": 150,
+            "tp": 73,
+            "fp": 40,
+            "fn": 345,
+            "precision_pct": 64.6,
+            "recall_pct": 17.46,
+            "f1_pct": 27.5,
+            "image_detect_rate_pct": 44.0,
+            "subpart_dets": 27,
+            "wraps": 0
+          },
+          "non_target_negatives": {
+            "n_images": 300,
+            "total_fp_boxes": 23,
+            "fp_per_img": 0.0767,
+            "zero_fp_frame_rate_pct": 93.0,
+            "wraps": 0
+          }
+        }
+      }
+    }
+  },
+  "auto_airplane_vehicle_3way": {
+    "coco_val_airplanes_all": {
+      "stock": {
+        "n_images": 97,
+        "n_gt_boxes": 142,
+        "tp": 31,
+        "fp": 4,
+        "fn": 111,
+        "precision_pct": 88.57,
+        "recall_pct": 21.83,
+        "f1_pct": 35.03,
+        "img_body_hit_pct": 31.96,
+        "img_any_plane_hit_pct": 37.11,
+        "cls6_nose_dets": 13,
+        "cls7_cockpit_dets": 1,
+        "img_with_subpart_pct": 14.43,
+        "pure_plane_imgs": 74,
+        "car_cls0_fp_boxes": 0,
+        "car_cls0_fp_imgs": 0,
+        "car_cls0_fp_rate_pct": 0.0,
+        "cls_counts": {
+          "0": 5,
+          "1": 1,
+          "3": 35,
+          "5": 1,
+          "6": 13,
+          "7": 1
+        },
+        "wraps": 168,
+        "small_lt64_gt": 37,
+        "small_lt64_tp": 2,
+        "small_lt64_recall_pct": 5.41
+      },
+      "v1": {
+        "n_images": 97,
+        "n_gt_boxes": 142,
+        "tp": 51,
+        "fp": 3,
+        "fn": 91,
+        "precision_pct": 94.44,
+        "recall_pct": 35.92,
+        "f1_pct": 52.04,
+        "img_body_hit_pct": 49.48,
+        "img_any_plane_hit_pct": 61.86,
+        "cls6_nose_dets": 42,
+        "cls7_cockpit_dets": 8,
+        "img_with_subpart_pct": 35.05,
+        "pure_plane_imgs": 74,
+        "car_cls0_fp_boxes": 6,
+        "car_cls0_fp_imgs": 3,
+        "car_cls0_fp_rate_pct": 4.05,
+        "cls_counts": {
+          "0": 22,
+          "1": 2,
+          "3": 54,
+          "5": 1,
+          "6": 42,
+          "7": 8
+        },
+        "wraps": 0,
+        "small_lt64_gt": 37,
+        "small_lt64_tp": 6,
+        "small_lt64_recall_pct": 16.22
+      },
+      "v2": {
+        "n_images": 97,
+        "n_gt_boxes": 142,
+        "tp": 56,
+        "fp": 4,
+        "fn": 86,
+        "precision_pct": 93.33,
+        "recall_pct": 39.44,
+        "f1_pct": 55.45,
+        "img_body_hit_pct": 56.7,
+        "img_any_plane_hit_pct": 65.98,
+        "cls6_nose_dets": 28,
+        "cls7_cockpit_dets": 12,
+        "img_with_subpart_pct": 32.99,
+        "pure_plane_imgs": 74,
+        "car_cls0_fp_boxes": 1,
+        "car_cls0_fp_imgs": 1,
+        "car_cls0_fp_rate_pct": 1.35,
+        "cls_counts": {
+          "0": 9,
+          "1": 8,
+          "3": 60,
+          "6": 28,
+          "7": 12
+        },
+        "wraps": 0,
+        "small_lt64_gt": 37,
+        "small_lt64_tp": 8,
+        "small_lt64_recall_pct": 21.62
+      }
+    },
+    "fgvc_test_clean": {
+      "stock": {
+        "n_images": 250,
+        "n_gt_boxes": 250,
+        "tp": 169,
+        "fp": 2,
+        "fn": 81,
+        "precision_pct": 98.83,
+        "recall_pct": 67.6,
+        "f1_pct": 80.29,
+        "img_body_hit_pct": 67.6,
+        "img_any_plane_hit_pct": 78.4,
+        "cls6_nose_dets": 164,
+        "cls7_cockpit_dets": 21,
+        "img_with_subpart_pct": 68.0,
+        "pure_plane_imgs": 250,
+        "car_cls0_fp_boxes": 4,
+        "car_cls0_fp_imgs": 4,
+        "car_cls0_fp_rate_pct": 1.6,
+        "cls_counts": {
+          "0": 4,
+          "3": 171,
+          "5": 1,
+          "6": 164,
+          "7": 21
+        },
+        "wraps": 1295
+      },
+      "v1": {
+        "n_images": 250,
+        "n_gt_boxes": 250,
+        "tp": 220,
+        "fp": 17,
+        "fn": 30,
+        "precision_pct": 92.83,
+        "recall_pct": 88.0,
+        "f1_pct": 90.35,
+        "img_body_hit_pct": 88.0,
+        "img_any_plane_hit_pct": 93.2,
+        "cls6_nose_dets": 383,
+        "cls7_cockpit_dets": 143,
+        "img_with_subpart_pct": 89.2,
+        "pure_plane_imgs": 250,
+        "car_cls0_fp_boxes": 19,
+        "car_cls0_fp_imgs": 13,
+        "car_cls0_fp_rate_pct": 5.2,
+        "cls_counts": {
+          "0": 19,
+          "1": 2,
+          "3": 237,
+          "6": 383,
+          "7": 143
+        },
+        "wraps": 0
+      },
+      "v2": {
+        "n_images": 250,
+        "n_gt_boxes": 250,
+        "tp": 231,
+        "fp": 7,
+        "fn": 19,
+        "precision_pct": 97.06,
+        "recall_pct": 92.4,
+        "f1_pct": 94.67,
+        "img_body_hit_pct": 92.4,
+        "img_any_plane_hit_pct": 94.4,
+        "cls6_nose_dets": 236,
+        "cls7_cockpit_dets": 152,
+        "img_with_subpart_pct": 91.2,
+        "pure_plane_imgs": 250,
+        "car_cls0_fp_boxes": 3,
+        "car_cls0_fp_imgs": 2,
+        "car_cls0_fp_rate_pct": 0.8,
+        "cls_counts": {
+          "0": 3,
+          "1": 4,
+          "3": 238,
+          "6": 236,
+          "7": 152
+        },
+        "wraps": 0
+      }
+    },
+    "fgvc_test_small_sky_lt64": {
+      "stock": {
+        "n_images": 200,
+        "n_gt_boxes": 200,
+        "tp": 14,
+        "fp": 1,
+        "fn": 186,
+        "precision_pct": 93.33,
+        "recall_pct": 7.0,
+        "f1_pct": 13.02,
+        "img_body_hit_pct": 7.0,
+        "img_any_plane_hit_pct": 7.0,
+        "cls6_nose_dets": 0,
+        "cls7_cockpit_dets": 0,
+        "img_with_subpart_pct": 0.0,
+        "pure_plane_imgs": 200,
+        "car_cls0_fp_boxes": 2,
+        "car_cls0_fp_imgs": 2,
+        "car_cls0_fp_rate_pct": 1.0,
+        "cls_counts": {
+          "0": 2,
+          "3": 15,
+          "5": 1
+        },
+        "wraps": 378,
+        "small_lt64_gt": 200,
+        "small_lt64_tp": 14,
+        "small_lt64_recall_pct": 7.0
+      },
+      "v1": {
+        "n_images": 200,
+        "n_gt_boxes": 200,
+        "tp": 96,
+        "fp": 0,
+        "fn": 104,
+        "precision_pct": 100.0,
+        "recall_pct": 48.0,
+        "f1_pct": 64.86,
+        "img_body_hit_pct": 48.0,
+        "img_any_plane_hit_pct": 48.0,
+        "cls6_nose_dets": 0,
+        "cls7_cockpit_dets": 0,
+        "img_with_subpart_pct": 0.0,
+        "pure_plane_imgs": 200,
+        "car_cls0_fp_boxes": 3,
+        "car_cls0_fp_imgs": 3,
+        "car_cls0_fp_rate_pct": 1.5,
+        "cls_counts": {
+          "0": 3,
+          "1": 3,
+          "3": 96
+        },
+        "wraps": 0,
+        "small_lt64_gt": 200,
+        "small_lt64_tp": 96,
+        "small_lt64_recall_pct": 48.0
+      },
+      "v2": {
+        "n_images": 200,
+        "n_gt_boxes": 200,
+        "tp": 113,
+        "fp": 0,
+        "fn": 87,
+        "precision_pct": 100.0,
+        "recall_pct": 56.5,
+        "f1_pct": 72.2,
+        "img_body_hit_pct": 56.5,
+        "img_any_plane_hit_pct": 56.5,
+        "cls6_nose_dets": 0,
+        "cls7_cockpit_dets": 0,
+        "img_with_subpart_pct": 0.0,
+        "pure_plane_imgs": 200,
+        "car_cls0_fp_boxes": 1,
+        "car_cls0_fp_imgs": 1,
+        "car_cls0_fp_rate_pct": 0.5,
+        "cls_counts": {
+          "0": 1,
+          "1": 3,
+          "3": 113
+        },
+        "wraps": 0,
+        "small_lt64_gt": 200,
+        "small_lt64_tp": 113,
+        "small_lt64_recall_pct": 56.5
+      }
+    },
+    "fgvc_test_lowlight_blur": {
+      "stock": {
+        "n_images": 150,
+        "n_gt_boxes": 150,
+        "tp": 48,
+        "fp": 0,
+        "fn": 102,
+        "precision_pct": 100.0,
+        "recall_pct": 32.0,
+        "f1_pct": 48.48,
+        "img_body_hit_pct": 32.0,
+        "img_any_plane_hit_pct": 34.67,
+        "cls6_nose_dets": 32,
+        "cls7_cockpit_dets": 3,
+        "img_with_subpart_pct": 21.33,
+        "pure_plane_imgs": 150,
+        "car_cls0_fp_boxes": 1,
+        "car_cls0_fp_imgs": 1,
+        "car_cls0_fp_rate_pct": 0.67,
+        "cls_counts": {
+          "0": 1,
+          "3": 48,
+          "6": 32,
+          "7": 3
+        },
+        "wraps": 120
+      },
+      "v1": {
+        "n_images": 150,
+        "n_gt_boxes": 150,
+        "tp": 115,
+        "fp": 5,
+        "fn": 35,
+        "precision_pct": 95.83,
+        "recall_pct": 76.67,
+        "f1_pct": 85.19,
+        "img_body_hit_pct": 76.67,
+        "img_any_plane_hit_pct": 84.67,
+        "cls6_nose_dets": 130,
+        "cls7_cockpit_dets": 37,
+        "img_with_subpart_pct": 66.0,
+        "pure_plane_imgs": 150,
+        "car_cls0_fp_boxes": 8,
+        "car_cls0_fp_imgs": 7,
+        "car_cls0_fp_rate_pct": 4.67,
+        "cls_counts": {
+          "0": 8,
+          "3": 120,
+          "6": 130,
+          "7": 37
+        },
+        "wraps": 0
+      },
+      "v2": {
+        "n_images": 150,
+        "n_gt_boxes": 150,
+        "tp": 134,
+        "fp": 0,
+        "fn": 16,
+        "precision_pct": 100.0,
+        "recall_pct": 89.33,
+        "f1_pct": 94.37,
+        "img_body_hit_pct": 89.33,
+        "img_any_plane_hit_pct": 94.67,
+        "cls6_nose_dets": 121,
+        "cls7_cockpit_dets": 58,
+        "img_with_subpart_pct": 80.67,
+        "pure_plane_imgs": 150,
+        "car_cls0_fp_boxes": 2,
+        "car_cls0_fp_imgs": 2,
+        "car_cls0_fp_rate_pct": 1.33,
+        "cls_counts": {
+          "0": 2,
+          "1": 2,
+          "3": 134,
+          "6": 121,
+          "7": 58
+        },
+        "wraps": 0
+      }
+    }
+  },
+  "cross_class_animal_airplane_fp_3way": {
+    "coco_val_airplanes_all": {
+      "stock": {
+        "n_images": 97,
+        "total_fp_boxes": 14,
+        "bird_fp_boxes": 12,
+        "mammal_fp_boxes": 2,
+        "fp_per_img": 0.1443,
+        "any_fp_frame_rate_pct": 13.4,
+        "bird_hijack_frame_rate_pct": 12.37,
+        "zero_fp_clean_rate_pct": 86.6,
+        "wraps": 172
+      },
+      "v1": {
+        "n_images": 97,
+        "total_fp_boxes": 11,
+        "bird_fp_boxes": 7,
+        "mammal_fp_boxes": 4,
+        "fp_per_img": 0.1134,
+        "any_fp_frame_rate_pct": 11.34,
+        "bird_hijack_frame_rate_pct": 7.22,
+        "zero_fp_clean_rate_pct": 88.66,
+        "wraps": 0
+      },
+      "v2": {
+        "n_images": 97,
+        "total_fp_boxes": 5,
+        "bird_fp_boxes": 4,
+        "mammal_fp_boxes": 1,
+        "fp_per_img": 0.0515,
+        "any_fp_frame_rate_pct": 5.15,
+        "bird_hijack_frame_rate_pct": 4.12,
+        "zero_fp_clean_rate_pct": 94.85,
+        "wraps": 0
+      }
+    },
+    "fgvc_test_clean": {
+      "stock": {
+        "n_images": 200,
+        "total_fp_boxes": 13,
+        "bird_fp_boxes": 9,
+        "mammal_fp_boxes": 4,
+        "fp_per_img": 0.065,
+        "any_fp_frame_rate_pct": 5.5,
+        "bird_hijack_frame_rate_pct": 3.5,
+        "zero_fp_clean_rate_pct": 94.5,
+        "wraps": 697
+      },
+      "v1": {
+        "n_images": 200,
+        "total_fp_boxes": 20,
+        "bird_fp_boxes": 6,
+        "mammal_fp_boxes": 14,
+        "fp_per_img": 0.1,
+        "any_fp_frame_rate_pct": 8.0,
+        "bird_hijack_frame_rate_pct": 3.0,
+        "zero_fp_clean_rate_pct": 92.0,
+        "wraps": 0
+      },
+      "v2": {
+        "n_images": 200,
+        "total_fp_boxes": 3,
+        "bird_fp_boxes": 2,
+        "mammal_fp_boxes": 1,
+        "fp_per_img": 0.015,
+        "any_fp_frame_rate_pct": 1.5,
+        "bird_hijack_frame_rate_pct": 1.0,
+        "zero_fp_clean_rate_pct": 98.5,
+        "wraps": 0
+      }
+    },
+    "fgvc_test_small_sky_lt64": {
+      "stock": {
+        "n_images": 200,
+        "total_fp_boxes": 49,
+        "bird_fp_boxes": 44,
+        "mammal_fp_boxes": 5,
+        "fp_per_img": 0.245,
+        "any_fp_frame_rate_pct": 24.0,
+        "bird_hijack_frame_rate_pct": 21.5,
+        "zero_fp_clean_rate_pct": 76.0,
+        "wraps": 1350
+      },
+      "v1": {
+        "n_images": 200,
+        "total_fp_boxes": 67,
+        "bird_fp_boxes": 62,
+        "mammal_fp_boxes": 5,
+        "fp_per_img": 0.335,
+        "any_fp_frame_rate_pct": 32.5,
+        "bird_hijack_frame_rate_pct": 31.0,
+        "zero_fp_clean_rate_pct": 67.5,
+        "wraps": 0
+      },
+      "v2": {
+        "n_images": 200,
+        "total_fp_boxes": 12,
+        "bird_fp_boxes": 8,
+        "mammal_fp_boxes": 4,
+        "fp_per_img": 0.06,
+        "any_fp_frame_rate_pct": 5.5,
+        "bird_hijack_frame_rate_pct": 4.0,
+        "zero_fp_clean_rate_pct": 94.5,
+        "wraps": 0
+      }
+    },
+    "combined_497": {
+      "stock": {
+        "n_images": 497,
+        "total_fp_boxes": 76,
+        "bird_fp_boxes": 65,
+        "mammal_fp_boxes": 11,
+        "fp_per_img": 0.1529,
+        "any_fp_frame_rate_pct": 14.49,
+        "bird_hijack_frame_rate_pct": 12.47,
+        "zero_fp_clean_rate_pct": 85.51,
+        "wraps": 0
+      },
+      "v1": {
+        "n_images": 497,
+        "total_fp_boxes": 98,
+        "bird_fp_boxes": 75,
+        "mammal_fp_boxes": 23,
+        "fp_per_img": 0.1972,
+        "any_fp_frame_rate_pct": 18.51,
+        "bird_hijack_frame_rate_pct": 15.09,
+        "zero_fp_clean_rate_pct": 81.49,
+        "wraps": 0
+      },
+      "v2": {
+        "n_images": 497,
+        "total_fp_boxes": 20,
+        "bird_fp_boxes": 14,
+        "mammal_fp_boxes": 6,
+        "fp_per_img": 0.0402,
+        "any_fp_frame_rate_pct": 3.82,
+        "bird_hijack_frame_rate_pct": 2.82,
+        "zero_fp_clean_rate_pct": 96.18,
+        "wraps": 0
+      }
+    }
+  },
+  "auto_mode_joint_arbitration_3way": {
+    "coco_val_airplanes_all": {
+      "stock": {
+        "n_images": 97,
+        "true_auto_airplane_lock_cnt": 33,
+        "true_auto_airplane_lock_pct": 34.02,
+        "hijacked_by_animal_bird_cnt": 13,
+        "hijacked_by_animal_bird_pct": 13.4,
+        "hijacked_by_car_cls0_cnt": 0,
+        "hijacked_by_car_cls0_pct": 0.0,
+        "missed_cnt": 51,
+        "missed_pct": 52.58
+      },
+      "v1": {
+        "n_images": 97,
+        "true_auto_airplane_lock_cnt": 54,
+        "true_auto_airplane_lock_pct": 55.67,
+        "hijacked_by_animal_bird_cnt": 11,
+        "hijacked_by_animal_bird_pct": 11.34,
+        "hijacked_by_car_cls0_cnt": 0,
+        "hijacked_by_car_cls0_pct": 0.0,
+        "missed_cnt": 32,
+        "missed_pct": 32.99
+      },
+      "v2": {
+        "n_images": 97,
+        "true_auto_airplane_lock_cnt": 61,
+        "true_auto_airplane_lock_pct": 62.89,
+        "hijacked_by_animal_bird_cnt": 5,
+        "hijacked_by_animal_bird_pct": 5.15,
+        "hijacked_by_car_cls0_cnt": 0,
+        "hijacked_by_car_cls0_pct": 0.0,
+        "missed_cnt": 31,
+        "missed_pct": 31.96
+      }
+    },
+    "fgvc_test_clean": {
+      "stock": {
+        "n_images": 200,
+        "true_auto_airplane_lock_cnt": 152,
+        "true_auto_airplane_lock_pct": 76.0,
+        "hijacked_by_animal_bird_cnt": 11,
+        "hijacked_by_animal_bird_pct": 5.5,
+        "hijacked_by_car_cls0_cnt": 1,
+        "hijacked_by_car_cls0_pct": 0.5,
+        "missed_cnt": 36,
+        "missed_pct": 18.0
+      },
+      "v1": {
+        "n_images": 200,
+        "true_auto_airplane_lock_cnt": 170,
+        "true_auto_airplane_lock_pct": 85.0,
+        "hijacked_by_animal_bird_cnt": 16,
+        "hijacked_by_animal_bird_pct": 8.0,
+        "hijacked_by_car_cls0_cnt": 0,
+        "hijacked_by_car_cls0_pct": 0.0,
+        "missed_cnt": 14,
+        "missed_pct": 7.0
+      },
+      "v2": {
+        "n_images": 200,
+        "true_auto_airplane_lock_cnt": 186,
+        "true_auto_airplane_lock_pct": 93.0,
+        "hijacked_by_animal_bird_cnt": 3,
+        "hijacked_by_animal_bird_pct": 1.5,
+        "hijacked_by_car_cls0_cnt": 0,
+        "hijacked_by_car_cls0_pct": 0.0,
+        "missed_cnt": 11,
+        "missed_pct": 5.5
+      }
+    },
+    "fgvc_test_small_sky_lt64": {
+      "stock": {
+        "n_images": 200,
+        "true_auto_airplane_lock_cnt": 8,
+        "true_auto_airplane_lock_pct": 4.0,
+        "hijacked_by_animal_bird_cnt": 48,
+        "hijacked_by_animal_bird_pct": 24.0,
+        "hijacked_by_car_cls0_cnt": 2,
+        "hijacked_by_car_cls0_pct": 1.0,
+        "missed_cnt": 142,
+        "missed_pct": 71.0
+      },
+      "v1": {
+        "n_images": 200,
+        "true_auto_airplane_lock_cnt": 49,
+        "true_auto_airplane_lock_pct": 24.5,
+        "hijacked_by_animal_bird_cnt": 65,
+        "hijacked_by_animal_bird_pct": 32.5,
+        "hijacked_by_car_cls0_cnt": 1,
+        "hijacked_by_car_cls0_pct": 0.5,
+        "missed_cnt": 85,
+        "missed_pct": 42.5
+      },
+      "v2": {
+        "n_images": 200,
+        "true_auto_airplane_lock_cnt": 110,
+        "true_auto_airplane_lock_pct": 55.0,
+        "hijacked_by_animal_bird_cnt": 11,
+        "hijacked_by_animal_bird_pct": 5.5,
+        "hijacked_by_car_cls0_cnt": 1,
+        "hijacked_by_car_cls0_pct": 0.5,
+        "missed_cnt": 78,
+        "missed_pct": 39.0
+      }
+    },
+    "combined_497": {
+      "stock": {
+        "n_images": 497,
+        "true_auto_airplane_lock_cnt": 193,
+        "true_auto_airplane_lock_pct": 38.83,
+        "hijacked_by_animal_bird_cnt": 72,
+        "hijacked_by_animal_bird_pct": 14.49,
+        "hijacked_by_car_cls0_cnt": 3,
+        "hijacked_by_car_cls0_pct": 0.6,
+        "missed_cnt": 229,
+        "missed_pct": 46.08
+      },
+      "v1": {
+        "n_images": 497,
+        "true_auto_airplane_lock_cnt": 273,
+        "true_auto_airplane_lock_pct": 54.93,
+        "hijacked_by_animal_bird_cnt": 92,
+        "hijacked_by_animal_bird_pct": 18.51,
+        "hijacked_by_car_cls0_cnt": 1,
+        "hijacked_by_car_cls0_pct": 0.2,
+        "missed_cnt": 131,
+        "missed_pct": 26.36
+      },
+      "v2": {
+        "n_images": 497,
+        "true_auto_airplane_lock_cnt": 357,
+        "true_auto_airplane_lock_pct": 71.83,
+        "hijacked_by_animal_bird_cnt": 19,
+        "hijacked_by_animal_bird_pct": 3.82,
+        "hijacked_by_car_cls0_cnt": 1,
+        "hijacked_by_car_cls0_pct": 0.2,
+        "missed_cnt": 120,
+        "missed_pct": 24.14
+      }
+    }
+  }
+}

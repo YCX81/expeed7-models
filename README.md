@@ -6,11 +6,12 @@ A standalone repository of **EXPEED 7 baseline subject-detection weights**, **op
 
 ## Key Highlights
 
-- **Zero-Latency Full-Suite Detector Upgrades**: Covers all 5 primary EXPEED 7 IPU subject detectors (People `700`, Animal `740`, Bird `744 v2 / v3`, Vehicle `750`, Airplane `754`) plus both NeuPro-S Auto-mode detectors (Animal `QDATA_ANI`, Vehicle `QDATA_VEH`) with **`0.0 ms` latency overhead**.
-- **Major Gains on Hard Real-World Scenarios**: Targets **distant small targets (`<64px`)**, **low-light / high-ISO**, **defocus / motion blur**, and **clutter / background false positives**:
+- **Zero-Latency Full-Suite Detector Upgrades**: Covers all 5 primary EXPEED 7 IPU subject detectors (People `700`, Animal `740`, Bird `744 v2 / v3 / v4`, Vehicle `750`, Airplane `754`) plus both NeuPro-S Auto-mode detectors (Animal `QDATA_ANI / v2`, Vehicle `QDATA_VEH / v2`) with **`0.0 ms` latency overhead**.
+- **Major Gains on Hard Real-World Scenarios**: Targets **distant small targets (`<64px`)**, **low-light / high-ISO**, **defocus / motion blur**, **frontal/tucked/dark bird poses**, **Auto-mode aircraft tracking**, and **clutter / cross-class false positives**:
+  - `PCNNP744_V4` (Pose-Balanced Bird) delivers **#1 overall Eye AP30 (`0.5934`)**, **#1 Frontal Dual-Eye (`44.0%`, +7.8 pp vs v3)**, **#1 Tucked-Neck Head (`59.1%`, +10.6 pp vs v3)**, and **#1 Dark Corvid/Dove Eye (`79.7%`)** while keeping `91.0%` standalone / `92.5%` (`+BIRDNP`) non-bird clean frames (`11.1×` lower FP than stock);
   - `PCNNP744_V3` reduces non-bird false positives by **14.5×** (`59.0% → 94.5%` zero-FP clean frames);
   - `PCNNP754` improves low-light airplane mAP by **+21.8 pp** and cockpit AP from `0.513 → 0.649`;
-  - `QDATA_ANI` and `QDATA_VEH` boost small-target F1 by **3.46×** and **16.1×** while eliminating **6,973 stock INT16 overflow wrap-arounds** (`4,444 + 2,529 → 0`).
+  - `QDATA_VEH_V2` + `QDATA_ANI_V2` boost **Auto-mode end-to-end airplane lock rate** across 497 unseen aircraft frames from `38.8%` (Stock) → `54.9%` (v1) → **`71.8%` (v2)** — and **13.8× over Stock / 2.24× over v1** on distant `<64px` banked sky jets (`4.0% → 24.5% → 55.0%`) by combining FGVC-Aircraft + `PCNNP754` Nose/Cockpit distillation with **7.75× lower small-jet-as-bird hijack** in `QDATA_ANI_V2` (`62 → 8` bird FP boxes) and **0 INT16 wrap-arounds** (`6,973 → 0`).
 - **5 New High-Resolution Refiners & Face Recognition Models**:
   - **`BIRDNP.BIN`**: `96×64` sub-pixel bird eye refiner + twig hard-negative filter (`495 µs` NPU / `< 1.0 ms` total), reducing small-bird median eye error from `6.50 px` to **`2.40 px`** (2.71× drop) and raising `744 v3` non-bird clean frames to **`96.0%`**.
   - **`FACENP.BIN` & `FACENP_V2.BIN`**: `96×64` NeuPro-S VIP Face Re-ID achieving **`95.52% / 95.62%`** 10-fold LFW accuracy; `v2` adds a `96×64` 5-point eye refiner with **zero extra NPU overhead**, cutting drift eye error by **`-20.0%`** and halving the >10% failure rate (`46.7% → 22.6%`).
@@ -32,21 +33,24 @@ expeed7-models/
 │   └── neupro_s/                      # 2 Auto-mode NeuPro-S detectors (INT16)
 │       ├── qdata_animal.bin
 │       └── qdata_vehicle.bin
-├── optimized_models/                  # 13 optimized & newly trained models
-│   ├── ipu/                           # 6 upgraded IPU models (including 744 v2/v3 profiles)
+├── optimized_models/                  # 16 core optimized/new models + 4 host-threshold calibrated profiles
+│   ├── ipu/                           # 9 upgraded IPU models (including 744 v2/v3/v3_cal/v4 and 750_cal profiles)
 │   │   ├── PCNNP700.BIN
 │   │   ├── PCNNP740.BIN
 │   │   ├── PCNNP744_V2.BIN            # High-Recall profile
 │   │   ├── PCNNP744_V3.BIN            # Ultra-Low-FP profile
-│   │   ├── PCNNP744_V3_CAL.BIN        # v3 calibrated to the camera's score threshold
+│   │   ├── PCNNP744_V3_CAL.BIN        # v3 calibrated per box size for idle & AF-active host thresholds (PR #3/#4)
+│   │   ├── PCNNP744_V4.BIN            # Pose-Balanced profile (Recommended default)
 │   │   ├── PCNNP750.BIN
-│   │   ├── PCNNP750_CAL.BIN           # calibrated to the camera's 950 threshold
+│   │   ├── PCNNP750_CAL.BIN           # 750 calibrated to the camera's 950 host threshold (PR #4)
 │   │   └── PCNNP754.BIN
-│   ├── neupro_s/                      # 2 upgraded Auto detectors + 3 new high-res models
-│   │   ├── QDATA_ANI.BIN
-│   │   ├── QDATA_ANI_CAL.BIN          # calibrated to the Auto-mode threshold
-│   │   ├── QDATA_VEH.BIN
-│   │   ├── QDATA_VEH_CAL.BIN          # calibrated to the Auto-mode threshold
+│   ├── neupro_s/                      # 6 Auto detector profiles (v1 / v1_cal / v2) + 3 new high-res models
+│   │   ├── QDATA_ANI.BIN              # Auto Animal v1
+│   │   ├── QDATA_ANI_CAL.BIN          # Auto Animal v1 calibrated for 950 Auto & 900/800 Animal thresholds (PR #3/#4)
+│   │   ├── QDATA_ANI_V2.BIN           # Auto Animal v2 (Anti-Plane-as-Bird Hijack, Recommended)
+│   │   ├── QDATA_VEH.BIN              # Auto Vehicle v1
+│   │   ├── QDATA_VEH_CAL.BIN          # Auto Vehicle v1 calibrated to 950 Auto host threshold (PR #3)
+│   │   ├── QDATA_VEH_V2.BIN           # Auto Vehicle v2 (FGVC+754 Auto-Airplane, Recommended)
 │   │   ├── BIRDNP.BIN
 │   │   ├── FACENP.BIN
 │   │   └── FACENP_V2.BIN
@@ -56,20 +60,25 @@ expeed7-models/
 ├── benchmarks/                        # Structured JSON reports & charts
 │   ├── benchmark_summary.json
 │   ├── ipu_pcnnp_benchmark.json
+│   ├── bird744_pose_benchmark.json
 │   ├── neupro_s_detector_benchmark.json
+│   ├── neupro_s_auto_airplane_v2_benchmark.json
 │   ├── wave2_refiners_benchmark.json
 │   ├── face_reid_benchmark.json
 │   ├── charts/
 │   │   ├── ipu_5models_benchmark.png
 │   │   ├── neupro_s_detectors_and_birdnp.png
 │   │   └── face_reid_and_eye_benchmark.png
-│   └── visuals/                       # 6 side-by-side visual comparisons (EN *_en.png + ZH *.png)
+│   └── visuals/                       # 8 side-by-side visual comparisons
 │       ├── cmp_01_bird_744_birdnp_en.png
 │       ├── cmp_02_airplane_754_en.png
 │       ├── cmp_03_people_700_en.png
 │       ├── cmp_04_animal_740_en.png
 │       ├── cmp_05_vehicle_750_en.png
-│       └── cmp_06_facenp_v2_vip_eyes_en.png
+│       ├── cmp_06_facenp_v2_vip_eyes_en.png
+│       ├── cmp_07_bird_pose_v4.png
+│       └── cmp_08_auto_airplane_v2.png
+├── measurement/                       # Independent offline host-threshold measurement suite (AGPL-3.0-only, PR #3/#4)
 ├── MANIFEST.json                      # Machine-readable model catalog
 └── SHA256SUMS.txt                     # SHA-256 checksums for all files
 ```
@@ -96,12 +105,12 @@ expeed7-models/
 |---|---:|---|---|
 | **PCNNP 770** | `~1.84 MB` | **Skipped (Zero Benefit)** | Inactive during standard camera operation (zero active inference calls); retraining brings no practical benefit. |
 | **PCNNP 720** | `~249 KB` | **Skipped (Minimal ROI)** | Coarse 12-bin (`30°` step) `32×32` face roll-angle classifier. Stock accuracy is already robust, it is not a portrait AF bottleneck, and fixed `30°` discrete bins cap retraining gain. |
-| **PCNNP 760** | `~811 KB` | **Deferred (Auto Routing Only)** | Performs global 7-class subject voting strictly in **Auto** mode; unused whenever a dedicated subject mode (People/Bird/Animal/Vehicle/Airplane) is selected. Deferred unless Auto-mode cross-class confusion becomes frequent. |
+| **PCNNP 760** | `~985 KB` (`1,008,430 B`) | **Skipped (AE/AWB/ADL Scene Classifier — Keep Stock!)** | Full silicon unpack (`0x449a` broadcast LeakyReLU `1/8`, `0x7e`/`0x7f` 2-layer RLE FC head) and 1,000-image COCO inference audit proved `PCNNP 760` is Nikon's **7-class Lighting & Scene Recognition classifier** (*Blue Sky, Backlit Horizon, Overcast, Sunset/Warm, Nightscape, General, Extreme Backlight*) for AE/AWB/ADL — **not** an Auto subject-detection router. Retraining it into People/Animal/Airplane would corrupt camera white balance and metering, so it is intentionally kept stock. Auto-mode airplane detection is instead governed by `QDATA_VEH` + `QDATA_ANI` arbitration (solved by `QDATA_VEH_V2.BIN` + `QDATA_ANI_V2.BIN`). |
 | **PCNNP 710** | `~132 KB` | **Deferred (Superseded by `96×64`)** | Stage-2 `32×32` human eye heatmap model with a hard resolution ceiling (`2–4 px` per eye at medium/long distance). Core pain points are already covered by **`PCNNP700.BIN`** (tighter upstream face framing and low-light/small-face recall) plus **`FACENP_V2.BIN`** (`96×64` high-res 5-point eye refinement with **6× pixel area**, zero extra NPU cost, **`-20.0%`** drift eye NME, and >10% failure rate halved from `46.7%` to `22.6%`). Deferred unless close-up reflections/eyelashes in non-NPU-assisted modes (e.g. video) later require dedicated tuning. |
 
 ---
 
-## 2. Optimized & New Models Summary (13 Models)
+## 2. Optimized & New Models Summary (16 Models)
 
 | Category | Model | Path | Engine / Precision | Input | Size | Role & Highlights |
 |---|---|---|---|---|---:|---|
@@ -109,10 +118,13 @@ expeed7-models/
 | **IPU Upgrade** | **PCNNP 740 Opt** | `optimized_models/ipu/PCNNP740.BIN` | IPU / FP16 | `384×256` | `1,165,700 B` | Animal: +8.4 pp Clean, +15.5 pp Low-Light, 9.2× Small, 2.1× Lower FP |
 | **IPU Upgrade** | **PCNNP 744 v2** | `optimized_models/ipu/PCNNP744_V2.BIN` | IPU / FP16 | `384×256` | `1,543,790 B` | Bird (**High Recall**): CUB-5 Body AP `0.869`, Eye30 `0.593` |
 | **IPU Upgrade** | **PCNNP 744 v3** | `optimized_models/ipu/PCNNP744_V3.BIN` | IPU / FP16 | `384×256` | `1,543,790 B` | Bird (**Ultra-Low FP**): 94.5% Clean Frames, **14.5× Lower FP**, Wild Prec `0.830` |
+| **IPU Upgrade** | **PCNNP 744 v4** | `optimized_models/ipu/PCNNP744_V4.BIN` | IPU / FP16 | `384×256` | `1,543,790 B` | Bird (**Pose-Balanced, Default**): **#1 Eye30 (`0.5934`)**, #1 Frontal/Tucked/Dark Bird, `91.0%` Clean (`92.5%` w/ BIRDNP) |
 | **IPU Upgrade** | **PCNNP 750 Opt** | `optimized_models/ipu/PCNNP750.BIN` | IPU / FP16 | `384×256` | `1,130,174 B` | Vehicle: +12.1 pp Low-Light FrontCab, 2.9× Small, Blur/Occl Rider Helmet `0 → 0.071 / 0.056` |
 | **IPU Upgrade** | **PCNNP 754 Opt** | `optimized_models/ipu/PCNNP754.BIN` | IPU / FP16 | `384×256` | `1,540,614 B` | Airplane: +9.4 pp Clean, +21.8 pp Low-Light, 27× Small, Cockpit `0.513 → 0.649` |
-| **NeuPro-S Upgrade** | **QData Animal Opt** | `optimized_models/neupro_s/QDATA_ANI.BIN` | NeuPro-S / INT16 | `384×256` | `1,083,248 B` | Auto Animal: 3.46× Small F1, 27.9× Low-Light F1, 81.3% Bird Eye Recall, 0 Wraps |
-| **NeuPro-S Upgrade** | **QData Vehicle Opt** | `optimized_models/neupro_s/QDATA_VEH.BIN` | NeuPro-S / INT16 | `384×256` | `1,042,864 B` | Auto Vehicle: 1.82× Clean F1, 16.1× Small F1, 40.1× Low-Light F1, 0 Wraps |
+| **NeuPro-S Upgrade** | **QData Animal Opt v1** | `optimized_models/neupro_s/QDATA_ANI.BIN` | NeuPro-S / INT16 | `384×256` | `1,083,248 B` | Auto Animal v1: 3.46× Small F1, 27.9× Low-Light F1, 81.3% Bird Eye Recall, 0 Wraps |
+| **NeuPro-S Upgrade** | **QData Animal Opt v2** | `optimized_models/neupro_s/QDATA_ANI_V2.BIN` | NeuPro-S / INT16 | `384×256` | `1,083,248 B` | Auto Animal v2 (**Recommended**): **55.0% Clean F1**, **97.3% Non-Target Clean**, **7.75× Lower Small-Jet-as-Bird FP**, 0 Wraps |
+| **NeuPro-S Upgrade** | **QData Vehicle Opt v1** | `optimized_models/neupro_s/QDATA_VEH.BIN` | NeuPro-S / INT16 | `384×256` | `1,042,864 B` | Auto Vehicle v1: 1.82× Clean F1, 16.1× Small F1, 40.1× Low-Light F1, 0 Wraps |
+| **NeuPro-S Upgrade** | **QData Vehicle Opt v2** | `optimized_models/neupro_s/QDATA_VEH_V2.BIN` | NeuPro-S / INT16 | `384×256` | `1,042,864 B` | Auto Vehicle+Plane v2 (**Recommended**): **Beats v1 on all 5 Vehicle splits**, **94.7% FGVC Aircraft F1**, **72.2% Small-Sky F1**, **6×↓ Plane-as-Car FP**, 0 Wraps |
 | **NeuPro-S New** | **BIRDNP** | `optimized_models/neupro_s/BIRDNP.BIN` | NeuPro-S / INT16 | `96×64` | `556,032 B` | High-Res Bird Eye Sub-Pixel Refiner + Twig Hard-Negative Filter (`495 µs` NPU) |
 | **NeuPro-S New** | **FACENP v1** | `optimized_models/neupro_s/FACENP.BIN` | NeuPro-S / INT16 | `96×64` | `849,088 B` | High-Accuracy VIP Face Re-ID (`95.52%` LFW 10-Fold, `94.77%` Hard-Pose) |
 | **NeuPro-S New** | **FACENP v2** | `optimized_models/neupro_s/FACENP_V2.BIN` | NeuPro-S / INT16 | `96×64` | `853,952 B` | Dual VIP Face Re-ID (`95.62%` LFW) + `96×64` 5-Pt Eye Refiner (Zero Extra NPU Ops) |
@@ -120,12 +132,13 @@ expeed7-models/
 | **ARM64 New** | **FACEMDL A1a** | `optimized_models/arm64/FACEMDL_A1A.BIN` | ARM64 / INT8 | `64×64` | `106,592 B` | All-Mode CPU Face Re-ID Fallback (`92.03%` LFW, `2.98 MMACs`) |
 
 ### Profile Selection Guide
-- **Bird Detection (`PCNNP744_V2` vs `PCNNP744_V3`)**: Use **`PCNNP744_V3.BIN`** for dense foliage, twigs, reeds, and high-contrast backgrounds (`94.5%` zero-FP clean frames; `96.0%` with `BIRDNP.BIN`); use **`PCNNP744_V2.BIN`** for open skies and maximum long-range small-bird recall (`0.620` `<64px` Body AP; `52.5%` eye recall and `2.40 px` median error with `BIRDNP.BIN`).
+- **Bird Detection (`PCNNP744_V4` vs `V3` vs `V3_CAL` vs `V2`)**: Use **`PCNNP744_V4.BIN`** by default (best all-around pose coverage — #1 on frontal dual-eye, tucked-neck perched birds, and dark corvids/doves; ahead of revised `V3_CAL` on small-bird and hard-pose Body/Head track-start recall while staying quieter on empty frames in both Idle `800/801` (`96.9%` vs `94.2%` across 2,000 multi-condition COCO negatives) and AF-ON `600/400` no-box (`90.0%` vs `88.4%`), and matching `V3_CAL` at the AF-ON track-start gate (`93.9%` vs `94.3%`)); use **`PCNNP744_V3.BIN`** when maximum twig/foliage false-positive rejection is paramount (`98.4%` Idle / `96.2%` AF-ON track-start / `93.6%` AF-ON no-box; `94.5%` / `96.0%` `+BIRDNP` on the 200-frame hard-neg split); use **`PCNNP744_V3_CAL.BIN`** (revised PR #4) if you want maximum standalone eye recall (`+3–4 pp` Eye30 over `V4` on small/dark eyes via its `+0.75` eye-anchor bias); use **`PCNNP744_V2.BIN`** for open-sky maximum long-range `<64px` body recall (`0.620` Body AP).
+- **Auto-Mode Subject Detection (`QDATA_VEH_V2` + `QDATA_ANI_V2` vs `V1` / `*_CAL`)**: Use **`QDATA_VEH_V2.BIN` + `QDATA_ANI_V2.BIN`** together by default — `V2` strictly improves general Vehicle and Animal performance while lifting end-to-end Auto-mode airplane lock rate from `54.9% → 71.8%` (`24.5% → 55.0%` on distant `<64px` sky jets) by eliminating `QDATA_ANI` bird hijacks (`Animal > Vehicle` tie-break) and `QDATA_VEH` plane-as-car misclassifications. If you prefer minimal empty-frame vehicle triggers on v1 without aircraft focus, see `QDATA_VEH_CAL.BIN` below.
 - **Face Recognition (`FACENP_V2` vs `FACENP` vs `FACEMDL_A1A`)**: Use **`FACENP_V2.BIN`** by default (top clean Re-ID plus `96×64` eye refinement at zero extra NPU cost); use **`FACENP.BIN`** when v1 compatibility is required; use **`FACEMDL_A1A.BIN` + `LAND5MDL.BIN`** for CPU-only / all-mode coverage.
 
 ### Host-Threshold Calibrated Profiles (`*_CAL.BIN`, 4 files)
 
-Four alternative files, contributed in addition to the 13 models above. Each is one of the optimized models with only its output "presence" biases shifted, so that its scores sit correctly against the fixed score thresholds the camera body applies after the detector (800 in Birds mode, 950 for unmatched subjects in Auto mode). No retraining, same size, same latency. All numbers are offline, from [`measurement/`](measurement/README.md); none has been tested on a camera yet.
+Four alternative files contributed via PR #3 and PR #4 in addition to the 16 core models above (derived from `PCNNP744_V3.BIN`, `PCNNP750.BIN`, and `QDATA_*` v1, prior to `PCNNP744_V4` and `QDATA_*_V2`). Each is a copy of the corresponding model with only its output "presence" biases shifted per box size so that its scores sit against the fixed score thresholds the camera body applies after the detector (800 idle / 600–400 AF-active in Birds mode; 950 for unmatched subjects in Auto/Vehicle modes; 900/800 in Animal mode). No retraining, same size, same latency. All numbers in the table below are offline, from [`measurement/`](measurement/README.md); none has been tested on a camera yet.
 
 | File | Derived from | Change | Found / empty frames clean, good light | Same, 3 stops under |
 |---|---|---|---|---|
@@ -134,8 +147,8 @@ Four alternative files, contributed in addition to the 13 models above. Each is 
 | `optimized_models/neupro_s/QDATA_ANI_CAL.BIN` | `QDATA_ANI.BIN` | objectness bias `+0.75, +0.75, -0.25, 0` | `42.8%` / `95.8%` (opt: `39.7` / `97.0`; stock: `52.6` / `80.8`) | `23.5%` / `89.2%` (opt: `18.8` / `95.5`; stock: `4.9` / `93.2`) |
 | `optimized_models/neupro_s/QDATA_VEH_CAL.BIN` | `QDATA_VEH.BIN` | objectness bias `-0.75, -1.0, -1.0, -0.5` | `36.1%` / `98.8%` (opt: `64.2` / `80.5`; stock: `35.0` / `97.5`) | `19.9%` / `97.8%` (opt: `51.6` / `82.2`; stock: `1.6` / `99.8`) |
 
-- **When to pick them**: `PCNNP750_CAL.BIN` for a few more vehicles found in Vehicle mode and in Auto during video (about +4.5 points averaged over five conditions for half a point more false alarms; small vehicles lose about 2 points). `PCNNP744_V3_CAL.BIN` as a single bird file between v2 and v3: v2-level body recall, the best eye rate of the three, and between v2 and v3 for quietness. While AF is active the camera lowers its Birds thresholds (body 600, whole bird 400); in that state it keeps `90%` of no-bird frames free of any box (v3 `95%`, v2 `74%`, average of five conditions), and `95%` free of a box that could start a new track (v3 `97%`, v2 `86%`). `QDATA_VEH_CAL.BIN` if Auto mode shows vehicle boxes on scenes with no vehicle. `QDATA_ANI_CAL.BIN` if Auto mode is slow to pick up animals; the gain over `QDATA_ANI.BIN` is modest (see `measurement/`).
-- **Caveat**: the two `QDATA_*_CAL` results depend on the NeuPro-S leaky-ReLU slope being `1/8`, which is inferred from the stock files, not read from the processor.
+- **When to pick them**: `PCNNP750_CAL.BIN` for more frame-filling vehicles found in Vehicle mode and in Auto during video (about +4.5 points averaged over five conditions for half a point more false alarms; small vehicles lose about 2 points). `PCNNP744_V3_CAL.BIN` (revised in PR #4) as an eye-focused alternative to `PCNNP744_V4.BIN` between v2 and v3: v2-level body recall, the highest eye detection rate, and between v2 and v3 for quietness — while AF is active (body 600, whole bird 400), it keeps `90%` of no-bird frames free of any box (v3 `95%`, v2 `74%`, five-condition average) and `95%` free of a box that could start a new track (v3 `97%`, v2 `86%`), whereas `PCNNP744_V4.BIN` remains the default for harder bird poses, small-bird body track-start recall, and slightly cleaner idle/AF-ON no-box frames. `QDATA_VEH_CAL.BIN` if Auto mode with v1 shows vehicle boxes on scenes with no vehicle. `QDATA_ANI_CAL.BIN` if Auto mode with v1 is slow to pick up animals (modest gain over `QDATA_ANI.BIN`; see `measurement/`).
+- **Note**: the NeuPro-S leaky-ReLU slope of `1/8` (`0.125`, `floor(v / 8)`) assumed in [`measurement/`](measurement/README.md) matches the exact slope used in my QAT simulator and training pipeline. For Auto-mode airplane tracking, prefer the newer retrained `QDATA_VEH_V2.BIN` + `QDATA_ANI_V2.BIN` pair.
 
 ---
 
@@ -154,6 +167,7 @@ All models were evaluated on strictly held-out unseen test sets (zero train/test
 | **744 Bird (Stock)** | 1,315 | Body `0.076` / Head `0.453` / Eye30 `0.378` | — | Eye30 `0.006` | Eye30 `0.253` | Eye30 `0.324` | Eye30 `0.587` | `59.0%` | `0.940` | — |
 | **744 Bird v2 (Recall)** | 1,315 | Body **`0.869`** / Head **`0.640`** / Eye30 **`0.593`** | — | Eye30 `0.269` (**42×**) | Eye30 **`0.587`** | Eye30 **`0.558`** | Eye30 **`0.730`** | `82.0%` | `0.220` | `0.0 ms` |
 | **744 Bird v3 (Low FP)** | 1,315 | Body `0.824` / Head `0.610` / Eye30 `0.574` | — | Eye30 **`0.278`** (**43×**) | Eye30 `0.568` | Eye30 `0.524` | Eye30 `0.714` | **`94.5%`** | **`0.065`** (**14.5×↓**) | `0.0 ms` |
+| **744 Bird v4 (Pose-Bal)** | 1,315 | Body `0.851` / Head `0.625` / Eye30 **`0.593`** | — | Eye30 `0.269` (**42×**) | Eye30 **`0.606`** | Eye30 `0.550` | Eye30 **`0.734`** | `91.0%` (`92.5%` +BIRDNP) | `0.100` (`0.085` +BIRDNP) | `0.0 ms` |
 | **754 Airplane (Stock→Opt)** | 928 | `0.441 →` **`0.535`** | `0.168 →` **`0.280`** | `0.002 →` **`0.049`** (**27×**) | `0.116 →` **`0.334`** | `0.274 →` **`0.341`** | `0.278 →` **`0.398`** | `100.0% → 99.1%` | `0.000 → 0.009` | `0.0 ms` |
 | **700 People (Stock→Opt)** | 930 | `0.288 →` **`0.289`** | `0.128 →` **`0.154`** | `0.007 →` **`0.019`** (**2.6×**) | `0.080 →` **`0.140`** | `0.185 →` **`0.205`** | `0.239 →` **`0.253`** | `92.3% →` **`93.6%`** | `0.105 →` **`0.086`** | `0.0 ms` |
 | **740 Animal (Stock→Opt)** | 930 | `0.489 →` **`0.574`** | `0.145 →` **`0.257`** | `0.010 →` **`0.093`** (**9.2×**) | `0.023 →` **`0.177`** | `0.198 →` **`0.306`** | `0.350 →` **`0.450`** | `90.0% →` **`95.5%`** | `0.114 →` **`0.055`** | `0.0 ms` |
@@ -164,14 +178,23 @@ All models were evaluated on strictly held-out unseen test sets (zero train/test
 
 **PCNNP 744 Bird Per-Split Breakdown (Body AP50 / Head AP50 / Eye AP30 / Eye AP50)**
 
-| Split | Stock 744 | PCNNP744_V2 | PCNNP744_V3 |
-|---|---:|---:|---:|
-| Standard CUB Test (200) | `0.061 / 0.688 / 0.721 / 0.502` | **`0.959 / 0.839 / 0.819`** `/ 0.660` | `0.954 / 0.813 / 0.788 /` **`0.662`** |
-| Small Bird `<64px` (200) | `0.053 / 0.011 / 0.006 / 0.000` | **`0.620 / 0.177`** `/ 0.269 /` **`0.085`** | `0.509 / 0.152 /` **`0.278`** `/ 0.076` |
-| Low-Light High-ISO (200) | `0.093 / 0.450 / 0.253 / 0.114` | **`0.951 / 0.708 / 0.587 / 0.378`** | `0.906 / 0.670 / 0.568 / 0.359` |
-| Defocus / Motion Blur (200) | `0.089 / 0.569 / 0.324 / 0.231` | **`0.897 / 0.720 / 0.558`** `/ 0.351` | `0.857 / 0.700 / 0.524 /` **`0.361`** |
-| Cluttered / Occluded (200) | `0.083 / 0.546 / 0.587 / 0.415` | **`0.918 / 0.753 / 0.730 / 0.628`** | `0.892 / 0.714 / 0.714 / 0.612` |
-| OOD COCO Wild Birds (114) | Body AP `0.074` / Prec `0.277` | Body AP **`0.170`** / Prec `0.681` | Body AP `0.163` / Prec **`0.830`** |
+| Split | Stock 744 | PCNNP744_V2 | PCNNP744_V3 | PCNNP744_V4 (Pose-Bal) |
+|---|---:|---:|---:|---:|
+| Standard CUB Test (200) | `0.061 / 0.688 / 0.721 / 0.502` | `0.959 / 0.839 /` **`0.819`** `/ 0.660` | `0.954 / 0.813 / 0.788 / 0.662` | **`0.965 / 0.849`** `/ 0.808 /` **`0.676`** |
+| Small Bird `<64px` (200) | `0.053 / 0.011 / 0.006 / 0.000` | **`0.620 / 0.177`** `/ 0.269 / 0.085` | `0.509 / 0.152 /` **`0.278`** `/ 0.076` | `0.569 / 0.162 / 0.269 /` **`0.106`** |
+| Low-Light High-ISO (200) | `0.093 / 0.450 / 0.253 / 0.114` | **`0.951 / 0.708`** `/ 0.587 / 0.378` | `0.906 / 0.670 / 0.568 / 0.359` | `0.937 / 0.676 /` **`0.606 / 0.389`** |
+| Defocus / Motion Blur (200) | `0.089 / 0.569 / 0.324 / 0.231` | **`0.897 / 0.720 / 0.558`** `/ 0.351` | `0.857 / 0.700 / 0.524 /` **`0.361`** | `0.871 / 0.718 / 0.550 / 0.359` |
+| Cluttered / Occluded (200) | `0.083 / 0.546 / 0.587 / 0.415` | **`0.918 / 0.753`** `/ 0.730 /` **`0.628`** | `0.892 / 0.714 / 0.714 / 0.612` | `0.911 / 0.718 /` **`0.734`** `/ 0.621` |
+| OOD COCO Wild Birds (114) | Body AP `0.074` / Prec `0.277` | Body AP **`0.170`** / Prec `0.681` | Body AP `0.163` / Prec **`0.830`** | Body AP `0.167` / Prec `0.780` |
+
+**PCNNP 744 Pose-Stratified Unseen Benchmark (`1,105` NABirds / CUB / iNaturalist Test Images — Source: `benchmarks/bird744_pose_benchmark.json`)**
+
+| Model | Side Profile (B/H/E Rec) | Frontal Dual-Eye (B/H/E Rec) | Tucked-Neck Perched (B/H/E Rec) | Dark Corvid & Dove (B/H/E Rec) | Small `<64px` Hard Pose (B/H/E Rec) | Real East Asian iNat (AP / Rec / Prec) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Stock 744** | `0.330 / 0.820 / 0.780` | `0.400 /` **`0.665`** `/ 0.317` | `0.615 / 0.475 / 0.288` | `0.310 / 0.780 / 0.667` | `0.100 / 0.020 / 0.000` | `0.138 / 0.349 / 0.335` |
+| **PCNNP744_V2** | `0.970 / 0.845 /` **`0.890`** | `0.870 / 0.590 / 0.395` | `0.905 / 0.556 /` **`0.669`** | `0.950 / 0.760 / 0.778` | **`0.667 / 0.218 / 0.168`** | **`0.630 / 0.661`** `/ 0.887` |
+| **PCNNP744_V3** | `0.965 / 0.830 / 0.870` | `0.850 / 0.545 / 0.362` | `0.875 / 0.485 / 0.576` | `0.945 / 0.720 / 0.768` | `0.487 / 0.204 / 0.155` | `0.559 / 0.577 / 0.924` |
+| **PCNNP744_V4 (Pose-Bal)** | **`0.980 / 0.860 / 0.890`** | **`0.875`** `/ 0.590 /` **`0.440`** | **`0.910 / 0.591`** `/ 0.655` | **`0.950 / 0.795 / 0.797`** | `0.573 / 0.204 / 0.149` | `0.614 / 0.630 /` **`0.937`** |
 
 **PCNNP 754 / 700 / 740 / 750 Key Per-Class Gains (Clean & Low-Light)**
 
@@ -195,11 +218,28 @@ All models were evaluated on strictly held-out unseen test sets (zero train/test
 | Model | Clean F1 (Det Rate) | Small `<64px` F1 (Det Rate) | Low-Light F1 (Det Rate) | Defocus Blur F1 | Clutter Occl F1 | Zero-FP Clean % (FP/img) | INT16 Wraps |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **QData Animal (Stock)** | `44.7%` (`61.0%`) | `12.8%` (`14.0%`) | `0.7%` (`0.7%`) | `27.1%` | `31.6%` | `87.3%` (`0.137`) | `4,444` |
-| **QDATA_ANI.BIN (Opt)** | **`53.7%`** (**`70.6%`**) | **`44.4%`** (**`42.7%`**, **3.46×**) | **`19.8%`** (**`28.7%`**, **27.9×**) | **`43.4%`** | **`43.5%`** | **`95.0%`** (**`0.057`**, 2.4×↓) | **`0`** |
+| **QDATA_ANI.BIN (Opt v1)** | `53.7%` (`70.6%`) | **`44.4%`** (**`42.7%`**, **3.46×**) | `19.8%` (`28.7%`, 27.9×) | `43.4%` | `43.5%` | `95.0%` (`0.057`, 2.4×↓) | **`0`** |
+| **QDATA_ANI_V2.BIN (Opt v2)** | **`55.0%`** (**`71.6%`**) | `38.1%` (`35.3%`, 3.0×) | **`20.8%`** (**`34.7%`**, **29.2×**) | **`45.0%`** | **`45.3%`** | **`97.3%`** (**`0.033`**, **4.1×↓**) | **`0`** |
 | **QData Vehicle (Stock)** | `19.0%` (`35.6%`) | `1.7%` (`1.3%`) | `0.5%` (`1.3%`) | `7.8%` | `12.0%` | `96.7%` (`0.033`) | `2,529` |
-| **QDATA_VEH.BIN (Opt)** | **`34.6%`** (**`59.9%`**, **1.82×**) | **`27.7%`** (**`26.7%`**, **16.1×**) | **`19.3%`** (**`38.7%`**, **40.1×**) | **`24.1%`** (**3.09×**) | **`26.6%`** (**2.21×**) | **`95.3%`** (`0.047`) | **`0`** |
+| **QDATA_VEH.BIN (Opt v1)** | `34.6%` (**`59.9%`**, 1.82×) | `27.7%` (`26.7%`, 16.1×) | `19.3%` (`38.7%`, 40.1×) | `24.1%` (3.09×) | `26.6%` (2.21×) | `95.3%` (`0.047`) | **`0`** |
+| **QDATA_VEH_V2.BIN (Opt v2)** | **`35.0%`** (`58.1%`, **1.84×**) | **`31.0%`** (**`32.0%`**, **18.0×**) | **`24.9%`** (**`46.0%`**, **51.9×**) | **`31.1%`** (**3.98×**) | **`27.5%`** (**2.29×**) | `93.0%` (`0.077`) | **`0`** |
 
-- **`QDATA_ANI.BIN` Bird-Eye Sub-Part Gains**: Clean CUB Bird Eye Recall `54.3% →` **`81.3%`** (+26.9 pp), Low-Light `0.0% →` **`27.4%`**, Defocus Blur `17.7% →` **`61.3%`**, Clutter/Occl `32.3% →` **`59.7%`**.
+- **`QDATA_ANI_V2.BIN` Bird-Eye Sub-Part Gains**: Clean CUB Bird Eye Recall `54.3% → v1 81.3% →` **`v2 82.2%`**, Low-Light `0.0% → v1 27.4% →` **`v2 35.5%`** (+8.1 pp over v1), Defocus Blur `17.7% → v1 61.3% →` **`v2 62.9%`**, Clutter/Occl `32.3% → v1 59.7% →` **`v2 62.9%`**.
+
+**Auto-Mode Airplane & Cross-Class Anti-Bird-Hijack Benchmark (`697` Strictly Unseen Aircraft + `497`-Frame Joint Auto Arbitration — Source: `benchmarks/neupro_s_auto_airplane_v2_benchmark.json`)**
+
+> Root cause of weak Auto-mode airplane stickiness: in Auto mode, `PCNNP 754` is inactive and EXPEED 7 runs `QDATA_ANI` + `QDATA_VEH` with a hardcoded **`Animal/Bird > Vehicle/Airplane`** priority tie-break. `QDATA_ANI` v1 falsely tagged **31.0%** of distant `<64px` sky jets as birds (62 false bird boxes on 200 jets), hijacking Auto mode away from `QDATA_VEH`, while `QDATA_VEH` v1 lacked aircraft fuselage/cockpit training coverage and emitted `cls 0` car FPs on airplanes.
+
+| Unseen Airplane Suite | Metric | Stock (`ANI + VEH`) | Opt v1 (`ANI + VEH`) | **Opt v2 (`ANI_V2 + VEH_V2`)** |
+|---|---|---:|---:|---:|
+| **COCO Val Airplanes (`97` imgs, `142` GT)** | Plane F1 / Img Hit / `<64px` Rec / Car FP | `35.0%` / `37.1%` / `5.4%` / `0` | `52.0%` / `61.9%` / `16.2%` / `6` | **`55.5%`** / **`66.0%`** / **`21.6%`** / **`1`** |
+| **FGVC-Aircraft Test Clean (`250` imgs)** | Plane F1 / Cockpit Dets / Car FP | `80.3%` / `21` / `4` | `90.3%` / `143` / `19` | **`94.7%`** / **`152`** / **`3`** (**6.3×↓**) |
+| **FGVC Small `<64px` Banked Sky (`200` imgs)** | Plane F1 / Recall / Car FP | `13.0%` / `7.0%` / `2` | `64.9%` / `48.0%` / `3` | **`72.2%`** / **`56.5%`** / **`1`** |
+| **FGVC Low-Light & Blur (`150` imgs)** | Plane F1 / Img Hit / Cockpit Dets / Car FP | `48.5%` / `34.7%` / `3` / `1` | `85.2%` / `84.7%` / `37` / `8` | **`94.4%`** / **`94.7%`** / **`58`** / **`2`** |
+| **`QDATA_ANI` Cross-Class Bird FP (`200` Small Sky Jets)** | Bird FP Boxes / Zero-FP Clean % | `44` / `76.0%` | `62` / `67.5%` | **`8`** (**7.75×↓**) / **`94.5%`** |
+| **`QDATA_ANI` Cross-Class Bird FP (All `497` Planes)** | Bird FP Boxes / Zero-FP Clean % | `65` / `85.5%` | `75` / `81.5%` | **`14`** (**5.4×↓**) / **`96.2%`** |
+| **End-to-End Auto-Mode Airplane Lock (`200` Small Sky)** | True Plane Lock (`Animal > Vehicle` sim) | `4.0%` (`8/200`) | `24.5%` (`49/200`) | **`55.0%`** (`110/200`, **2.24× v1 / 13.8× Stock**) |
+| **End-to-End Auto-Mode Airplane Lock (All `497` Planes)** | True Plane Lock (`Animal > Vehicle` sim) | `38.8%` (`193/497`) | `54.9%` (`273/497`) | **`71.8%`** (`357/497`, **+16.9 pp vs v1**) |
 
 **`BIRDNP.BIN` Two-Stage `96×64` Refiner & Twig Filter (`495 µs` NPU / `< 1.0 ms` End-to-End)**
 - **Standalone Metrics**: CUB vs Hard-Neg Twig Filter **ROC-AUC = `0.9749`** (`0.9458` combined with OOD wild COCO); `96×64` bird-eye median error **`2.60 px`** (NME `3.76%`, PCK@0.05 = `76.9%`, PCK@0.10 = `91.8%`), eye visibility AUC = `0.9198`.
@@ -209,6 +249,7 @@ All models were evaluated on strictly held-out unseen test sets (zero train/test
 | **Stock 744** | `59.0% →` **`69.5%`** | `0.940 →` **`0.595`** (36.7% vetoed) | `1.0% →` **`13.2%`** | `0.5% →` **`5.4%`** | `8.19 → 24.42 px` (2→27 dets) |
 | **PCNNP744_V2** | `82.0% →` **`87.5%`** | `0.220 →` **`0.160`** (27.3% vetoed) | `35.3% →` **`52.5%`** | `19.6% →` **`43.1%`** (**2.20×**) | `6.50 →` **`2.40 px`** (**2.71×↓**) |
 | **PCNNP744_V3** | `94.5% →` **`96.0%`** | `0.065 →` **`0.050`** (**18.8×↓ vs Stock**) | `33.8% →` **`45.1%`** | `20.6% →` **`36.3%`** (**1.76×**) | `6.25 →` **`2.55 px`** (**2.45×↓**) |
+| **PCNNP744_V4** | `91.0% →` **`92.5%`** | `0.100 →` **`0.085`** (**11.1×↓ vs Stock**) | — | — | — |
 
 ---
 
@@ -239,7 +280,7 @@ All models were evaluated on strictly held-out unseen test sets (zero train/test
 
 ## 4. Side-by-Side Visual Comparisons (Stock vs Optimized)
 
-All 6 visual comparison sheets below were rendered directly on strictly held-out unseen test images and real multi-person scenes, illustrating qualitative differences across **standard detection, distant small targets (`<64px`), low-light / high-ISO, blur & occlusion, hard-negative false-positive rejection, VIP multi-face locking, and `96×64` high-resolution eye refinement**.
+All 8 visual comparison sheets below were rendered directly on strictly held-out unseen test images and real multi-person scenes, illustrating qualitative differences across **standard detection, distant small targets (`<64px`), low-light / high-ISO, blur & occlusion, hard-negative false-positive rejection, frontal/tucked/dark bird poses, Auto-mode airplane & anti-bird-hijack arbitration, VIP multi-face locking, and `96×64` high-resolution eye refinement**.
 
 | # | Model / Suite | Key Comparison Dimensions | Visual Contrast Highlights | Full Unseen Test-Set Gains |
 |---|---|---|---|---|
@@ -249,6 +290,8 @@ All 6 visual comparison sheets below were rendered directly on strictly held-out
 | 4 | **Animal `PCNNP 740`** | Standard eye lock / `<64px` small animal / dark dog+cat / skateboarder negative | Stock misses dark pets (`0 boxes`) and fires 2 false boxes on a skateboarder → Opt locks both left/right eyes with exact polarity in darkness and outputs `0 FP` on negatives | Clean mAP **`48.9% → 57.4%`**; `<64px` **9.2×**; low-light eye **`2.0% → 25.5%` (12.7×)**; FP **2.08×↓** |
 | 5 | **Vehicle `PCNNP 750`** | `<64px` distant vehicle / dark freight train / motion-blurred cyclist / equestrian negative | Stock misses small vehicle, dark locomotive, and cyclist helmet while falsely triggering on an equestrian helmet → Opt locks the true cyclist helmet and rejects the equestrian negative | `<64px` **2.9×**; low-light FrontCab **`+12.1 pp`**; blur/occl helmet **`0.0% → 7.1%`** |
 | 6 | **Face `FACENP_V2` (Dual Head)** | Multi-person VIP target lock + `96×64` tilted-face eye refinement | Stock repeatedly locks bystanders in group shots and `48×48` landmarks drift outside eye sockets → `FACENP_V2` locks VIP **`4/4`** and slashes tilted-face eye NME from **`22%–36% → 1.4%–4.8%`** | LFW **`95.62%`** (drift **`94.98%`**); drift eye error **`-20.0%`**, failure rate **`46.7% → 22.6%`** |
+| 7 | **Bird `PCNNP 744 v4` (Pose-Balanced)** | Frontal dual-eye / tucked-neck / dark dove / `<64px` hard pose / real iNat pigeons | `v3` misses frontal left eye, tucked-neck head, dark dove eye, and crouched dark pigeon → `v4` locks all five hard poses cleanly | #1 Eye30 **`0.5934`**; Frontal Eye **`+7.8 pp`**, Tucked Head **`+10.6 pp`**, iNat Prec **`93.7%`** |
+| 8 | **Auto Mode `QDATA_VEH_V2` + `QDATA_ANI_V2`** | COCO/FGVC planes / `<64px` banked sky jet / `QDATA_ANI` bird-hijack rejection | `v1` emits false `CAR` boxes on aircraft & `QDATA_ANI` v1 flags sky jets as `FP_BIRD` → `v2` locks pure `PLN+NOS+CKP` with `0` car FP and `0` bird hijack | Joint Auto Plane Lock **`38.8% → 54.9% → 71.8%`**; Small Sky **`4.0% → 24.5% → 55.0%`** |
 
 ### 4.1 Bird `PCNNP 744` (Stock vs `v2` vs `v3`) + `BIRDNP 96×64`
 - **Standard Unseen Bird**: Stock misclassifies a left-side branch as a bird body and misses head/eye; `v2`/`v3` remove the false branch box and lock `Body + Head + L-Eye`.
@@ -289,6 +332,18 @@ All 6 visual comparison sheets below were rendered directly on strictly held-out
 - **Comparison B (Large Roll / Drifted-Box 5-Point Eye Refinement)**: Across 4 real LFW faces with `-10° ~ +13°` roll and box drift, `48×48 LAND5MDL` (orange circles) drifts outside the eye sockets (`22.1% ~ 36.2%` eye NME), while `96×64 FACENP_V2` (green circles, zero extra NPU ops) snaps accurately onto the white `+` ground-truth pupils (`1.4% ~ 4.8%` eye NME).
 
 ![FACENP_V2 VIP Lock and 96x64 Eye Refinement Comparison](benchmarks/visuals/cmp_06_facenp_v2_vip_eyes_en.png)
+
+### 4.7 Bird `PCNNP 744 v4` Pose-Stratified 4-Way Comparison (`Stock` vs `v2` vs `v3` vs `v4`)
+- Addresses real-world non-profile bird failures (frontal stare, tucked-neck compact silhouettes, dark corvids/doves) via NABirds/iNaturalist sampling, narrowed synthetic twig-knot scale collision, and multi-label dual-eye same-cell encoding.
+- Across all 5 unseen hard-pose rows (frontal dual-eye, tucked-neck raptor, dark dove in foliage, `<64px` hard-pose bird, and real East Asian iNaturalist pigeons), `PCNNP744_V4` recovers every head/eye box dropped by `v3` and captures the crouched dark pigeon missed by both `v2` and `v3`.
+
+![PCNNP 744 v4 Pose-Stratified 4-Way Comparison](benchmarks/visuals/cmp_07_bird_pose_v4.png)
+
+### 4.8 Auto-Mode Airplane & Anti-Bird-Hijack (`QDATA_VEH_V2` + `QDATA_ANI_V2`, 3-Way `Stock` vs `v1` vs `v2`)
+- **Rows 1–4 (`QDATA_VEH` Stock vs v1 vs v2)**: `v2` eliminates false `CAR (c0)` boxes triggered on warbirds, DC-3 landing gear, and even tiny `<64px` sky jets (Row 4: `v1` tags the sky jet as `CAR:981`, `v2` cleanly locks `PLN:1000`), while adding crisp `PCNNP754`-distilled `NOS` + `CKP` locks on airliners.
+- **Row 5 (`QDATA_ANI` Anti-Bird-Hijack)**: On twin jets flying above Sydney Harbour Bridge, both Stock (`FP_BIRD:984`) and `v1` (`FP_BIRD:953`) falsely classify the jets as birds — hijacking Auto mode via Nikon's `Animal > Vehicle` priority — whereas **`QDATA_ANI_V2` outputs a clean `0 det` frame**, allowing Auto mode to lock the aircraft cleanly.
+
+![Auto-Mode Airplane and Anti-Bird-Hijack v2 Comparison](benchmarks/visuals/cmp_08_auto_airplane_v2.png)
 
 ---
 

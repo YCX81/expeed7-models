@@ -1,0 +1,2723 @@
+{
+  "benchmark_suite": "EXPEED 7 PCNNP 744 \u2014 4-Way Original (1,315) + Pose-Stratified (1,105) Unseen Benchmark",
+  "v4_train_meta": {
+    "best_tag": "v4-soup-top2",
+    "best_val_score": 1.5788,
+    "elapsed_seconds": 444.4,
+    "artifacts": {
+      "PCNNP744_V4_RAW.BIN": {
+        "bytes": 1543726,
+        "sha256": "b29bb376d3e93c76f5dea2af9b1917122628eb950225b1d54f41c1504f29cfa8",
+        "crc32": "0xb141d808"
+      },
+      "PCNNP744_V4.BIN": {
+        "bytes": 1543790,
+        "sha256": "e8bdffbbd230db63e8e8d451afa4377cdabfc5ac3d24ea759d97af158d12694a",
+        "crc32": "0xd706b286",
+        "z8m1": {
+          "slot_id": 0,
+          "target_offset": "0xB0",
+          "flags": 0,
+          "model_version": 4
+        }
+      }
+    },
+    "core_py_0bit_verify": {
+      "total_bit_diffs": 0,
+      "tests": {
+        "real_z8_bird": {
+          "fine_bit_diffs": 0,
+          "coarse_bit_diffs": 0,
+          "total_bit_diffs": 0,
+          "valid_elements": 11616
+        },
+        "stripe_pattern": {
+          "fine_bit_diffs": 0,
+          "coarse_bit_diffs": 0,
+          "total_bit_diffs": 0,
+          "valid_elements": 11616
+        },
+        "random_u8": {
+          "fine_bit_diffs": 0,
+          "coarse_bit_diffs": 0,
+          "total_bit_diffs": 0,
+          "valid_elements": 11616
+        }
+      }
+    }
+  },
+  "overall_orig_4way": {
+    "stock_744": {
+      "abort_count": 0,
+      "global_max_abs_logit": 44.594,
+      "mean_CUB5_Body_AP50": 0.0758,
+      "mean_CUB5_Body_Recall50": 0.261,
+      "mean_CUB5_Head_AP50": 0.4528,
+      "mean_CUB5_Head_Recall50": 0.536,
+      "mean_CUB5_Eye_AP30": 0.3782,
+      "mean_CUB5_Eye_Recall30": 0.3923,
+      "mean_CUB5_Eye_AP50": 0.2524,
+      "Small_Body_Recall50": 0.15,
+      "Small_Body_AP50": 0.0533,
+      "COCO_Wild_Body_AP50": 0.0744,
+      "COCO_Wild_Body_Recall50": 0.1712,
+      "COCO_Wild_Body_Precision50": 0.2767,
+      "Negative_Total_FP_per_img": 0.94,
+      "Negative_Clean_Frame_Pct": 59.0,
+      "Real_Z8_mode1_count": 8,
+      "Real_Z8_counts": {
+        "Body(0/4/5)": 5,
+        "Head(1)": 2,
+        "RightEye(2)": 1,
+        "LeftEye(3)": 0
+      }
+    },
+    "opt_744_v2": {
+      "abort_count": 0,
+      "global_max_abs_logit": 25.438,
+      "mean_CUB5_Body_AP50": 0.8689,
+      "mean_CUB5_Body_Recall50": 0.881,
+      "mean_CUB5_Head_AP50": 0.6396,
+      "mean_CUB5_Head_Recall50": 0.666,
+      "mean_CUB5_Eye_AP30": 0.5926,
+      "mean_CUB5_Eye_Recall30": 0.6315,
+      "mean_CUB5_Eye_AP50": 0.4204,
+      "Small_Body_Recall50": 0.665,
+      "Small_Body_AP50": 0.6198,
+      "COCO_Wild_Body_AP50": 0.1704,
+      "COCO_Wild_Body_Recall50": 0.1907,
+      "COCO_Wild_Body_Precision50": 0.6806,
+      "Negative_Total_FP_per_img": 0.22,
+      "Negative_Clean_Frame_Pct": 82.0,
+      "Real_Z8_mode1_count": 7,
+      "Real_Z8_counts": {
+        "Body(0/4/5)": 4,
+        "Head(1)": 1,
+        "RightEye(2)": 1,
+        "LeftEye(3)": 1
+      }
+    },
+    "opt_744_v3": {
+      "abort_count": 0,
+      "global_max_abs_logit": 25.531,
+      "mean_CUB5_Body_AP50": 0.8237,
+      "mean_CUB5_Body_Recall50": 0.831,
+      "mean_CUB5_Head_AP50": 0.6097,
+      "mean_CUB5_Head_Recall50": 0.635,
+      "mean_CUB5_Eye_AP30": 0.5744,
+      "mean_CUB5_Eye_Recall30": 0.6109,
+      "mean_CUB5_Eye_AP50": 0.4139,
+      "Small_Body_Recall50": 0.53,
+      "Small_Body_AP50": 0.5094,
+      "COCO_Wild_Body_AP50": 0.1633,
+      "COCO_Wild_Body_Recall50": 0.1712,
+      "COCO_Wild_Body_Precision50": 0.8302,
+      "Negative_Total_FP_per_img": 0.065,
+      "Negative_Clean_Frame_Pct": 94.5,
+      "Real_Z8_mode1_count": 3,
+      "Real_Z8_counts": {
+        "Body(0/4/5)": 2,
+        "Head(1)": 0,
+        "RightEye(2)": 1,
+        "LeftEye(3)": 0
+      }
+    },
+    "opt_744_v4": {
+      "abort_count": 0,
+      "global_max_abs_logit": 25.969,
+      "mean_CUB5_Body_AP50": 0.8506,
+      "mean_CUB5_Body_Recall50": 0.86,
+      "mean_CUB5_Head_AP50": 0.6245,
+      "mean_CUB5_Head_Recall50": 0.651,
+      "mean_CUB5_Eye_AP30": 0.5934,
+      "mean_CUB5_Eye_Recall30": 0.6334,
+      "mean_CUB5_Eye_AP50": 0.4304,
+      "Small_Body_Recall50": 0.6,
+      "Small_Body_AP50": 0.5694,
+      "COCO_Wild_Body_AP50": 0.167,
+      "COCO_Wild_Body_Recall50": 0.179,
+      "COCO_Wild_Body_Precision50": 0.7797,
+      "Negative_Total_FP_per_img": 0.1,
+      "Negative_Clean_Frame_Pct": 91.0,
+      "Real_Z8_mode1_count": 3,
+      "Real_Z8_counts": {
+        "Body(0/4/5)": 2,
+        "Head(1)": 0,
+        "RightEye(2)": 1,
+        "LeftEye(3)": 0
+      }
+    }
+  },
+  "overall_pose_4way": {
+    "stock_744": {
+      "abort_count": 0,
+      "max_abs_logit": 45.656,
+      "Side_Body_Rec": 0.33,
+      "Side_Head_Rec": 0.82,
+      "Side_Eye30_Rec": 0.78,
+      "Frontal_Body_Rec": 0.4,
+      "Frontal_Head_AP": 0.5712,
+      "Frontal_Head_Rec": 0.665,
+      "Frontal_Eye30_AP": 0.3055,
+      "Frontal_Eye30_Rec": 0.3166,
+      "Tucked_Body_AP": 0.248,
+      "Tucked_Body_Rec": 0.615,
+      "Tucked_Head_AP": 0.3642,
+      "Tucked_Head_Rec": 0.4747,
+      "Tucked_Eye30_Rec": 0.2878,
+      "DarkCD_Body_Rec": 0.31,
+      "DarkCD_Head_Rec": 0.78,
+      "DarkCD_Eye30_AP": 0.6652,
+      "DarkCD_Eye30_Rec": 0.6667,
+      "SmallHard_Body_AP": 0.0336,
+      "SmallHard_Body_Rec": 0.1,
+      "SmallHard_Head_Rec": 0.0204,
+      "SmallHard_Eye30_Rec": 0.0,
+      "iNat_MagpieDove_AP": 0.1377,
+      "iNat_MagpieDove_Rec": 0.3492,
+      "iNat_MagpieDove_Prec": 0.335,
+      "Hard4_Mean_Body_AP": 0.1293,
+      "Hard4_Mean_Head_AP": 0.4049,
+      "Hard4_Mean_Eye30_AP": 0.2891
+    },
+    "opt_744_v2": {
+      "abort_count": 0,
+      "max_abs_logit": 26.359,
+      "Side_Body_Rec": 0.97,
+      "Side_Head_Rec": 0.845,
+      "Side_Eye30_Rec": 0.89,
+      "Frontal_Body_Rec": 0.87,
+      "Frontal_Head_AP": 0.5461,
+      "Frontal_Head_Rec": 0.59,
+      "Frontal_Eye30_AP": 0.3855,
+      "Frontal_Eye30_Rec": 0.3945,
+      "Tucked_Body_AP": 0.8858,
+      "Tucked_Body_Rec": 0.905,
+      "Tucked_Head_AP": 0.4693,
+      "Tucked_Head_Rec": 0.5556,
+      "Tucked_Eye30_Rec": 0.6691,
+      "DarkCD_Body_Rec": 0.95,
+      "DarkCD_Head_Rec": 0.76,
+      "DarkCD_Eye30_AP": 0.7753,
+      "DarkCD_Eye30_Rec": 0.7778,
+      "SmallHard_Body_AP": 0.6162,
+      "SmallHard_Body_Rec": 0.6667,
+      "SmallHard_Head_Rec": 0.2177,
+      "SmallHard_Eye30_Rec": 0.1677,
+      "iNat_MagpieDove_AP": 0.6296,
+      "iNat_MagpieDove_Rec": 0.6614,
+      "iNat_MagpieDove_Prec": 0.8865,
+      "Hard4_Mean_Body_AP": 0.8284,
+      "Hard4_Mean_Head_AP": 0.4662,
+      "Hard4_Mean_Eye30_AP": 0.4382
+    },
+    "opt_744_v3": {
+      "abort_count": 0,
+      "max_abs_logit": 25.531,
+      "Side_Body_Rec": 0.965,
+      "Side_Head_Rec": 0.83,
+      "Side_Eye30_Rec": 0.87,
+      "Frontal_Body_Rec": 0.85,
+      "Frontal_Head_AP": 0.4986,
+      "Frontal_Head_Rec": 0.545,
+      "Frontal_Eye30_AP": 0.3508,
+      "Frontal_Eye30_Rec": 0.3618,
+      "Tucked_Body_AP": 0.8657,
+      "Tucked_Body_Rec": 0.875,
+      "Tucked_Head_AP": 0.4366,
+      "Tucked_Head_Rec": 0.4848,
+      "Tucked_Eye30_Rec": 0.5755,
+      "DarkCD_Body_Rec": 0.945,
+      "DarkCD_Head_Rec": 0.72,
+      "DarkCD_Eye30_AP": 0.7655,
+      "DarkCD_Eye30_Rec": 0.7681,
+      "SmallHard_Body_AP": 0.4718,
+      "SmallHard_Body_Rec": 0.4867,
+      "SmallHard_Head_Rec": 0.2041,
+      "SmallHard_Eye30_Rec": 0.1553,
+      "iNat_MagpieDove_AP": 0.559,
+      "iNat_MagpieDove_Rec": 0.5767,
+      "iNat_MagpieDove_Prec": 0.9237,
+      "Hard4_Mean_Body_AP": 0.7813,
+      "Hard4_Mean_Head_AP": 0.444,
+      "Hard4_Mean_Eye30_AP": 0.4056
+    },
+    "opt_744_v4": {
+      "abort_count": 0,
+      "max_abs_logit": 25.906,
+      "Side_Body_Rec": 0.98,
+      "Side_Head_Rec": 0.86,
+      "Side_Eye30_Rec": 0.89,
+      "Frontal_Body_Rec": 0.875,
+      "Frontal_Head_AP": 0.551,
+      "Frontal_Head_Rec": 0.59,
+      "Frontal_Eye30_AP": 0.4259,
+      "Frontal_Eye30_Rec": 0.4397,
+      "Tucked_Body_AP": 0.9008,
+      "Tucked_Body_Rec": 0.91,
+      "Tucked_Head_AP": 0.5389,
+      "Tucked_Head_Rec": 0.5909,
+      "Tucked_Eye30_Rec": 0.6547,
+      "DarkCD_Body_Rec": 0.95,
+      "DarkCD_Head_Rec": 0.795,
+      "DarkCD_Eye30_AP": 0.791,
+      "DarkCD_Eye30_Rec": 0.7971,
+      "SmallHard_Body_AP": 0.5387,
+      "SmallHard_Body_Rec": 0.5733,
+      "SmallHard_Head_Rec": 0.2041,
+      "SmallHard_Eye30_Rec": 0.1491,
+      "iNat_MagpieDove_AP": 0.6135,
+      "iNat_MagpieDove_Rec": 0.6296,
+      "iNat_MagpieDove_Prec": 0.937,
+      "Hard4_Mean_Body_AP": 0.8143,
+      "Hard4_Mean_Head_AP": 0.5044,
+      "Hard4_Mean_Eye30_AP": 0.4441
+    }
+  },
+  "v4_plus_birdnp_neg_cascade": {
+    "thr_used": -0.79,
+    "alone_fp_per_img": 0.1,
+    "alone_clean_frame_pct": 91.0,
+    "with_birdnp_fp_per_img": 0.085,
+    "with_birdnp_clean_frame_pct": 92.5,
+    "fp_vetoed": 3,
+    "fp_veto_rate_pct": 15.0,
+    "birdnp_wraps_overflows": 0
+  },
+  "orig_subsets": {
+    "stock_744": {
+      "Standard_CUB_Test": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.0605,
+          "Recall": 0.265,
+          "Precision": 0.2103,
+          "TP": 53,
+          "Preds": 252,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.0657,
+          "Recall": 0.36,
+          "Precision": 0.1731,
+          "TP": 72,
+          "Preds": 416,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.6882,
+          "Recall": 0.8,
+          "Precision": 0.8205,
+          "TP": 160,
+          "Preds": 195,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.7211,
+          "Recall": 0.7551,
+          "Precision": 0.9193,
+          "TP": 148,
+          "Preds": 161,
+          "GT": 196,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 148
+        },
+        "Eye_IoU50": {
+          "AP": 0.5024,
+          "Recall": 0.5918,
+          "Precision": 0.7205,
+          "TP": 116,
+          "Preds": 161,
+          "GT": 196,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 116
+        },
+        "aborts": 0,
+        "max_abs_logit": 43.344
+      },
+      "Small_Bird_<64px": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.0533,
+          "Recall": 0.15,
+          "Precision": 0.1796,
+          "TP": 30,
+          "Preds": 167,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.0525,
+          "Recall": 0.165,
+          "Precision": 0.171,
+          "TP": 33,
+          "Preds": 193,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.0114,
+          "Recall": 0.03,
+          "Precision": 0.1224,
+          "TP": 6,
+          "Preds": 49,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.0064,
+          "Recall": 0.0064,
+          "Precision": 0.5,
+          "TP": 1,
+          "Preds": 2,
+          "GT": 156,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 1
+        },
+        "Eye_IoU50": {
+          "AP": 0.0,
+          "Recall": 0.0,
+          "Precision": 0.0,
+          "TP": 0,
+          "Preds": 2,
+          "GT": 156,
+          "LR_Polarity_Acc": 0.0,
+          "LR_Matched": 0
+        },
+        "aborts": 0,
+        "max_abs_logit": 31.219
+      },
+      "LowLight_HighISO": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.0934,
+          "Recall": 0.275,
+          "Precision": 0.3216,
+          "TP": 55,
+          "Preds": 171,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.0935,
+          "Recall": 0.345,
+          "Precision": 0.2527,
+          "TP": 69,
+          "Preds": 273,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.4495,
+          "Recall": 0.505,
+          "Precision": 0.7594,
+          "TP": 101,
+          "Preds": 133,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.2532,
+          "Recall": 0.256,
+          "Precision": 0.9298,
+          "TP": 53,
+          "Preds": 57,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 53
+        },
+        "Eye_IoU50": {
+          "AP": 0.1138,
+          "Recall": 0.1498,
+          "Precision": 0.5439,
+          "TP": 31,
+          "Preds": 57,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 31
+        },
+        "aborts": 0,
+        "max_abs_logit": 40.719
+      },
+      "Defocus_Motion_Blur": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.089,
+          "Recall": 0.325,
+          "Precision": 0.2444,
+          "TP": 65,
+          "Preds": 266,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.0861,
+          "Recall": 0.39,
+          "Precision": 0.1955,
+          "TP": 78,
+          "Preds": 399,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.569,
+          "Recall": 0.665,
+          "Precision": 0.7112,
+          "TP": 133,
+          "Preds": 187,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.3239,
+          "Recall": 0.348,
+          "Precision": 0.7889,
+          "TP": 71,
+          "Preds": 90,
+          "GT": 204,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 71
+        },
+        "Eye_IoU50": {
+          "AP": 0.231,
+          "Recall": 0.2745,
+          "Precision": 0.6222,
+          "TP": 56,
+          "Preds": 90,
+          "GT": 204,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 56
+        },
+        "aborts": 0,
+        "max_abs_logit": 38.156
+      },
+      "Cluttered_Occluded": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.0828,
+          "Recall": 0.29,
+          "Precision": 0.2231,
+          "TP": 58,
+          "Preds": 260,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.0683,
+          "Recall": 0.32,
+          "Precision": 0.1608,
+          "TP": 64,
+          "Preds": 398,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.5461,
+          "Recall": 0.68,
+          "Precision": 0.7473,
+          "TP": 136,
+          "Preds": 182,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.5865,
+          "Recall": 0.596,
+          "Precision": 0.9219,
+          "TP": 118,
+          "Preds": 128,
+          "GT": 198,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 118
+        },
+        "Eye_IoU50": {
+          "AP": 0.4146,
+          "Recall": 0.4899,
+          "Precision": 0.7578,
+          "TP": 97,
+          "Preds": 128,
+          "GT": 198,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 97
+        },
+        "aborts": 0,
+        "max_abs_logit": 44.594
+      },
+      "COCO_Wild_Birds": {
+        "num_images": 114,
+        "Body_IoU50": {
+          "AP": 0.0744,
+          "Recall": 0.1712,
+          "Precision": 0.2767,
+          "TP": 44,
+          "Preds": 159,
+          "GT": 257
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.0702,
+          "Recall": 0.1984,
+          "Precision": 0.2417,
+          "TP": 51,
+          "Preds": 211,
+          "GT": 257
+        },
+        "aborts": 0,
+        "max_abs_logit": 38.5
+      },
+      "Negative_NonBird": {
+        "num_images": 200,
+        "Total_FP_per_img": 0.94,
+        "Body_FP_per_img": 0.675,
+        "Head_FP_per_img": 0.2,
+        "Eye_FP_per_img": 0.065,
+        "Clean_Frame_Pct": 59.0,
+        "aborts": 0,
+        "max_abs_logit": 39.125
+      },
+      "Real_Z8_Capture": {
+        "status": 0,
+        "max_abs_logit": 18.562,
+        "raw_count": 10,
+        "mode1_count": 8,
+        "mode1_records": [
+          [
+            59,
+            120,
+            84,
+            64,
+            1000,
+            5
+          ],
+          [
+            213,
+            178,
+            46,
+            60,
+            1000,
+            0
+          ],
+          [
+            214,
+            184,
+            38,
+            38,
+            1000,
+            5
+          ],
+          [
+            55,
+            61,
+            55,
+            33,
+            1000,
+            1
+          ],
+          [
+            216,
+            157,
+            23,
+            18,
+            1000,
+            1
+          ],
+          [
+            60,
+            58,
+            12,
+            10,
+            990,
+            2
+          ],
+          [
+            312,
+            117,
+            45,
+            39,
+            768,
+            5
+          ],
+          [
+            68,
+            101,
+            105,
+            109,
+            765,
+            4
+          ]
+        ],
+        "counts_by_group": {
+          "Body(0/4/5)": 5,
+          "Head(1)": 2,
+          "RightEye(2)": 1,
+          "LeftEye(3)": 0
+        }
+      }
+    },
+    "opt_744_v2": {
+      "Standard_CUB_Test": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9591,
+          "Recall": 0.96,
+          "Precision": 0.96,
+          "TP": 192,
+          "Preds": 200,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9591,
+          "Recall": 0.96,
+          "Precision": 0.9505,
+          "TP": 192,
+          "Preds": 202,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.8393,
+          "Recall": 0.85,
+          "Precision": 0.9659,
+          "TP": 170,
+          "Preds": 176,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.8188,
+          "Recall": 0.852,
+          "Precision": 0.8978,
+          "TP": 167,
+          "Preds": 186,
+          "GT": 196,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 167
+        },
+        "Eye_IoU50": {
+          "AP": 0.6598,
+          "Recall": 0.7296,
+          "Precision": 0.7688,
+          "TP": 143,
+          "Preds": 186,
+          "GT": 196,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 143
+        },
+        "aborts": 0,
+        "max_abs_logit": 24.844
+      },
+      "Small_Bird_<64px": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.6198,
+          "Recall": 0.665,
+          "Precision": 0.7389,
+          "TP": 133,
+          "Preds": 180,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.5198,
+          "Recall": 0.685,
+          "Precision": 0.4692,
+          "TP": 137,
+          "Preds": 292,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.1768,
+          "Recall": 0.25,
+          "Precision": 0.4854,
+          "TP": 50,
+          "Preds": 103,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.2693,
+          "Recall": 0.3269,
+          "Precision": 0.6,
+          "TP": 51,
+          "Preds": 85,
+          "GT": 156,
+          "LR_Polarity_Acc": 0.8824,
+          "LR_Matched": 51
+        },
+        "Eye_IoU50": {
+          "AP": 0.085,
+          "Recall": 0.1603,
+          "Precision": 0.2941,
+          "TP": 25,
+          "Preds": 85,
+          "GT": 156,
+          "LR_Polarity_Acc": 0.88,
+          "LR_Matched": 25
+        },
+        "aborts": 0,
+        "max_abs_logit": 17.703
+      },
+      "LowLight_HighISO": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9508,
+          "Recall": 0.955,
+          "Precision": 0.9745,
+          "TP": 191,
+          "Preds": 196,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9508,
+          "Recall": 0.955,
+          "Precision": 0.9695,
+          "TP": 191,
+          "Preds": 197,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.7084,
+          "Recall": 0.725,
+          "Precision": 0.9416,
+          "TP": 145,
+          "Preds": 154,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.587,
+          "Recall": 0.6135,
+          "Precision": 0.8523,
+          "TP": 127,
+          "Preds": 149,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 127
+        },
+        "Eye_IoU50": {
+          "AP": 0.3784,
+          "Recall": 0.4444,
+          "Precision": 0.6174,
+          "TP": 92,
+          "Preds": 149,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 92
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.094
+      },
+      "Defocus_Motion_Blur": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.8969,
+          "Recall": 0.905,
+          "Precision": 0.9628,
+          "TP": 181,
+          "Preds": 188,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.8969,
+          "Recall": 0.905,
+          "Precision": 0.9628,
+          "TP": 181,
+          "Preds": 188,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.72,
+          "Recall": 0.735,
+          "Precision": 0.9608,
+          "TP": 147,
+          "Preds": 153,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.5575,
+          "Recall": 0.6127,
+          "Precision": 0.8065,
+          "TP": 125,
+          "Preds": 155,
+          "GT": 204,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 125
+        },
+        "Eye_IoU50": {
+          "AP": 0.3511,
+          "Recall": 0.4363,
+          "Precision": 0.5742,
+          "TP": 89,
+          "Preds": 155,
+          "GT": 204,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 89
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.75
+      },
+      "Cluttered_Occluded": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9179,
+          "Recall": 0.92,
+          "Precision": 0.9388,
+          "TP": 184,
+          "Preds": 196,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9179,
+          "Recall": 0.92,
+          "Precision": 0.934,
+          "TP": 184,
+          "Preds": 197,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.7533,
+          "Recall": 0.77,
+          "Precision": 0.939,
+          "TP": 154,
+          "Preds": 164,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.7304,
+          "Recall": 0.7525,
+          "Precision": 0.8922,
+          "TP": 149,
+          "Preds": 167,
+          "GT": 198,
+          "LR_Polarity_Acc": 0.9933,
+          "LR_Matched": 149
+        },
+        "Eye_IoU50": {
+          "AP": 0.6277,
+          "Recall": 0.6768,
+          "Precision": 0.8024,
+          "TP": 134,
+          "Preds": 167,
+          "GT": 198,
+          "LR_Polarity_Acc": 0.9925,
+          "LR_Matched": 134
+        },
+        "aborts": 0,
+        "max_abs_logit": 25.438
+      },
+      "COCO_Wild_Birds": {
+        "num_images": 114,
+        "Body_IoU50": {
+          "AP": 0.1704,
+          "Recall": 0.1907,
+          "Precision": 0.6806,
+          "TP": 49,
+          "Preds": 72,
+          "GT": 257
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.1722,
+          "Recall": 0.1946,
+          "Precision": 0.6329,
+          "TP": 50,
+          "Preds": 79,
+          "GT": 257
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.109
+      },
+      "Negative_NonBird": {
+        "num_images": 200,
+        "Total_FP_per_img": 0.22,
+        "Body_FP_per_img": 0.19,
+        "Head_FP_per_img": 0.005,
+        "Eye_FP_per_img": 0.025,
+        "Clean_Frame_Pct": 82.0,
+        "aborts": 0,
+        "max_abs_logit": 23.766
+      },
+      "Real_Z8_Capture": {
+        "status": 0,
+        "max_abs_logit": 14.352,
+        "raw_count": 11,
+        "mode1_count": 7,
+        "mode1_records": [
+          [
+            60,
+            58,
+            13,
+            10,
+            949,
+            2
+          ],
+          [
+            70,
+            104,
+            110,
+            115,
+            864,
+            4
+          ],
+          [
+            54,
+            67,
+            58,
+            48,
+            862,
+            1
+          ],
+          [
+            215,
+            157,
+            7,
+            7,
+            819,
+            3
+          ],
+          [
+            307,
+            118,
+            72,
+            60,
+            807,
+            4
+          ],
+          [
+            206,
+            183,
+            55,
+            59,
+            609,
+            0
+          ],
+          [
+            311,
+            118,
+            52,
+            45,
+            468,
+            5
+          ]
+        ],
+        "counts_by_group": {
+          "Body(0/4/5)": 4,
+          "Head(1)": 1,
+          "RightEye(2)": 1,
+          "LeftEye(3)": 1
+        }
+      }
+    },
+    "opt_744_v3": {
+      "Standard_CUB_Test": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9543,
+          "Recall": 0.955,
+          "Precision": 0.9845,
+          "TP": 191,
+          "Preds": 194,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9543,
+          "Recall": 0.955,
+          "Precision": 0.9795,
+          "TP": 191,
+          "Preds": 195,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.8128,
+          "Recall": 0.83,
+          "Precision": 0.9651,
+          "TP": 166,
+          "Preds": 172,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.7884,
+          "Recall": 0.8214,
+          "Precision": 0.8846,
+          "TP": 161,
+          "Preds": 182,
+          "GT": 196,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 161
+        },
+        "Eye_IoU50": {
+          "AP": 0.6615,
+          "Recall": 0.7296,
+          "Precision": 0.7857,
+          "TP": 143,
+          "Preds": 182,
+          "GT": 196,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 143
+        },
+        "aborts": 0,
+        "max_abs_logit": 25.328
+      },
+      "Small_Bird_<64px": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.5094,
+          "Recall": 0.53,
+          "Precision": 0.8618,
+          "TP": 106,
+          "Preds": 123,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.3795,
+          "Recall": 0.535,
+          "Precision": 0.5297,
+          "TP": 107,
+          "Preds": 202,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.152,
+          "Recall": 0.225,
+          "Precision": 0.5625,
+          "TP": 45,
+          "Preds": 80,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.2779,
+          "Recall": 0.3333,
+          "Precision": 0.642,
+          "TP": 52,
+          "Preds": 81,
+          "GT": 156,
+          "LR_Polarity_Acc": 0.8846,
+          "LR_Matched": 52
+        },
+        "Eye_IoU50": {
+          "AP": 0.0757,
+          "Recall": 0.1603,
+          "Precision": 0.3086,
+          "TP": 25,
+          "Preds": 81,
+          "GT": 156,
+          "LR_Polarity_Acc": 0.88,
+          "LR_Matched": 25
+        },
+        "aborts": 0,
+        "max_abs_logit": 17.453
+      },
+      "LowLight_HighISO": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9063,
+          "Recall": 0.91,
+          "Precision": 0.9838,
+          "TP": 182,
+          "Preds": 185,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9063,
+          "Recall": 0.91,
+          "Precision": 0.9785,
+          "TP": 182,
+          "Preds": 186,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.6695,
+          "Recall": 0.685,
+          "Precision": 0.9648,
+          "TP": 137,
+          "Preds": 142,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.5684,
+          "Recall": 0.5942,
+          "Precision": 0.8913,
+          "TP": 123,
+          "Preds": 138,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 123
+        },
+        "Eye_IoU50": {
+          "AP": 0.359,
+          "Recall": 0.4348,
+          "Precision": 0.6522,
+          "TP": 90,
+          "Preds": 138,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 90
+        },
+        "aborts": 0,
+        "max_abs_logit": 21.672
+      },
+      "Defocus_Motion_Blur": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.857,
+          "Recall": 0.865,
+          "Precision": 0.9611,
+          "TP": 173,
+          "Preds": 180,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.857,
+          "Recall": 0.865,
+          "Precision": 0.9611,
+          "TP": 173,
+          "Preds": 180,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.7001,
+          "Recall": 0.71,
+          "Precision": 0.9467,
+          "TP": 142,
+          "Preds": 150,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.5238,
+          "Recall": 0.5735,
+          "Precision": 0.7959,
+          "TP": 117,
+          "Preds": 147,
+          "GT": 204,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 117
+        },
+        "Eye_IoU50": {
+          "AP": 0.3613,
+          "Recall": 0.4363,
+          "Precision": 0.6054,
+          "TP": 89,
+          "Preds": 147,
+          "GT": 204,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 89
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.906
+      },
+      "Cluttered_Occluded": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.8916,
+          "Recall": 0.895,
+          "Precision": 0.9835,
+          "TP": 179,
+          "Preds": 182,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.8916,
+          "Recall": 0.895,
+          "Precision": 0.9835,
+          "TP": 179,
+          "Preds": 182,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.7143,
+          "Recall": 0.725,
+          "Precision": 0.9539,
+          "TP": 145,
+          "Preds": 152,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.7135,
+          "Recall": 0.7323,
+          "Precision": 0.9177,
+          "TP": 145,
+          "Preds": 158,
+          "GT": 198,
+          "LR_Polarity_Acc": 0.9931,
+          "LR_Matched": 145
+        },
+        "Eye_IoU50": {
+          "AP": 0.6121,
+          "Recall": 0.6515,
+          "Precision": 0.8165,
+          "TP": 129,
+          "Preds": 158,
+          "GT": 198,
+          "LR_Polarity_Acc": 0.9922,
+          "LR_Matched": 129
+        },
+        "aborts": 0,
+        "max_abs_logit": 25.531
+      },
+      "COCO_Wild_Birds": {
+        "num_images": 114,
+        "Body_IoU50": {
+          "AP": 0.1633,
+          "Recall": 0.1712,
+          "Precision": 0.8302,
+          "TP": 44,
+          "Preds": 53,
+          "GT": 257
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.1628,
+          "Recall": 0.1712,
+          "Precision": 0.7857,
+          "TP": 44,
+          "Preds": 56,
+          "GT": 257
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.156
+      },
+      "Negative_NonBird": {
+        "num_images": 200,
+        "Total_FP_per_img": 0.065,
+        "Body_FP_per_img": 0.045,
+        "Head_FP_per_img": 0.005,
+        "Eye_FP_per_img": 0.015,
+        "Clean_Frame_Pct": 94.5,
+        "aborts": 0,
+        "max_abs_logit": 23.109
+      },
+      "Real_Z8_Capture": {
+        "status": 0,
+        "max_abs_logit": 15.133,
+        "raw_count": 9,
+        "mode1_count": 3,
+        "mode1_records": [
+          [
+            60,
+            58,
+            13,
+            10,
+            908,
+            2
+          ],
+          [
+            70,
+            105,
+            113,
+            117,
+            837,
+            4
+          ],
+          [
+            308,
+            118,
+            71,
+            58,
+            771,
+            4
+          ]
+        ],
+        "counts_by_group": {
+          "Body(0/4/5)": 2,
+          "Head(1)": 0,
+          "RightEye(2)": 1,
+          "LeftEye(3)": 0
+        }
+      }
+    },
+    "opt_744_v4": {
+      "Standard_CUB_Test": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9646,
+          "Recall": 0.965,
+          "Precision": 0.9847,
+          "TP": 193,
+          "Preds": 196,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9646,
+          "Recall": 0.965,
+          "Precision": 0.9797,
+          "TP": 193,
+          "Preds": 197,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.8487,
+          "Recall": 0.86,
+          "Precision": 0.9718,
+          "TP": 172,
+          "Preds": 177,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.8081,
+          "Recall": 0.8469,
+          "Precision": 0.883,
+          "TP": 166,
+          "Preds": 188,
+          "GT": 196,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 166
+        },
+        "Eye_IoU50": {
+          "AP": 0.6762,
+          "Recall": 0.7449,
+          "Precision": 0.7766,
+          "TP": 146,
+          "Preds": 188,
+          "GT": 196,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 146
+        },
+        "aborts": 0,
+        "max_abs_logit": 25.531
+      },
+      "Small_Bird_<64px": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.5694,
+          "Recall": 0.6,
+          "Precision": 0.8511,
+          "TP": 120,
+          "Preds": 141,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.4401,
+          "Recall": 0.61,
+          "Precision": 0.5259,
+          "TP": 122,
+          "Preds": 232,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.1618,
+          "Recall": 0.23,
+          "Precision": 0.5111,
+          "TP": 46,
+          "Preds": 90,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.2689,
+          "Recall": 0.3269,
+          "Precision": 0.573,
+          "TP": 51,
+          "Preds": 89,
+          "GT": 156,
+          "LR_Polarity_Acc": 0.8824,
+          "LR_Matched": 51
+        },
+        "Eye_IoU50": {
+          "AP": 0.1065,
+          "Recall": 0.1795,
+          "Precision": 0.3146,
+          "TP": 28,
+          "Preds": 89,
+          "GT": 156,
+          "LR_Polarity_Acc": 0.9286,
+          "LR_Matched": 28
+        },
+        "aborts": 0,
+        "max_abs_logit": 17.469
+      },
+      "LowLight_HighISO": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9369,
+          "Recall": 0.94,
+          "Precision": 0.9843,
+          "TP": 188,
+          "Preds": 191,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9369,
+          "Recall": 0.94,
+          "Precision": 0.9792,
+          "TP": 188,
+          "Preds": 192,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.6762,
+          "Recall": 0.7,
+          "Precision": 0.9459,
+          "TP": 140,
+          "Preds": 148,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.6057,
+          "Recall": 0.6329,
+          "Precision": 0.8562,
+          "TP": 131,
+          "Preds": 153,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 131
+        },
+        "Eye_IoU50": {
+          "AP": 0.3891,
+          "Recall": 0.4686,
+          "Precision": 0.634,
+          "TP": 97,
+          "Preds": 153,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 97
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.078
+      },
+      "Defocus_Motion_Blur": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.8708,
+          "Recall": 0.88,
+          "Precision": 0.9565,
+          "TP": 176,
+          "Preds": 184,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.8708,
+          "Recall": 0.88,
+          "Precision": 0.9565,
+          "TP": 176,
+          "Preds": 184,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.7177,
+          "Recall": 0.73,
+          "Precision": 0.9542,
+          "TP": 146,
+          "Preds": 153,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.5502,
+          "Recall": 0.6029,
+          "Precision": 0.7688,
+          "TP": 123,
+          "Preds": 160,
+          "GT": 204,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 123
+        },
+        "Eye_IoU50": {
+          "AP": 0.3589,
+          "Recall": 0.4412,
+          "Precision": 0.5625,
+          "TP": 90,
+          "Preds": 160,
+          "GT": 204,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 90
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.672
+      },
+      "Cluttered_Occluded": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9112,
+          "Recall": 0.915,
+          "Precision": 0.9786,
+          "TP": 183,
+          "Preds": 187,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9112,
+          "Recall": 0.915,
+          "Precision": 0.9786,
+          "TP": 183,
+          "Preds": 187,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.7181,
+          "Recall": 0.735,
+          "Precision": 0.9363,
+          "TP": 147,
+          "Preds": 157,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.7341,
+          "Recall": 0.7576,
+          "Precision": 0.9036,
+          "TP": 150,
+          "Preds": 166,
+          "GT": 198,
+          "LR_Polarity_Acc": 0.9867,
+          "LR_Matched": 150
+        },
+        "Eye_IoU50": {
+          "AP": 0.6213,
+          "Recall": 0.6717,
+          "Precision": 0.8012,
+          "TP": 133,
+          "Preds": 166,
+          "GT": 198,
+          "LR_Polarity_Acc": 0.985,
+          "LR_Matched": 133
+        },
+        "aborts": 0,
+        "max_abs_logit": 25.969
+      },
+      "COCO_Wild_Birds": {
+        "num_images": 114,
+        "Body_IoU50": {
+          "AP": 0.167,
+          "Recall": 0.179,
+          "Precision": 0.7797,
+          "TP": 46,
+          "Preds": 59,
+          "GT": 257
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.1665,
+          "Recall": 0.179,
+          "Precision": 0.7419,
+          "TP": 46,
+          "Preds": 62,
+          "GT": 257
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.391
+      },
+      "Negative_NonBird": {
+        "num_images": 200,
+        "Total_FP_per_img": 0.1,
+        "Body_FP_per_img": 0.075,
+        "Head_FP_per_img": 0.005,
+        "Eye_FP_per_img": 0.02,
+        "Clean_Frame_Pct": 91.0,
+        "aborts": 0,
+        "max_abs_logit": 23.156
+      },
+      "Real_Z8_Capture": {
+        "status": 0,
+        "max_abs_logit": 15.219,
+        "raw_count": 9,
+        "mode1_count": 3,
+        "mode1_records": [
+          [
+            60,
+            58,
+            13,
+            10,
+            903,
+            2
+          ],
+          [
+            70,
+            105,
+            114,
+            117,
+            843,
+            4
+          ],
+          [
+            308,
+            117,
+            71,
+            59,
+            801,
+            4
+          ]
+        ],
+        "counts_by_group": {
+          "Body(0/4/5)": 2,
+          "Head(1)": 0,
+          "RightEye(2)": 1,
+          "LeftEye(3)": 0
+        }
+      }
+    }
+  },
+  "pose_subsets": {
+    "stock_744": {
+      "Pose_Side_Profile_Clear": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.0921,
+          "Recall": 0.33,
+          "Precision": 0.2651,
+          "TP": 66,
+          "Preds": 249,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.083,
+          "Recall": 0.405,
+          "Precision": 0.1971,
+          "TP": 81,
+          "Preds": 411,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.7343,
+          "Recall": 0.82,
+          "Precision": 0.8159,
+          "TP": 164,
+          "Preds": 201,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.7758,
+          "Recall": 0.78,
+          "Precision": 0.9512,
+          "TP": 156,
+          "Preds": 164,
+          "GT": 200,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 156
+        },
+        "Eye_IoU50": {
+          "AP": 0.5909,
+          "Recall": 0.645,
+          "Precision": 0.7866,
+          "TP": 129,
+          "Preds": 164,
+          "GT": 200,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 129
+        },
+        "aborts": 0,
+        "max_abs_logit": 45.656
+      },
+      "Pose_Frontal_DualEye": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.1512,
+          "Recall": 0.4,
+          "Precision": 0.3636,
+          "TP": 80,
+          "Preds": 220,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.1341,
+          "Recall": 0.49,
+          "Precision": 0.2642,
+          "TP": 98,
+          "Preds": 371,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.5712,
+          "Recall": 0.665,
+          "Precision": 0.7151,
+          "TP": 133,
+          "Preds": 186,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.3055,
+          "Recall": 0.3166,
+          "Precision": 0.8936,
+          "TP": 126,
+          "Preds": 141,
+          "GT": 398,
+          "LR_Polarity_Acc": 0.9603,
+          "LR_Matched": 126
+        },
+        "Eye_IoU50": {
+          "AP": 0.1707,
+          "Recall": 0.2111,
+          "Precision": 0.5957,
+          "TP": 84,
+          "Preds": 141,
+          "GT": 398,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 84
+        },
+        "aborts": 0,
+        "max_abs_logit": 38.0
+      },
+      "Pose_Tucked_Compact": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.248,
+          "Recall": 0.615,
+          "Precision": 0.3832,
+          "TP": 123,
+          "Preds": 321,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.2197,
+          "Recall": 0.65,
+          "Precision": 0.3258,
+          "TP": 130,
+          "Preds": 399,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.3642,
+          "Recall": 0.4747,
+          "Precision": 0.5137,
+          "TP": 94,
+          "Preds": 183,
+          "GT": 198
+        },
+        "Eye_IoU30": {
+          "AP": 0.1858,
+          "Recall": 0.2878,
+          "Precision": 0.6154,
+          "TP": 40,
+          "Preds": 65,
+          "GT": 139,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 40
+        },
+        "Eye_IoU50": {
+          "AP": 0.0996,
+          "Recall": 0.1942,
+          "Precision": 0.4154,
+          "TP": 27,
+          "Preds": 65,
+          "GT": 139,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 27
+        },
+        "aborts": 0,
+        "max_abs_logit": 40.312
+      },
+      "Pose_Dark_Corvid_Dove": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.0845,
+          "Recall": 0.31,
+          "Precision": 0.249,
+          "TP": 62,
+          "Preds": 249,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.0818,
+          "Recall": 0.39,
+          "Precision": 0.1935,
+          "TP": 78,
+          "Preds": 403,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.6803,
+          "Recall": 0.78,
+          "Precision": 0.8083,
+          "TP": 156,
+          "Preds": 193,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.6652,
+          "Recall": 0.6667,
+          "Precision": 0.9517,
+          "TP": 138,
+          "Preds": 145,
+          "GT": 207,
+          "LR_Polarity_Acc": 0.9783,
+          "LR_Matched": 138
+        },
+        "Eye_IoU50": {
+          "AP": 0.5184,
+          "Recall": 0.5652,
+          "Precision": 0.8069,
+          "TP": 117,
+          "Preds": 145,
+          "GT": 207,
+          "LR_Polarity_Acc": 0.9744,
+          "LR_Matched": 117
+        },
+        "aborts": 0,
+        "max_abs_logit": 39.594
+      },
+      "Pose_Small_Frontal_Tucked": {
+        "num_images": 150,
+        "Body_IoU50": {
+          "AP": 0.0336,
+          "Recall": 0.1,
+          "Precision": 0.1389,
+          "TP": 15,
+          "Preds": 108,
+          "GT": 150
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.0276,
+          "Recall": 0.1,
+          "Precision": 0.1154,
+          "TP": 15,
+          "Preds": 130,
+          "GT": 150
+        },
+        "Head_IoU50": {
+          "AP": 0.0038,
+          "Recall": 0.0204,
+          "Precision": 0.0833,
+          "TP": 3,
+          "Preds": 36,
+          "GT": 147
+        },
+        "Eye_IoU30": {
+          "AP": 0.0,
+          "Recall": 0.0,
+          "Precision": 0.0,
+          "TP": 0,
+          "Preds": 3,
+          "GT": 161,
+          "LR_Polarity_Acc": 0.0,
+          "LR_Matched": 0
+        },
+        "Eye_IoU50": {
+          "AP": 0.0,
+          "Recall": 0.0,
+          "Precision": 0.0,
+          "TP": 0,
+          "Preds": 3,
+          "GT": 161,
+          "LR_Polarity_Acc": 0.0,
+          "LR_Matched": 0
+        },
+        "aborts": 0,
+        "max_abs_logit": 39.562
+      },
+      "Pose_iNat_Magpie_Dove": {
+        "num_images": 155,
+        "Body_IoU50": {
+          "AP": 0.1377,
+          "Recall": 0.3492,
+          "Precision": 0.335,
+          "TP": 66,
+          "Preds": 197,
+          "GT": 189
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.1322,
+          "Recall": 0.4392,
+          "Precision": 0.261,
+          "TP": 83,
+          "Preds": 318,
+          "GT": 189
+        },
+        "aborts": 0,
+        "max_abs_logit": 39.312
+      },
+      "_meta": {
+        "total_eval_images": 1105,
+        "elapsed_seconds": 729.3,
+        "abort_count": 0,
+        "global_max_abs_logit": 45.656
+      }
+    },
+    "opt_744_v2": {
+      "Pose_Side_Profile_Clear": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9673,
+          "Recall": 0.97,
+          "Precision": 0.9749,
+          "TP": 194,
+          "Preds": 199,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9673,
+          "Recall": 0.97,
+          "Precision": 0.97,
+          "TP": 194,
+          "Preds": 200,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.8089,
+          "Recall": 0.845,
+          "Precision": 0.8989,
+          "TP": 169,
+          "Preds": 188,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.885,
+          "Recall": 0.89,
+          "Precision": 0.957,
+          "TP": 178,
+          "Preds": 186,
+          "GT": 200,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 178
+        },
+        "Eye_IoU50": {
+          "AP": 0.805,
+          "Recall": 0.83,
+          "Precision": 0.8925,
+          "TP": 166,
+          "Preds": 186,
+          "GT": 200,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 166
+        },
+        "aborts": 0,
+        "max_abs_logit": 26.359
+      },
+      "Pose_Frontal_DualEye": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.8652,
+          "Recall": 0.87,
+          "Precision": 0.9613,
+          "TP": 174,
+          "Preds": 181,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.8652,
+          "Recall": 0.87,
+          "Precision": 0.9613,
+          "TP": 174,
+          "Preds": 181,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.5461,
+          "Recall": 0.59,
+          "Precision": 0.8551,
+          "TP": 118,
+          "Preds": 138,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.3855,
+          "Recall": 0.3945,
+          "Precision": 0.8971,
+          "TP": 157,
+          "Preds": 175,
+          "GT": 398,
+          "LR_Polarity_Acc": 0.9745,
+          "LR_Matched": 157
+        },
+        "Eye_IoU50": {
+          "AP": 0.2989,
+          "Recall": 0.3291,
+          "Precision": 0.7486,
+          "TP": 131,
+          "Preds": 175,
+          "GT": 398,
+          "LR_Polarity_Acc": 0.9847,
+          "LR_Matched": 131
+        },
+        "aborts": 0,
+        "max_abs_logit": 21.172
+      },
+      "Pose_Tucked_Compact": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.8858,
+          "Recall": 0.905,
+          "Precision": 0.9188,
+          "TP": 181,
+          "Preds": 197,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.8857,
+          "Recall": 0.905,
+          "Precision": 0.896,
+          "TP": 181,
+          "Preds": 202,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.4693,
+          "Recall": 0.5556,
+          "Precision": 0.7143,
+          "TP": 110,
+          "Preds": 154,
+          "GT": 198
+        },
+        "Eye_IoU30": {
+          "AP": 0.4821,
+          "Recall": 0.6691,
+          "Precision": 0.6458,
+          "TP": 93,
+          "Preds": 144,
+          "GT": 139,
+          "LR_Polarity_Acc": 0.9785,
+          "LR_Matched": 93
+        },
+        "Eye_IoU50": {
+          "AP": 0.3328,
+          "Recall": 0.5108,
+          "Precision": 0.4931,
+          "TP": 71,
+          "Preds": 144,
+          "GT": 139,
+          "LR_Polarity_Acc": 0.9859,
+          "LR_Matched": 71
+        },
+        "aborts": 0,
+        "max_abs_logit": 24.656
+      },
+      "Pose_Dark_Corvid_Dove": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9465,
+          "Recall": 0.95,
+          "Precision": 0.9406,
+          "TP": 190,
+          "Preds": 202,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9462,
+          "Recall": 0.95,
+          "Precision": 0.9268,
+          "TP": 190,
+          "Preds": 205,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.7214,
+          "Recall": 0.76,
+          "Precision": 0.8994,
+          "TP": 152,
+          "Preds": 169,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.7753,
+          "Recall": 0.7778,
+          "Precision": 0.9641,
+          "TP": 161,
+          "Preds": 167,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 161
+        },
+        "Eye_IoU50": {
+          "AP": 0.6995,
+          "Recall": 0.7101,
+          "Precision": 0.8802,
+          "TP": 147,
+          "Preds": 167,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 147
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.734
+      },
+      "Pose_Small_Frontal_Tucked": {
+        "num_images": 150,
+        "Body_IoU50": {
+          "AP": 0.6162,
+          "Recall": 0.6667,
+          "Precision": 0.7407,
+          "TP": 100,
+          "Preds": 135,
+          "GT": 150
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.4846,
+          "Recall": 0.6733,
+          "Precision": 0.4903,
+          "TP": 101,
+          "Preds": 206,
+          "GT": 150
+        },
+        "Head_IoU50": {
+          "AP": 0.128,
+          "Recall": 0.2177,
+          "Precision": 0.4324,
+          "TP": 32,
+          "Preds": 74,
+          "GT": 147
+        },
+        "Eye_IoU30": {
+          "AP": 0.1098,
+          "Recall": 0.1677,
+          "Precision": 0.54,
+          "TP": 27,
+          "Preds": 50,
+          "GT": 161,
+          "LR_Polarity_Acc": 0.7037,
+          "LR_Matched": 27
+        },
+        "Eye_IoU50": {
+          "AP": 0.0304,
+          "Recall": 0.0683,
+          "Precision": 0.22,
+          "TP": 11,
+          "Preds": 50,
+          "GT": 161,
+          "LR_Polarity_Acc": 0.7273,
+          "LR_Matched": 11
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.984
+      },
+      "Pose_iNat_Magpie_Dove": {
+        "num_images": 155,
+        "Body_IoU50": {
+          "AP": 0.6296,
+          "Recall": 0.6614,
+          "Precision": 0.8865,
+          "TP": 125,
+          "Preds": 141,
+          "GT": 189
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.6287,
+          "Recall": 0.6614,
+          "Precision": 0.8803,
+          "TP": 125,
+          "Preds": 142,
+          "GT": 189
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.75
+      },
+      "_meta": {
+        "total_eval_images": 1105,
+        "elapsed_seconds": 728.3,
+        "abort_count": 0,
+        "global_max_abs_logit": 26.359
+      }
+    },
+    "opt_744_v3": {
+      "Pose_Side_Profile_Clear": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9624,
+          "Recall": 0.965,
+          "Precision": 0.9897,
+          "TP": 193,
+          "Preds": 195,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9624,
+          "Recall": 0.965,
+          "Precision": 0.9897,
+          "TP": 193,
+          "Preds": 195,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.7987,
+          "Recall": 0.83,
+          "Precision": 0.9121,
+          "TP": 166,
+          "Preds": 182,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.8641,
+          "Recall": 0.87,
+          "Precision": 0.9405,
+          "TP": 174,
+          "Preds": 185,
+          "GT": 200,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 174
+        },
+        "Eye_IoU50": {
+          "AP": 0.8048,
+          "Recall": 0.825,
+          "Precision": 0.8919,
+          "TP": 165,
+          "Preds": 185,
+          "GT": 200,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 165
+        },
+        "aborts": 0,
+        "max_abs_logit": 25.531
+      },
+      "Pose_Frontal_DualEye": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.8483,
+          "Recall": 0.85,
+          "Precision": 0.977,
+          "TP": 170,
+          "Preds": 174,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.8483,
+          "Recall": 0.85,
+          "Precision": 0.977,
+          "TP": 170,
+          "Preds": 174,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.4986,
+          "Recall": 0.545,
+          "Precision": 0.8651,
+          "TP": 109,
+          "Preds": 126,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.3508,
+          "Recall": 0.3618,
+          "Precision": 0.8727,
+          "TP": 144,
+          "Preds": 165,
+          "GT": 398,
+          "LR_Polarity_Acc": 0.9792,
+          "LR_Matched": 144
+        },
+        "Eye_IoU50": {
+          "AP": 0.2891,
+          "Recall": 0.3166,
+          "Precision": 0.7636,
+          "TP": 126,
+          "Preds": 165,
+          "GT": 398,
+          "LR_Polarity_Acc": 0.9921,
+          "LR_Matched": 126
+        },
+        "aborts": 0,
+        "max_abs_logit": 21.594
+      },
+      "Pose_Tucked_Compact": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.8657,
+          "Recall": 0.875,
+          "Precision": 0.9511,
+          "TP": 175,
+          "Preds": 184,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.8653,
+          "Recall": 0.875,
+          "Precision": 0.9358,
+          "TP": 175,
+          "Preds": 187,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.4366,
+          "Recall": 0.4848,
+          "Precision": 0.7742,
+          "TP": 96,
+          "Preds": 124,
+          "GT": 198
+        },
+        "Eye_IoU30": {
+          "AP": 0.407,
+          "Recall": 0.5755,
+          "Precision": 0.678,
+          "TP": 80,
+          "Preds": 118,
+          "GT": 139,
+          "LR_Polarity_Acc": 0.9875,
+          "LR_Matched": 80
+        },
+        "Eye_IoU50": {
+          "AP": 0.2914,
+          "Recall": 0.4748,
+          "Precision": 0.5593,
+          "TP": 66,
+          "Preds": 118,
+          "GT": 139,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 66
+        },
+        "aborts": 0,
+        "max_abs_logit": 24.781
+      },
+      "Pose_Dark_Corvid_Dove": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9394,
+          "Recall": 0.945,
+          "Precision": 0.9742,
+          "TP": 189,
+          "Preds": 194,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9394,
+          "Recall": 0.945,
+          "Precision": 0.9692,
+          "TP": 189,
+          "Preds": 195,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.6835,
+          "Recall": 0.72,
+          "Precision": 0.8889,
+          "TP": 144,
+          "Preds": 162,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.7655,
+          "Recall": 0.7681,
+          "Precision": 0.9636,
+          "TP": 159,
+          "Preds": 165,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 159
+        },
+        "Eye_IoU50": {
+          "AP": 0.6969,
+          "Recall": 0.7101,
+          "Precision": 0.8909,
+          "TP": 147,
+          "Preds": 165,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 147
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.062
+      },
+      "Pose_Small_Frontal_Tucked": {
+        "num_images": 150,
+        "Body_IoU50": {
+          "AP": 0.4718,
+          "Recall": 0.4867,
+          "Precision": 0.9125,
+          "TP": 73,
+          "Preds": 80,
+          "GT": 150
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.3405,
+          "Recall": 0.4867,
+          "Precision": 0.6033,
+          "TP": 73,
+          "Preds": 121,
+          "GT": 150
+        },
+        "Head_IoU50": {
+          "AP": 0.1572,
+          "Recall": 0.2041,
+          "Precision": 0.566,
+          "TP": 30,
+          "Preds": 53,
+          "GT": 147
+        },
+        "Eye_IoU30": {
+          "AP": 0.099,
+          "Recall": 0.1553,
+          "Precision": 0.5208,
+          "TP": 25,
+          "Preds": 48,
+          "GT": 161,
+          "LR_Polarity_Acc": 0.72,
+          "LR_Matched": 25
+        },
+        "Eye_IoU50": {
+          "AP": 0.0262,
+          "Recall": 0.0683,
+          "Precision": 0.2292,
+          "TP": 11,
+          "Preds": 48,
+          "GT": 161,
+          "LR_Polarity_Acc": 0.8182,
+          "LR_Matched": 11
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.922
+      },
+      "Pose_iNat_Magpie_Dove": {
+        "num_images": 155,
+        "Body_IoU50": {
+          "AP": 0.559,
+          "Recall": 0.5767,
+          "Precision": 0.9237,
+          "TP": 109,
+          "Preds": 118,
+          "GT": 189
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.5581,
+          "Recall": 0.5767,
+          "Precision": 0.916,
+          "TP": 109,
+          "Preds": 119,
+          "GT": 189
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.516
+      },
+      "_meta": {
+        "total_eval_images": 1105,
+        "elapsed_seconds": 430.4,
+        "abort_count": 0,
+        "global_max_abs_logit": 25.531
+      }
+    },
+    "opt_744_v4": {
+      "Pose_Side_Profile_Clear": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9765,
+          "Recall": 0.98,
+          "Precision": 0.9849,
+          "TP": 196,
+          "Preds": 199,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9765,
+          "Recall": 0.98,
+          "Precision": 0.9849,
+          "TP": 196,
+          "Preds": 199,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.8261,
+          "Recall": 0.86,
+          "Precision": 0.9297,
+          "TP": 172,
+          "Preds": 185,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.8856,
+          "Recall": 0.89,
+          "Precision": 0.9519,
+          "TP": 178,
+          "Preds": 187,
+          "GT": 200,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 178
+        },
+        "Eye_IoU50": {
+          "AP": 0.779,
+          "Recall": 0.805,
+          "Precision": 0.861,
+          "TP": 161,
+          "Preds": 187,
+          "GT": 200,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 161
+        },
+        "aborts": 0,
+        "max_abs_logit": 25.906
+      },
+      "Pose_Frontal_DualEye": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.8731,
+          "Recall": 0.875,
+          "Precision": 0.9722,
+          "TP": 175,
+          "Preds": 180,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.8731,
+          "Recall": 0.875,
+          "Precision": 0.9722,
+          "TP": 175,
+          "Preds": 180,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.551,
+          "Recall": 0.59,
+          "Precision": 0.8872,
+          "TP": 118,
+          "Preds": 133,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.4259,
+          "Recall": 0.4397,
+          "Precision": 0.8454,
+          "TP": 175,
+          "Preds": 207,
+          "GT": 398,
+          "LR_Polarity_Acc": 0.9771,
+          "LR_Matched": 175
+        },
+        "Eye_IoU50": {
+          "AP": 0.334,
+          "Recall": 0.3668,
+          "Precision": 0.7053,
+          "TP": 146,
+          "Preds": 207,
+          "GT": 398,
+          "LR_Polarity_Acc": 0.9863,
+          "LR_Matched": 146
+        },
+        "aborts": 0,
+        "max_abs_logit": 21.406
+      },
+      "Pose_Tucked_Compact": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9008,
+          "Recall": 0.91,
+          "Precision": 0.9529,
+          "TP": 182,
+          "Preds": 191,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9004,
+          "Recall": 0.91,
+          "Precision": 0.9381,
+          "TP": 182,
+          "Preds": 194,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.5389,
+          "Recall": 0.5909,
+          "Precision": 0.8298,
+          "TP": 117,
+          "Preds": 141,
+          "GT": 198
+        },
+        "Eye_IoU30": {
+          "AP": 0.4677,
+          "Recall": 0.6547,
+          "Precision": 0.6454,
+          "TP": 91,
+          "Preds": 141,
+          "GT": 139,
+          "LR_Polarity_Acc": 0.989,
+          "LR_Matched": 91
+        },
+        "Eye_IoU50": {
+          "AP": 0.3349,
+          "Recall": 0.518,
+          "Precision": 0.5106,
+          "TP": 72,
+          "Preds": 141,
+          "GT": 139,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 72
+        },
+        "aborts": 0,
+        "max_abs_logit": 24.484
+      },
+      "Pose_Dark_Corvid_Dove": {
+        "num_images": 200,
+        "Body_IoU50": {
+          "AP": 0.9444,
+          "Recall": 0.95,
+          "Precision": 0.9645,
+          "TP": 190,
+          "Preds": 197,
+          "GT": 200
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.9444,
+          "Recall": 0.95,
+          "Precision": 0.9548,
+          "TP": 190,
+          "Preds": 199,
+          "GT": 200
+        },
+        "Head_IoU50": {
+          "AP": 0.7715,
+          "Recall": 0.795,
+          "Precision": 0.9244,
+          "TP": 159,
+          "Preds": 172,
+          "GT": 200
+        },
+        "Eye_IoU30": {
+          "AP": 0.791,
+          "Recall": 0.7971,
+          "Precision": 0.9322,
+          "TP": 165,
+          "Preds": 177,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 165
+        },
+        "Eye_IoU50": {
+          "AP": 0.7137,
+          "Recall": 0.7295,
+          "Precision": 0.8531,
+          "TP": 151,
+          "Preds": 177,
+          "GT": 207,
+          "LR_Polarity_Acc": 1.0,
+          "LR_Matched": 151
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.031
+      },
+      "Pose_Small_Frontal_Tucked": {
+        "num_images": 150,
+        "Body_IoU50": {
+          "AP": 0.5387,
+          "Recall": 0.5733,
+          "Precision": 0.86,
+          "TP": 86,
+          "Preds": 100,
+          "GT": 150
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.3935,
+          "Recall": 0.5733,
+          "Precision": 0.5695,
+          "TP": 86,
+          "Preds": 151,
+          "GT": 150
+        },
+        "Head_IoU50": {
+          "AP": 0.1562,
+          "Recall": 0.2041,
+          "Precision": 0.5,
+          "TP": 30,
+          "Preds": 60,
+          "GT": 147
+        },
+        "Eye_IoU30": {
+          "AP": 0.0916,
+          "Recall": 0.1491,
+          "Precision": 0.4898,
+          "TP": 24,
+          "Preds": 49,
+          "GT": 161,
+          "LR_Polarity_Acc": 0.75,
+          "LR_Matched": 24
+        },
+        "Eye_IoU50": {
+          "AP": 0.0167,
+          "Recall": 0.0621,
+          "Precision": 0.2041,
+          "TP": 10,
+          "Preds": 49,
+          "GT": 161,
+          "LR_Polarity_Acc": 0.8,
+          "LR_Matched": 10
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.984
+      },
+      "Pose_iNat_Magpie_Dove": {
+        "num_images": 155,
+        "Body_IoU50": {
+          "AP": 0.6135,
+          "Recall": 0.6296,
+          "Precision": 0.937,
+          "TP": 119,
+          "Preds": 127,
+          "GT": 189
+        },
+        "Body_Raw_IoU50": {
+          "AP": 0.6111,
+          "Recall": 0.6296,
+          "Precision": 0.9297,
+          "TP": 119,
+          "Preds": 128,
+          "GT": 189
+        },
+        "aborts": 0,
+        "max_abs_logit": 22.438
+      },
+      "_meta": {
+        "total_eval_images": 1105,
+        "elapsed_seconds": 783.8,
+        "abort_count": 0,
+        "global_max_abs_logit": 25.906
+      }
+    }
+  }
+}

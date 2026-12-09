@@ -2,7 +2,9 @@
   "repository": "expeed7-models",
   "benchmark_files": [
     "benchmarks/ipu_pcnnp_benchmark.json",
+    "benchmarks/bird744_pose_benchmark.json",
     "benchmarks/neupro_s_detector_benchmark.json",
+    "benchmarks/neupro_s_auto_airplane_v2_benchmark.json",
     "benchmarks/wave2_refiners_benchmark.json",
     "benchmarks/face_reid_benchmark.json"
   ],
@@ -11,27 +13,60 @@
       "cub5_body_ap50": {
         "stock": 0.0758,
         "opt_v2": 0.8689,
-        "opt_v3": 0.8237
+        "opt_v3": 0.8237,
+        "opt_v4": 0.8506
       },
       "cub5_head_ap50": {
         "stock": 0.4528,
         "opt_v2": 0.6396,
-        "opt_v3": 0.6097
+        "opt_v3": 0.6097,
+        "opt_v4": 0.6245
       },
       "cub5_eye_ap30": {
         "stock": 0.3782,
         "opt_v2": 0.5926,
-        "opt_v3": 0.5744
+        "opt_v3": 0.5744,
+        "opt_v4": 0.5934
       },
       "neg_clean_frame_pct": {
         "stock": 59.0,
         "opt_v2": 82.0,
-        "opt_v3": 94.5
+        "opt_v3": 94.5,
+        "opt_v4": 91.0,
+        "opt_v4_plus_birdnp": 92.5
       },
       "neg_fp_per_img": {
         "stock": 0.94,
         "opt_v2": 0.22,
-        "opt_v3": 0.065
+        "opt_v3": 0.065,
+        "opt_v4": 0.1,
+        "opt_v4_plus_birdnp": 0.085
+      },
+      "pose_stratified_1105": {
+        "frontal_eye30_rec": {
+          "stock": 0.3166,
+          "opt_v2": 0.3945,
+          "opt_v3": 0.3618,
+          "opt_v4": 0.4397
+        },
+        "tucked_head_rec": {
+          "stock": 0.4747,
+          "opt_v2": 0.5556,
+          "opt_v3": 0.4848,
+          "opt_v4": 0.5909
+        },
+        "dark_corvid_dove_eye30_rec": {
+          "stock": 0.6667,
+          "opt_v2": 0.7778,
+          "opt_v3": 0.7681,
+          "opt_v4": 0.7971
+        },
+        "inat_east_asian_ap": {
+          "stock": 0.1377,
+          "opt_v2": 0.6296,
+          "opt_v3": 0.559,
+          "opt_v4": 0.6135
+        }
       }
     },
     "ipu_754_airplane": {
@@ -93,65 +128,105 @@
     "neupro_s_qdata_animal": {
       "clean_f1_pct": {
         "stock": 44.73,
-        "opt": 53.67
+        "opt": 53.67,
+        "opt_v2": 55.04
       },
       "small_f1_pct": {
         "stock": 12.82,
-        "opt": 44.36
+        "opt": 44.36,
+        "opt_v2": 38.13
       },
       "low_light_f1_pct": {
         "stock": 0.71,
-        "opt": 19.81
+        "opt": 19.81,
+        "opt_v2": 20.75
       },
       "blur_f1_pct": {
         "stock": 27.14,
-        "opt": 43.43
+        "opt": 43.43,
+        "opt_v2": 45.04
       },
       "clutter_f1_pct": {
         "stock": 31.61,
-        "opt": 43.52
+        "opt": 43.52,
+        "opt_v2": 45.26
       },
       "neg_zero_fp_pct": {
         "stock": 87.33,
-        "opt": 95.0
+        "opt": 95.0,
+        "opt_v2": 97.33
       },
       "cub_bird_eye_recall_pct": {
         "stock": 54.33,
-        "opt": 81.25
+        "opt": 81.25,
+        "opt_v2": 82.21
+      },
+      "airplane_cross_class_zero_fp_pct_497": {
+        "stock": 85.51,
+        "opt": 81.49,
+        "opt_v2": 96.18
       },
       "signed16_wraps": {
         "stock": 4444,
-        "opt": 0
+        "opt": 0,
+        "opt_v2": 0
       }
     },
     "neupro_s_qdata_vehicle": {
       "clean_f1_pct": {
         "stock": 18.98,
-        "opt": 34.63
+        "opt": 34.63,
+        "opt_v2": 34.98
       },
       "small_f1_pct": {
         "stock": 1.72,
-        "opt": 27.74
+        "opt": 27.74,
+        "opt_v2": 30.99
       },
       "low_light_f1_pct": {
         "stock": 0.48,
-        "opt": 19.25
+        "opt": 19.25,
+        "opt_v2": 24.9
       },
       "blur_f1_pct": {
         "stock": 7.82,
-        "opt": 24.14
+        "opt": 24.14,
+        "opt_v2": 31.09
       },
       "clutter_f1_pct": {
         "stock": 12.03,
-        "opt": 26.56
+        "opt": 26.56,
+        "opt_v2": 27.5
       },
       "neg_zero_fp_pct": {
         "stock": 96.67,
-        "opt": 95.33
+        "opt": 95.33,
+        "opt_v2": 93.0
+      },
+      "auto_airplane_fgvc_clean_f1_pct": {
+        "stock": 80.29,
+        "opt": 90.35,
+        "opt_v2": 94.67
+      },
+      "auto_airplane_small_sky_f1_pct": {
+        "stock": 13.02,
+        "opt": 64.86,
+        "opt_v2": 72.2
+      },
+      "auto_airplane_joint_lock_pct_497": {
+        "stock": 38.83,
+        "opt": 54.93,
+        "opt_v2": 71.83
+      },
+      "auto_airplane_small_sky_joint_lock_pct": {
+        "stock": 4.0,
+        "opt": 24.5,
+        "opt_v2": 55.0
       },
       "signed16_wraps": {
         "stock": 2529,
-        "opt": 0
+        "opt": 0,
+        "opt_v2": 0
       }
     },
     "birdnp_96x64": {

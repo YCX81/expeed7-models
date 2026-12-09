@@ -101,12 +101,12 @@
     },
     {
       "model_id": "PCNNP 760",
-      "approx_size": "811 KB",
+      "approx_size": "~985 KB (1,008,430 B full blob: 811 KB conv + 198 KB RLE FC)",
       "engine": "EXPEED 7 IPU",
-      "task": "7-Class Global Subject Classifier",
-      "status": "deferred",
-      "priority": "low",
-      "reason": "Performs global 7-class subject voting strictly in Auto mode; unused whenever a dedicated subject mode (People/Bird/Animal/Vehicle/Airplane) is selected. Deferred unless Auto-mode cross-class confusion becomes frequent."
+      "task": "7-Class AE / AWB / ADL Scene & Lighting Classifier",
+      "status": "skipped",
+      "priority": "none",
+      "reason": "Full silicon unpack (0x449a broadcast LeakyReLU 1/8 + 2-layer 0x7e/0x7f RLE FC head) and 1,000-image COCO inference audit proved PCNNP 760 is Nikon's 7-class Scene/Lighting classifier (Blue Sky, Backlit Horizon, Overcast, Sunset/Warm, Nightscape, General, Extreme Backlight) for AE/AWB/ADL — NOT an Auto subject-detection router. Retraining it as a People/Animal/Airplane classifier would break camera metering and white balance, so it is intentionally kept stock."
     },
     {
       "model_id": "PCNNP 710",
@@ -176,6 +176,17 @@
       "derived_from": "optimized_models/ipu/PCNNP744_V3.BIN"
     },
     {
+      "path": "optimized_models/ipu/PCNNP744_V4.BIN",
+      "group": "optimized_ipu",
+      "model_id": "PCNNP 744 v4 (Pose-Balanced)",
+      "task": "Bird Detection v4 \u2014 Frontal Dual-Eye, Tucked-Neck & Dark Corvid/Dove Upgrade (#1 Eye30 0.5934, 91.0% Clean / 92.5% w/ BIRDNP)",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1543790,
+      "sha256": "e8bdffbbd230db63e8e8d451afa4377cdabfc5ac3d24ea759d97af158d12694a"
+    },
+    {
       "path": "optimized_models/ipu/PCNNP750.BIN",
       "group": "optimized_ipu",
       "model_id": "PCNNP 750 Opt",
@@ -233,6 +244,17 @@
       "derived_from": "optimized_models/neupro_s/QDATA_ANI.BIN"
     },
     {
+      "path": "optimized_models/neupro_s/QDATA_ANI_V2.BIN",
+      "group": "optimized_neupro_s",
+      "model_id": "QData Animal Opt v2 (Anti-Plane-Hijack)",
+      "task": "Auto-Mode Animal Detection v2 \u2014 7.75x Lower Small-Jet-as-Bird FP (96.2% Clean on Airplanes), 97.3% Non-Target Clean, 55.0% Clean F1, 0 Wraps",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "384x256 YUV",
+      "precision": "INT16 QAT",
+      "bytes": 1083248,
+      "sha256": "1be1ce6e46203a1cbd9b422a4f4c695a121553b01034874aa1ba5b5b9431e82d"
+    },
+    {
       "path": "optimized_models/neupro_s/QDATA_VEH.BIN",
       "group": "optimized_neupro_s",
       "model_id": "QData Vehicle Opt",
@@ -254,6 +276,17 @@
       "bytes": 1042864,
       "sha256": "ce48782809f706c3c978b9372a647d8d799be5959b291dfd3e58a86a6e455498",
       "derived_from": "optimized_models/neupro_s/QDATA_VEH.BIN"
+    },
+    {
+      "path": "optimized_models/neupro_s/QDATA_VEH_V2.BIN",
+      "group": "optimized_neupro_s",
+      "model_id": "QData Vehicle Opt v2 (Auto-Airplane)",
+      "task": "Auto-Mode Vehicle & Airplane v2 \u2014 FGVC+754 Distilled, 94.7% Unseen Aircraft F1, 72.2% Small-Sky F1, 6x Lower Plane-as-Car FP, 71.8% Joint Auto Lock, 0 Wraps",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "384x256 YUV",
+      "precision": "INT16 QAT",
+      "bytes": 1042864,
+      "sha256": "70e33d0ffe4d7abf89d7da9423f60b15fd84b1ad54a0674fcb9145ac267f9f0e"
     },
     {
       "path": "optimized_models/neupro_s/BIRDNP.BIN",
