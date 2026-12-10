@@ -38,11 +38,14 @@ expeed7-models/
 │   │   ├── PCNNP740.BIN
 │   │   ├── PCNNP744_V2.BIN            # High-Recall profile
 │   │   ├── PCNNP744_V3.BIN            # Ultra-Low-FP profile
+│   │   ├── PCNNP744_V3_CAL.BIN        # v3 calibrated to the camera's score threshold
 │   │   ├── PCNNP750.BIN
 │   │   └── PCNNP754.BIN
 │   ├── neupro_s/                      # 2 upgraded Auto detectors + 3 new high-res models
 │   │   ├── QDATA_ANI.BIN
+│   │   ├── QDATA_ANI_CAL.BIN          # calibrated to the Auto-mode threshold
 │   │   ├── QDATA_VEH.BIN
+│   │   ├── QDATA_VEH_CAL.BIN          # calibrated to the Auto-mode threshold
 │   │   ├── BIRDNP.BIN
 │   │   ├── FACENP.BIN
 │   │   └── FACENP_V2.BIN
@@ -118,6 +121,19 @@ expeed7-models/
 ### Profile Selection Guide
 - **Bird Detection (`PCNNP744_V2` vs `PCNNP744_V3`)**: Use **`PCNNP744_V3.BIN`** for dense foliage, twigs, reeds, and high-contrast backgrounds (`94.5%` zero-FP clean frames; `96.0%` with `BIRDNP.BIN`); use **`PCNNP744_V2.BIN`** for open skies and maximum long-range small-bird recall (`0.620` `<64px` Body AP; `52.5%` eye recall and `2.40 px` median error with `BIRDNP.BIN`).
 - **Face Recognition (`FACENP_V2` vs `FACENP` vs `FACEMDL_A1A`)**: Use **`FACENP_V2.BIN`** by default (top clean Re-ID plus `96×64` eye refinement at zero extra NPU cost); use **`FACENP.BIN`** when v1 compatibility is required; use **`FACEMDL_A1A.BIN` + `LAND5MDL.BIN`** for CPU-only / all-mode coverage.
+
+### Host-Threshold Calibrated Profiles (`*_CAL.BIN`, 3 files)
+
+Three alternative files, contributed in addition to the 13 models above. Each is one of the optimized models with only its output "presence" biases shifted, so that its scores sit correctly against the fixed score thresholds the camera body applies after the detector (800 in Birds mode, 950 for unmatched subjects in Auto mode). No retraining, same size, same latency. All numbers are offline, from [`measurement/`](measurement/README.md); none has been tested on a camera yet.
+
+| File | Derived from | Change | Found / empty frames clean, good light | Same, 3 stops under |
+|---|---|---|---|---|
+| `optimized_models/ipu/PCNNP744_V3_CAL.BIN` | `PCNNP744_V3.BIN` | presence bias `+0.5` on all 5 box sizes | body `94.7%`, eye `92.8%`, clean `97.5%` (v3: `92.4` / `90.3` / `99.2`; v2: `93.5` / `92.0` / `95.2`) | body `85.9%`, eye `69.9%`, clean `94.0%` (v3: `78.6` / `60.2` / `97.5`) |
+| `optimized_models/neupro_s/QDATA_ANI_CAL.BIN` | `QDATA_ANI.BIN` | objectness bias `+0.75, +0.75, 0, +0.25` | `44.6%` / `95.2%` (opt: `39.7` / `97.0`; stock: `52.6` / `80.8`) | `26.8%` / `88.2%` (opt: `18.8` / `95.5`; stock: `4.9` / `93.2`) |
+| `optimized_models/neupro_s/QDATA_VEH_CAL.BIN` | `QDATA_VEH.BIN` | objectness bias `-0.75, -1.0, -1.0, -0.5` | `36.1%` / `98.8%` (opt: `64.2` / `80.5`; stock: `35.0` / `97.5`) | `19.9%` / `97.8%` (opt: `51.6` / `82.2`; stock: `1.6` / `99.8`) |
+
+- **When to pick them**: `PCNNP744_V3_CAL.BIN` as a single bird file between v2 and v3 (v2-level recall, close to v3-level quietness). `QDATA_VEH_CAL.BIN` if Auto mode shows vehicle boxes on scenes with no vehicle. `QDATA_ANI_CAL.BIN` if Auto mode is slow to pick up animals.
+- **Caveat**: the two `QDATA_*_CAL` results depend on the NeuPro-S leaky-ReLU slope being `1/8`, which is inferred from the stock files, not read from the processor.
 
 ---
 

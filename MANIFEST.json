@@ -164,6 +164,18 @@
       "sha256": "76ac843ec014c259cb7078922aa7890ba89bbc3367da5d83ed853858c3ed2543"
     },
     {
+      "path": "optimized_models/ipu/PCNNP744_V3_CAL.BIN",
+      "group": "optimized_ipu",
+      "model_id": "PCNNP 744 v3 CAL (Host-Threshold Calibrated)",
+      "task": "Bird Detection v3 with presence bias +0.5 \u2014 recovers small/dark birds at the 800 host threshold, 97.5% clean no-bird frames (offline, see measurement/)",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1543790,
+      "sha256": "d61407d64f39bf7250652f1eec994c1c9a9e4ca4b5b1c0323cfa9cb1aad50da7",
+      "derived_from": "optimized_models/ipu/PCNNP744_V3.BIN"
+    },
+    {
       "path": "optimized_models/ipu/PCNNP750.BIN",
       "group": "optimized_ipu",
       "model_id": "PCNNP 750 Opt",
@@ -197,6 +209,18 @@
       "sha256": "a897c6798e7d9dbca3f23fb683c7c35a25c324baec45c4b67c53ab25525aade2"
     },
     {
+      "path": "optimized_models/neupro_s/QDATA_ANI_CAL.BIN",
+      "group": "optimized_neupro_s",
+      "model_id": "QData Animal Opt CAL (Host-Threshold Calibrated)",
+      "task": "Auto-Mode Animal Detection, objectness bias raised (+0.75/+0.75/0/+0.25) for the 950 Auto host threshold (offline, see measurement/)",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "384x256 YUV",
+      "precision": "INT16 QAT",
+      "bytes": 1083248,
+      "sha256": "78ec5b4cd42bf613a29dcd7e3978cdd0d034123f08a95f17467ab1eef384cc75",
+      "derived_from": "optimized_models/neupro_s/QDATA_ANI.BIN"
+    },
+    {
       "path": "optimized_models/neupro_s/QDATA_VEH.BIN",
       "group": "optimized_neupro_s",
       "model_id": "QData Vehicle Opt",
@@ -206,6 +230,18 @@
       "precision": "INT16 QAT",
       "bytes": 1042864,
       "sha256": "b8a6e29584106e06206bd24bda07dc279cb5e8eb9ef9da29965cb10f7119a018"
+    },
+    {
+      "path": "optimized_models/neupro_s/QDATA_VEH_CAL.BIN",
+      "group": "optimized_neupro_s",
+      "model_id": "QData Vehicle Opt CAL (Host-Threshold Calibrated)",
+      "task": "Auto-Mode Vehicle Detection, objectness bias lowered (-0.75/-1.0/-1.0/-0.5) to remove empty-frame vehicle boxes at the 950 Auto host threshold (offline, see measurement/)",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "384x256 YUV",
+      "precision": "INT16 QAT",
+      "bytes": 1042864,
+      "sha256": "ce48782809f706c3c978b9372a647d8d799be5959b291dfd3e58a86a6e455498",
+      "derived_from": "optimized_models/neupro_s/QDATA_VEH.BIN"
     },
     {
       "path": "optimized_models/neupro_s/BIRDNP.BIN",

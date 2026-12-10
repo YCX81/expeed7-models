@@ -38,11 +38,14 @@ expeed7-models/
 │   │   ├── PCNNP740.BIN
 │   │   ├── PCNNP744_V2.BIN            # 高召回档
 │   │   ├── PCNNP744_V3.BIN            # 极低误报档
+│   │   ├── PCNNP744_V3_CAL.BIN        # v3，按机身实际分数阈值校准
 │   │   ├── PCNNP750.BIN
 │   │   └── PCNNP754.BIN
 │   ├── neupro_s/                      # 2 个自动模式优化检测 + 3 个高分辨率专用模型
 │   │   ├── QDATA_ANI.BIN
+│   │   ├── QDATA_ANI_CAL.BIN          # 按 Auto 模式阈值校准
 │   │   ├── QDATA_VEH.BIN
+│   │   ├── QDATA_VEH_CAL.BIN          # 按 Auto 模式阈值校准
 │   │   ├── BIRDNP.BIN
 │   │   ├── FACENP.BIN
 │   │   └── FACENP_V2.BIN
@@ -118,6 +121,19 @@ expeed7-models/
 ### 档位选型建议
 - **拍鸟模型（`PCNNP744_V2` vs `PCNNP744_V3`）**：密林枯枝、芦苇、水波反光等复杂背景优先 **`PCNNP744_V3.BIN`**（零误报净帧率 `94.5%`，叠加 `BIRDNP.BIN` 达 `96.0%`）；开阔天空与极远距离极限搜寻小鸟优先 **`PCNNP744_V2.BIN`**（`<64px` 鸟体 AP `0.620`，叠加 `BIRDNP.BIN` 后小鸟眼部召回 `52.5%`、中位误差 `2.40 px`）。
 - **人脸识别（`FACENP_V2` vs `FACENP` vs `FACEMDL_A1A`）**：常规优先 **`FACENP_V2.BIN`**（兼具最高常规 Re-ID 精度与 `96×64` 眼部精定位）；仅需 v1 纯 Re-ID 兼容时使用 **`FACENP.BIN`**；无 NPU 辅路场景由 **`FACEMDL_A1A.BIN` + `LAND5MDL.BIN`** 覆盖。
+
+### 按机身阈值校准的档位（`*_CAL.BIN`，3 个文件）
+
+在上述 13 个模型之外额外贡献的 3 个备选文件。每个文件都是对应优化模型的副本，仅平移了输出层的“存在性”偏置，使分数与机身在检测器之后施加的固定分数阈值对齐（鸟类模式 800；Auto 模式下未匹配目标 950）。未重新训练，文件大小与延迟不变。所有数字均为离线测量，见 [`measurement/`](measurement/README.md)；尚未在相机上实测。
+
+| 文件 | 来源 | 改动 | 检出率 / 空画面无误报率（正常光照） | 同上（欠曝 3 档） |
+|---|---|---|---|---|
+| `optimized_models/ipu/PCNNP744_V3_CAL.BIN` | `PCNNP744_V3.BIN` | 5 个尺度的存在性偏置 `+0.5` | 身体 `94.7%`、眼 `92.8%`、无误报 `97.5%`（v3：`92.4` / `90.3` / `99.2`；v2：`93.5` / `92.0` / `95.2`） | 身体 `85.9%`、眼 `69.9%`、无误报 `94.0%`（v3：`78.6` / `60.2` / `97.5`） |
+| `optimized_models/neupro_s/QDATA_ANI_CAL.BIN` | `QDATA_ANI.BIN` | objectness 偏置 `+0.75, +0.75, 0, +0.25` | `44.6%` / `95.2%`（优化版：`39.7` / `97.0`；原厂：`52.6` / `80.8`） | `26.8%` / `88.2%`（优化版：`18.8` / `95.5`；原厂：`4.9` / `93.2`） |
+| `optimized_models/neupro_s/QDATA_VEH_CAL.BIN` | `QDATA_VEH.BIN` | objectness 偏置 `-0.75, -1.0, -1.0, -0.5` | `36.1%` / `98.8%`（优化版：`64.2` / `80.5`；原厂：`35.0` / `97.5`） | `19.9%` / `97.8%`（优化版：`51.6` / `82.2`；原厂：`1.6` / `99.8`） |
+
+- **何时选用**：`PCNNP744_V3_CAL.BIN` 可作为介于 v2 与 v3 之间的单一鸟类文件（召回接近 v2，误报接近 v3）。若 Auto 模式在没有车辆的场景中出现车辆框，选 `QDATA_VEH_CAL.BIN`。若 Auto 模式对动物反应偏慢，选 `QDATA_ANI_CAL.BIN`。
+- **注意**：两个 `QDATA_*_CAL` 的结果依赖 NeuPro-S 的 leaky-ReLU 斜率为 `1/8`，该值由原厂文件推断得出，并非从处理器直接读取。
 
 ---
 
