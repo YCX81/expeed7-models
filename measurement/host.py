@@ -27,3 +27,17 @@ def admitted(job, x, mode='search'):
 HOST['auto_animal'] = dict(search=[950, 950, EYE, EYE, EYE, EYE, 950, 950, EYE, EYE], track=[800] * 10,
                            extent=[8, 8, 1, 1, 1, 1, 8, 8, 1, 1])
 HOST['auto_vehicle'] = dict(search=[950] * 8, track=[800] * 8, extent=[8] * 8)
+
+# --- States added later -----------------------------------------------------------------------------------------
+# Thresholds belong to the Subject-detection setting, not to the detector file.
+INF = 10 ** 9
+# Birds while AF is active (latched flag): admission is the same matched or unmatched.
+HOST['744']['track_flag'] = [600, 800, 800, 800, 600, 400]
+# Starting a NEW track needs a strictly higher score (written here as >= n + 1). Whole-bird (class 5) can never
+# start one; eyes are assumed not to.
+HOST['744']['start_flag'] = [701, 801, INF, INF, 701, INF]
+# People: new track with nothing tracked (> 900 / 800 / 800) and with a person already tracked (> 500 / 700 / 700).
+HOST['700']['start'] = [901, 801, 801]
+HOST['700']['start_tracked'] = [501, 701, 701]
+# The NeuPro-S animal file under Subject detection = Animal (stills, AF held) uses the Animal-setting thresholds.
+HOST['animal_setting'] = HOST['740']

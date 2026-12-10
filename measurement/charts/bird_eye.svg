@@ -26,8 +26,8 @@
 <text x="240.9" y="111.8" font-size="9.5" text-anchor="middle" fill="#7d8590">71</text>
 <rect x="255.4" y="124.7" width="23.0" height="131.3" rx="2" fill="#4c8df6"/>
 <text x="266.9" y="121.7" font-size="9.5" text-anchor="middle" fill="#7d8590">66</text>
-<rect x="281.4" y="109.5" width="23.0" height="146.5" rx="2" fill="#f29900"/>
-<text x="292.9" y="106.5" font-size="9.5" text-anchor="middle" fill="#7d8590">74</text>
+<rect x="281.4" y="103.3" width="23.0" height="152.7" rx="2" fill="#f29900"/>
+<text x="292.9" y="100.3" font-size="9.5" text-anchor="middle" fill="#7d8590">77</text>
 <text x="255.4" y="272" font-size="11.5" text-anchor="middle" fill="#7d8590">Noisy</text>
 <rect x="343.0" y="170.1" width="23.0" height="85.9" rx="2" fill="#9aa0a6"/>
 <text x="354.5" y="167.1" font-size="9.5" text-anchor="middle" fill="#7d8590">43</text>
@@ -35,8 +35,8 @@
 <text x="380.5" y="123.9" font-size="9.5" text-anchor="middle" fill="#7d8590">65</text>
 <rect x="395.0" y="136.8" width="23.0" height="119.2" rx="2" fill="#4c8df6"/>
 <text x="406.5" y="133.8" font-size="9.5" text-anchor="middle" fill="#7d8590">60</text>
-<rect x="421.0" y="117.6" width="23.0" height="138.4" rx="2" fill="#f29900"/>
-<text x="432.5" y="114.6" font-size="9.5" text-anchor="middle" fill="#7d8590">70</text>
+<rect x="421.0" y="111.7" width="23.0" height="144.3" rx="2" fill="#f29900"/>
+<text x="432.5" y="108.7" font-size="9.5" text-anchor="middle" fill="#7d8590">73</text>
 <text x="395.0" y="272" font-size="11.5" text-anchor="middle" fill="#7d8590">3 stops under</text>
 <rect x="482.6" y="161.9" width="23.0" height="94.0" rx="2" fill="#9aa0a6"/>
 <text x="494.1" y="158.9" font-size="9.5" text-anchor="middle" fill="#7d8590">48</text>
@@ -44,8 +44,8 @@
 <text x="520.1" y="108.1" font-size="9.5" text-anchor="middle" fill="#7d8590">73</text>
 <rect x="534.6" y="114.4" width="23.0" height="141.6" rx="2" fill="#4c8df6"/>
 <text x="546.1" y="111.4" font-size="9.5" text-anchor="middle" fill="#7d8590">72</text>
-<rect x="560.6" y="102.9" width="23.0" height="153.1" rx="2" fill="#f29900"/>
-<text x="572.1" y="99.9" font-size="9.5" text-anchor="middle" fill="#7d8590">77</text>
+<rect x="560.6" y="97.4" width="23.0" height="158.6" rx="2" fill="#f29900"/>
+<text x="572.1" y="94.4" font-size="9.5" text-anchor="middle" fill="#7d8590">80</text>
 <text x="534.6" y="272" font-size="11.5" text-anchor="middle" fill="#7d8590">Blurred</text>
 <rect x="622.2" y="202.9" width="23.0" height="53.1" rx="2" fill="#9aa0a6"/>
 <text x="633.7" y="199.9" font-size="9.5" text-anchor="middle" fill="#7d8590">27</text>
@@ -53,8 +53,8 @@
 <text x="659.7" y="134.4" font-size="9.5" text-anchor="middle" fill="#7d8590">60</text>
 <rect x="674.2" y="150.5" width="23.0" height="105.5" rx="2" fill="#4c8df6"/>
 <text x="685.7" y="147.5" font-size="9.5" text-anchor="middle" fill="#7d8590">53</text>
-<rect x="700.2" y="136.2" width="23.0" height="119.8" rx="2" fill="#f29900"/>
-<text x="711.7" y="133.2" font-size="9.5" text-anchor="middle" fill="#7d8590">60</text>
+<rect x="700.2" y="130.7" width="23.0" height="125.3" rx="2" fill="#f29900"/>
+<text x="711.7" y="127.7" font-size="9.5" text-anchor="middle" fill="#7d8590">63</text>
 <text x="674.2" y="272" font-size="11.5" text-anchor="middle" fill="#7d8590">Small subject</text>
 <rect x="46" y="286" width="11" height="11" rx="2" fill="#9aa0a6"/><text x="62" y="296" font-size="11.5" fill="#7d8590">Stock</text>
 <rect x="111" y="286" width="11" height="11" rx="2" fill="#8ab4f8"/><text x="127" y="296" font-size="11.5" fill="#7d8590">Upstream V2</text>

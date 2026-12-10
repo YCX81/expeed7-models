@@ -167,12 +167,12 @@
       "path": "optimized_models/ipu/PCNNP744_V3_CAL.BIN",
       "group": "optimized_ipu",
       "model_id": "PCNNP 744 v3 CAL (Host-Threshold Calibrated)",
-      "task": "Bird Detection v3 with presence bias +0.5 \u2014 recovers small/dark birds at the 800 host threshold, 97.5% clean no-bird frames (offline, see measurement/)",
+      "task": "Bird Detection v3 with presence bias raised per box size (+0.75 eye, +0.25 head, +0.25 smallest body) \u2014 more eyes and small/dark birds at the host thresholds, tuned for both idle and AF-active states (offline, see measurement/)",
       "engine": "EXPEED 7 IPU",
       "input": "384x256 RGB",
       "precision": "FP16",
       "bytes": 1543790,
-      "sha256": "d61407d64f39bf7250652f1eec994c1c9a9e4ca4b5b1c0323cfa9cb1aad50da7",
+      "sha256": "8b1d904215e7e967e6b18e6097d199f826082a3f5f0309a88f6617147f927205",
       "derived_from": "optimized_models/ipu/PCNNP744_V3.BIN"
     },
     {
@@ -185,6 +185,18 @@
       "precision": "FP16",
       "bytes": 1130174,
       "sha256": "943f6f89c3da241546383c5d0e1eefa3d5a7907597cddf041e5b227d3152992d"
+    },
+    {
+      "path": "optimized_models/ipu/PCNNP750_CAL.BIN",
+      "group": "optimized_ipu",
+      "model_id": "PCNNP 750 Opt CAL (Host-Threshold Calibrated)",
+      "task": "Vehicle Detection, presence bias +1.0 on the largest box size and -0.5 on the second fine size \u2014 more frame-filling vehicles at the 950 host threshold (offline, see measurement/)",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1130174,
+      "sha256": "a5f1bb540d83d3dc44338e595feca75d4634e9330ff0986d0fc70d9d7f150d0c",
+      "derived_from": "optimized_models/ipu/PCNNP750.BIN"
     },
     {
       "path": "optimized_models/ipu/PCNNP754.BIN",
@@ -212,12 +224,12 @@
       "path": "optimized_models/neupro_s/QDATA_ANI_CAL.BIN",
       "group": "optimized_neupro_s",
       "model_id": "QData Animal Opt CAL (Host-Threshold Calibrated)",
-      "task": "Auto-Mode Animal Detection, objectness bias raised (+0.75/+0.75/0/+0.25) for the 950 Auto host threshold (offline, see measurement/)",
+      "task": "Auto-Mode Animal Detection, objectness bias +0.75/+0.75 on the small anchors, -0.25 on the first large anchor, for the 950 Auto and 900/800 Animal host thresholds (offline, see measurement/)",
       "engine": "EXPEED 7 NeuPro-S",
       "input": "384x256 YUV",
       "precision": "INT16 QAT",
       "bytes": 1083248,
-      "sha256": "78ec5b4cd42bf613a29dcd7e3978cdd0d034123f08a95f17467ab1eef384cc75",
+      "sha256": "45e9faaf433bed01e663691e1951ea7b65ad7c86b44629d6da04247623545bbd",
       "derived_from": "optimized_models/neupro_s/QDATA_ANI.BIN"
     },
     {
