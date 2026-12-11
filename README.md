@@ -132,7 +132,16 @@ expeed7-models/
 | **ARM64 New** | **FACEMDL A1a** | `optimized_models/arm64/FACEMDL_A1A.BIN` | ARM64 / INT8 | `64×64` | `106,592 B` | All-Mode CPU Face Re-ID Fallback (`92.03%` LFW, `2.98 MMACs`) |
 
 ### Profile Selection Guide
-- **Bird Detection (`PCNNP744_V4` vs `V3` vs `V3_CAL` vs `V2`)**: Use **`PCNNP744_V4.BIN`** by default (best all-around pose coverage — #1 on frontal dual-eye, tucked-neck perched birds, and dark corvids/doves; ahead of revised `V3_CAL` on small-bird and hard-pose Body/Head track-start recall while staying quieter on empty frames in both Idle `800/801` (`96.9%` vs `94.2%` across 2,000 multi-condition COCO negatives) and AF-ON `600/400` no-box (`90.0%` vs `88.4%`), and matching `V3_CAL` at the AF-ON track-start gate (`93.9%` vs `94.3%`)); use **`PCNNP744_V3.BIN`** when maximum twig/foliage false-positive rejection is paramount (`98.4%` Idle / `96.2%` AF-ON track-start / `93.6%` AF-ON no-box; `94.5%` / `96.0%` `+BIRDNP` on the 200-frame hard-neg split); use **`PCNNP744_V3_CAL.BIN`** (revised PR #4) if you want maximum standalone eye recall (`+3–4 pp` Eye30 over `V4` on small/dark eyes via its `+0.75` eye-anchor bias); use **`PCNNP744_V2.BIN`** for open-sky maximum long-range `<64px` body recall (`0.620` Body AP).
+
+#### Bird Detection (`PCNNP 744` — Which Profile Should You Pick?)
+
+| Profile | Role | Best Shooting Scenarios | Key Strengths | Trade-offs |
+|---|---|---|---|---|
+| **`PCNNP744_V4.BIN`** | **Default All-Rounder (Recommended)** | Everyday birding, perched/tucked-neck birds, frontal dual-eye, dark plumage (corvids/doves), mixed foliage & open scenes | Best balance of AF-ON track-start recall on small (`49.0%`) and hard poses (`93.5%` tucked / `97.5%` dark / `89.5%` frontal) while staying quiet (`96.9%` Idle / `90.0%` AF-ON no-box clean on 2,000 negatives) | Standalone eye recall trails `V3_CAL` by `2.6–5.3 pp` on close/low-light eyes; `<64px` long-range body pickup trails `V2` |
+| **`PCNNP744_V3_CAL.BIN`** *(PR #4)* | **Eye-Focused Alternative** | Close-to-medium range portraits, low-light / motion-blur eye tracking, scenes where locking the eye earliest matters most | Highest single-frame `Eye30` across all profiles (`88.3%` CUB / `69.6%` low-light / `64.7%` blur / `47.2%` frontal) via `+0.75` eye-anchor bias, while keeping `94.3%` AF-ON track-start clean rate | Slightly noisier idle preview (`94.2%` vs `V4` `96.9%`); weaker `<64px` AF-ON body track-start (`42.5%` vs `V4` `49.0%`) |
+| **`PCNNP744_V3.BIN`** | **Ultra-Low False Positives** | Dense woods, twigs, reeds, water glare, and cluttered backgrounds where false boxes are unacceptable | Quietest in every camera state (`98.3%` Idle / `96.2%` AF-ON track-start / `93.5%` AF-ON no-box on 2,000 negatives; `94.5%` / `96.0%` `+BIRDNP` on 200 hard negatives) | Most conservative on `<64px` distant birds (`41.5%`) and tucked/frontal poses (`89.5%` / `85.5%`) |
+| **`PCNNP744_V2.BIN`** | **Open-Sky Long-Range Search** | Open-sky BIF (birds in flight), distant `<64px` raptors/waterfowl, clean backgrounds where maximum pickup distance wins | Highest `<64px` AF-ON track-start (`63.0%`), `<64px` hard-pose (`54.7%`), and low-light body pickup (`97.0%`) | Noticeably more false positives in twig/branch clutter (`74.5%` AF-ON no-box clean vs `V4` `90.0%` / `V3` `93.5%`) |
+
 - **Auto-Mode Subject Detection (`QDATA_VEH_V2` + `QDATA_ANI_V2` vs `V1` / `*_CAL`)**: Use **`QDATA_VEH_V2.BIN` + `QDATA_ANI_V2.BIN`** together by default — `V2` strictly improves general Vehicle and Animal performance while lifting end-to-end Auto-mode airplane lock rate from `54.9% → 71.8%` (`24.5% → 55.0%` on distant `<64px` sky jets) by eliminating `QDATA_ANI` bird hijacks (`Animal > Vehicle` tie-break) and `QDATA_VEH` plane-as-car misclassifications. If you prefer minimal empty-frame vehicle triggers on v1 without aircraft focus, see `QDATA_VEH_CAL.BIN` below.
 - **Face Recognition (`FACENP_V2` vs `FACENP` vs `FACEMDL_A1A`)**: Use **`FACENP_V2.BIN`** by default (top clean Re-ID plus `96×64` eye refinement at zero extra NPU cost); use **`FACENP.BIN`** when v1 compatibility is required; use **`FACEMDL_A1A.BIN` + `LAND5MDL.BIN`** for CPU-only / all-mode coverage.
 
@@ -172,6 +181,29 @@ All models were evaluated on strictly held-out unseen test sets (zero train/test
 | **700 People (Stock→Opt)** | 930 | `0.288 →` **`0.289`** | `0.128 →` **`0.154`** | `0.007 →` **`0.019`** (**2.6×**) | `0.080 →` **`0.140`** | `0.185 →` **`0.205`** | `0.239 →` **`0.253`** | `92.3% →` **`93.6%`** | `0.105 →` **`0.086`** | `0.0 ms` |
 | **740 Animal (Stock→Opt)** | 930 | `0.489 →` **`0.574`** | `0.145 →` **`0.257`** | `0.010 →` **`0.093`** (**9.2×**) | `0.023 →` **`0.177`** | `0.198 →` **`0.306`** | `0.350 →` **`0.450`** | `90.0% →` **`95.5%`** | `0.114 →` **`0.055`** | `0.0 ms` |
 | **750 Vehicle (Stock→Opt)** | 930 | `0.161 →` **`0.173`** | `0.057 →` **`0.091`** | `0.006 →` **`0.017`** (**2.9×**) | `0.019 →` **`0.076`** | `0.105 →` **`0.151`** | `0.097 →` **`0.118`** | `98.2% → 97.3%` | `0.018 → 0.032` | `0.0 ms` |
+
+**PCNNP 744 All-Profile Head-to-Head at Exact Camera Host Thresholds (`5,219` Unseen Images across 22 Subsets)**
+
+> Evaluated at the camera body's actual three operating states in Birds mode: **Idle Preview (`800` body/head, `801` eye)**, **AF-ON Track-Start Gate (`>700` body, `>800` head; whole-bird `cls 5` and eyes cannot start a track alone)**, and **AF-ON Any-Box (`600` body, `400` whole-bird)**.
+
+| Unseen Subset / Metric | Stock 744 | `PCNNP744_V2` *(Open-Sky)* | `PCNNP744_V3` *(Ultra-Low FP)* | `PCNNP744_V3_CAL` *(PR #4 Eye)* | `PCNNP744_V4` *(Default)* |
+|---|---:|---:|---:|---:|---:|
+| **Standard CUB (`200`)** — AF-Start / Eye30 | `98.0%` / `76.5%` | `96.5%` / `86.2%` | `96.5%` / `83.2%` | `97.0%` / **`88.3%`** | `97.0%` / `85.7%` |
+| **Small Bird `<64px` (`200`)** — AF-Start / Eye30 (Raw → Gated) | `20.0%` / `0.6% → 0.6%` | **`63.0%`** / `32.7% →` **`32.0%`** | `41.5%` / `34.0% → 30.1%` | `42.5%` / **`41.0%`** `→` **`32.0%`** | `49.0%` / `34.0% →` **`32.0%`** |
+| **Low-Light High-ISO (`200`)** — AF-Start / Eye30 | `70.0%` / `27.5%` | **`97.0%`** / `63.3%` | `92.5%` / `59.4%` | `93.0%` / **`69.6%`** | `93.5%` / `64.2%` |
+| **Defocus / Motion Blur (`200`)** — AF-Start / Eye30 | `93.0%` / `35.3%` | **`93.0%`** / `60.8%` | `88.5%` / `57.8%` | `90.0%` / **`64.7%`** | `90.5%` / `61.3%` |
+| **Cluttered / Occluded (`200`)** — AF-Start / Eye30 | `92.5%` / `59.6%` | **`93.5%`** / `75.2%` | `90.0%` / `73.7%` | `93.0%` / **`78.3%`** | `93.0%` / `76.8%` |
+| **Frontal Dual-Eye (`200`)** — AF-Start / Eye30 | `93.5%` / `31.9%` | `87.5%` / `39.7%` | `85.5%` / `36.4%` | `88.5%` / **`47.2%`** | **`89.5%`** / `44.2%` |
+| **Tucked-Neck Perched (`200`)** — AF-Start / Head / Eye30 | `95.0%` / `44.4%` / `27.3%` | **`94.0%`** / `55.6%` / `66.9%` | `89.5%` / `47.0%` / `59.0%` | `91.5%` / `50.0%` / **`69.8%`** | `93.5%` / **`58.6%`** / `66.2%` |
+| **Dark Corvid & Dove (`200`)** — AF-Start / Eye30 | `97.0%` / `66.7%` | **`97.5%`** / `79.2%` | `95.5%` / `77.3%` | `96.5%` / **`82.1%`** | **`97.5%`** / `80.7%` |
+| **Small `<64px` Hard Pose (`150`)** — AF-Start / Eye30 (Gated) | `14.0%` / `0.0%` | **`54.7%` / `16.8%`** | `26.7%` / `9.9%` | `27.3%` / `11.8%` | `30.0%` / `11.2%` |
+| **Real East Asian iNat (`155`)** — AF-Start / Body Rec | `88.4%` / `37.6%` | **`83.9%` / `65.1%`** | `75.5%` / `57.7%` | `78.1%` / `61.4%` | `79.3%` / `62.4%` |
+| **2,000 Multi-Cond COCO Negatives** — Idle `800/801` Clean % | `54.1%` | `92.2%` | **`98.3%`** | `94.2%` | `96.9%` |
+| **2,000 Multi-Cond COCO Negatives** — AF-ON Track-Start Clean % | `53.7%` | `85.8%` | **`96.2%`** | `94.3%` | `93.9%` |
+| **2,000 Multi-Cond COCO Negatives** — AF-ON Any-Box `600/400` Clean % | `39.0%` | `74.5%` | **`93.5%`** | `88.4%` | `90.0%` |
+| **1,000 Clutter Negatives (5-Cond)** — Idle / Start / No-Box Clean % | `49.2% / 49.7% / 35.2%` | `89.6% / 81.3% / 71.1%` | **`96.1% / 93.1% / 89.1%`** | `92.2% / 90.2% / 83.5%` | `94.6% / 89.1% / 84.6%` |
+
+- *Note on `<64px` small-bird eye recall*: `PCNNP744_V3_CAL` produces higher raw `<64px` eye recall (`41.0%` vs `34.0%` for `V4`), but because the camera's track-start gate requires a body (`>700`) or head (`>800`) detection first, track-gated eye recall ties at `32.0%` across `V2` / `V3_CAL` / `V4`, while `V4` leads `V3_CAL` by `+6.5 pp` on body track-start (`49.0%` vs `42.5%`).
 
 <details>
 <summary>Expand per-split & per-class IPU breakdown</summary>
