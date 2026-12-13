@@ -12,10 +12,10 @@ A standalone repository of **EXPEED 7 baseline subject-detection weights**, **op
   - `PCNNP744_V3` reduces non-bird false positives by **14.5×** (`59.0% → 94.5%` zero-FP clean frames);
   - `PCNNP754` improves low-light airplane mAP by **+21.8 pp** and cockpit AP from `0.513 → 0.649`;
   - `QDATA_VEH_V2` + `QDATA_ANI_V2` boost **Auto-mode end-to-end airplane lock rate** across 497 unseen aircraft frames from `38.8%` (Stock) → `54.9%` (v1) → **`71.8%` (v2)** — and **13.8× over Stock / 2.24× over v1** on distant `<64px` banked sky jets (`4.0% → 24.5% → 55.0%`) by combining FGVC-Aircraft + `PCNNP754` Nose/Cockpit distillation with **7.75× lower small-jet-as-bird hijack** in `QDATA_ANI_V2` (`62 → 8` bird FP boxes) and **0 INT16 wrap-arounds** (`6,973 → 0`).
-- **5 New High-Resolution Refiners & Face Recognition Models**:
-  - **`BIRDNP.BIN`**: `96×64` sub-pixel bird eye refiner + twig hard-negative filter (`495 µs` NPU / `< 1.0 ms` total), reducing small-bird median eye error from `6.50 px` to **`2.40 px`** (2.71× drop) and raising `744 v3` non-bird clean frames to **`96.0%`**.
-  - **`FACENP.BIN` & `FACENP_V2.BIN`**: `96×64` NeuPro-S VIP Face Re-ID achieving **`95.52% / 95.62%`** 10-fold LFW accuracy; `v2` adds a `96×64` 5-point eye refiner with **zero extra NPU overhead**, cutting drift eye error by **`-20.0%`** and halving the >10% failure rate (`46.7% → 22.6%`).
-  - **`LAND5MDL.BIN` & `FACEMDL_A1A.BIN`**: Ultra-lightweight ARM64 INT8 5-point aligner (`0.32 MMACs`) and all-mode CPU Face Re-ID fallback (`92.03%` LFW).
+- **7 New High-Resolution Refiners & Face Recognition Models**:
+  - **`BIRDNP.BIN` (`96×64`) & `BIRDNP_V2.BIN` (`96×96`)**: Sub-pixel bird eye refiner + twig hard-negative filter (`495 µs` NPU / `< 1.0 ms` total for v1), reducing small-bird median eye error from `6.50 px` to **`2.40 px`** (2.71× drop) and raising `744 v3` non-bird clean frames to **`96.0%`**; `v2` upgrades to a dual-scale `96×96` zero-template architecture (`736/736` channels strictly `pcs <= 16`, `0` INT16 wrap-arounds).
+  - **`FACENP.BIN` (`v1`), `FACENP_V2.BIN` (`v2`, `96×64`) & `FACENP_V3_PCS16.BIN` (`v3`, `96×96` 128-D)**: NeuPro-S VIP Face Re-ID + 5-point eye refiner. `v1`/`v2` reach **`95.52% / 95.62%`** 10-fold LFW (`v2` cuts drift eye error by **`-20.0%`** and halves >10% failure rate `46.7% → 22.6%`); **`FACENP_V3_PCS16.BIN`** scales up to `96×96` dual-scale `128-D` embeddings + 5-pt LM5 with **100% `pcs <= 16` silicon compliance (`736/736` channels, `0` wraps, `0` overflows)**, achieving `0.99965` Q7-vs-FP cosine fidelity and `100%` Rank-1 / `1.0000` ROC-AUC on multi-person scenes under exact EXPEED 7 silicon simulation.
+  - **`LAND5MDL.BIN` & `FACEMDL_A1A.BIN`**: Ultra-lightweight ARM64 INT8 5-point aligner (`0.32 MMACs`) and all-mode CPU Face Re-ID fallback / dual-model cross-verifier (`92.03%` LFW).
 
 ---
 
@@ -33,7 +33,7 @@ expeed7-models/
 │   └── neupro_s/                      # 2 Auto-mode NeuPro-S detectors (INT16)
 │       ├── qdata_animal.bin
 │       └── qdata_vehicle.bin
-├── optimized_models/                  # 16 core optimized/new models + 4 host-threshold calibrated profiles
+├── optimized_models/                  # 18 core optimized/new models + 4 host-threshold calibrated profiles
 │   ├── ipu/                           # 9 upgraded IPU models (including 744 v2/v3/v3_cal/v4 and 750_cal profiles)
 │   │   ├── PCNNP700.BIN
 │   │   ├── PCNNP740.BIN
@@ -44,16 +44,18 @@ expeed7-models/
 │   │   ├── PCNNP750.BIN
 │   │   ├── PCNNP750_CAL.BIN           # 750 calibrated to the camera's 950 host threshold (PR #4)
 │   │   └── PCNNP754.BIN
-│   ├── neupro_s/                      # 6 Auto detector profiles (v1 / v1_cal / v2) + 3 new high-res models
+│   ├── neupro_s/                      # 6 Auto detector profiles (v1 / v1_cal / v2) + 5 new high-res models
 │   │   ├── QDATA_ANI.BIN              # Auto Animal v1
 │   │   ├── QDATA_ANI_CAL.BIN          # Auto Animal v1 calibrated for 950 Auto & 900/800 Animal thresholds (PR #3/#4)
 │   │   ├── QDATA_ANI_V2.BIN           # Auto Animal v2 (Anti-Plane-as-Bird Hijack, Recommended)
 │   │   ├── QDATA_VEH.BIN              # Auto Vehicle v1
 │   │   ├── QDATA_VEH_CAL.BIN          # Auto Vehicle v1 calibrated to 950 Auto host threshold (PR #3)
 │   │   ├── QDATA_VEH_V2.BIN           # Auto Vehicle v2 (FGVC+754 Auto-Airplane, Recommended)
-│   │   ├── BIRDNP.BIN
-│   │   ├── FACENP.BIN
-│   │   └── FACENP_V2.BIN
+│   │   ├── BIRDNP.BIN                 # 96×64 Bird Eye Refiner v1
+│   │   ├── BIRDNP_V2.BIN              # 96×96 Dual-Scale Bird Eye Refiner v2 (pcs<=16)
+│   │   ├── FACENP.BIN                 # 96×64 VIP Face Re-ID v1
+│   │   ├── FACENP_V2.BIN              # 96×64 VIP Face Re-ID + 5-Pt Eye Refiner v2
+│   │   └── FACENP_V3_PCS16.BIN        # 96×96 128-D VIP Face Re-ID + 5-Pt Eye Refiner v3 (pcs<=16, Recommended)
 │   └── arm64/                         # 2 lightweight ARM64 INT8 auxiliary/fallback models
 │       ├── LAND5MDL.BIN
 │       └── FACEMDL_A1A.BIN
@@ -110,7 +112,7 @@ expeed7-models/
 
 ---
 
-## 2. Optimized & New Models Summary (16 Models)
+## 2. Optimized & New Models Summary (18 Core Models)
 
 | Category | Model | Path | Engine / Precision | Input | Size | Role & Highlights |
 |---|---|---|---|---|---:|---|
@@ -125,9 +127,11 @@ expeed7-models/
 | **NeuPro-S Upgrade** | **QData Animal Opt v2** | `optimized_models/neupro_s/QDATA_ANI_V2.BIN` | NeuPro-S / INT16 | `384×256` | `1,083,248 B` | Auto Animal v2 (**Recommended**): **55.0% Clean F1**, **97.3% Non-Target Clean**, **7.75× Lower Small-Jet-as-Bird FP**, 0 Wraps |
 | **NeuPro-S Upgrade** | **QData Vehicle Opt v1** | `optimized_models/neupro_s/QDATA_VEH.BIN` | NeuPro-S / INT16 | `384×256` | `1,042,864 B` | Auto Vehicle v1: 1.82× Clean F1, 16.1× Small F1, 40.1× Low-Light F1, 0 Wraps |
 | **NeuPro-S Upgrade** | **QData Vehicle Opt v2** | `optimized_models/neupro_s/QDATA_VEH_V2.BIN` | NeuPro-S / INT16 | `384×256` | `1,042,864 B` | Auto Vehicle+Plane v2 (**Recommended**): **Beats v1 on all 5 Vehicle splits**, **94.7% FGVC Aircraft F1**, **72.2% Small-Sky F1**, **6×↓ Plane-as-Car FP**, 0 Wraps |
-| **NeuPro-S New** | **BIRDNP** | `optimized_models/neupro_s/BIRDNP.BIN` | NeuPro-S / INT16 | `96×64` | `556,032 B` | High-Res Bird Eye Sub-Pixel Refiner + Twig Hard-Negative Filter (`495 µs` NPU) |
+| **NeuPro-S New** | **BIRDNP v1** | `optimized_models/neupro_s/BIRDNP.BIN` | NeuPro-S / INT16 | `96×64` | `556,032 B` | High-Res Bird Eye Sub-Pixel Refiner + Twig Hard-Negative Filter (`495 µs` NPU) |
+| **NeuPro-S New** | **BIRDNP v2** | `optimized_models/neupro_s/BIRDNP_V2.BIN` | NeuPro-S / INT16 | `96×96` | `1,116,992 B` | Dual-Scale `96×96` Bird Eye Refiner + Twig Filter (`736/736` ch `pcs<=16`, 0 Wraps) |
 | **NeuPro-S New** | **FACENP v1** | `optimized_models/neupro_s/FACENP.BIN` | NeuPro-S / INT16 | `96×64` | `849,088 B` | High-Accuracy VIP Face Re-ID (`95.52%` LFW 10-Fold, `94.77%` Hard-Pose) |
 | **NeuPro-S New** | **FACENP v2** | `optimized_models/neupro_s/FACENP_V2.BIN` | NeuPro-S / INT16 | `96×64` | `853,952 B` | Dual VIP Face Re-ID (`95.62%` LFW) + `96×64` 5-Pt Eye Refiner (Zero Extra NPU Ops) |
+| **NeuPro-S New** | **FACENP v3 (`pcs<=16`)** | `optimized_models/neupro_s/FACENP_V3_PCS16.BIN` | NeuPro-S / INT16 | `96×96` | `1,219,136 B` | Dual-Scale `96×96` `128-D` VIP Face Re-ID + 5-Pt Eye Refiner (**Recommended**, `736/736` ch `pcs<=16`, Q7-vs-FP `0.99965`) |
 | **ARM64 New** | **LAND5MDL** | `optimized_models/arm64/LAND5MDL.BIN` | ARM64 / INT8 | `48×48` | `29,984 B` | Ultra-Lightweight 5-Point Facial Landmark Aligner (`0.32 MMACs`) |
 | **ARM64 New** | **FACEMDL A1a** | `optimized_models/arm64/FACEMDL_A1A.BIN` | ARM64 / INT8 | `64×64` | `106,592 B` | All-Mode CPU Face Re-ID Fallback (`92.03%` LFW, `2.98 MMACs`) |
 
@@ -143,11 +147,12 @@ expeed7-models/
 | **`PCNNP744_V2.BIN`** | **Open-Sky Long-Range Search** | Open-sky BIF (birds in flight), distant `<64px` raptors/waterfowl, clean backgrounds where maximum pickup distance wins | Highest `<64px` AF-ON track-start (`63.0%`), `<64px` hard-pose (`54.7%`), and low-light body pickup (`97.0%`) | Noticeably more false positives in twig/branch clutter (`74.5%` AF-ON no-box clean vs `V4` `90.0%` / `V3` `93.5%`) |
 
 - **Auto-Mode Subject Detection (`QDATA_VEH_V2` + `QDATA_ANI_V2` vs `V1` / `*_CAL`)**: Use **`QDATA_VEH_V2.BIN` + `QDATA_ANI_V2.BIN`** together by default — `V2` strictly improves general Vehicle and Animal performance while lifting end-to-end Auto-mode airplane lock rate from `54.9% → 71.8%` (`24.5% → 55.0%` on distant `<64px` sky jets) by eliminating `QDATA_ANI` bird hijacks (`Animal > Vehicle` tie-break) and `QDATA_VEH` plane-as-car misclassifications. If you prefer minimal empty-frame vehicle triggers on v1 without aircraft focus, see `QDATA_VEH_CAL.BIN` below.
-- **Face Recognition (`FACENP_V2` vs `FACENP` vs `FACEMDL_A1A`)**: Use **`FACENP_V2.BIN`** by default (top clean Re-ID plus `96×64` eye refinement at zero extra NPU cost); use **`FACENP.BIN`** when v1 compatibility is required; use **`FACEMDL_A1A.BIN` + `LAND5MDL.BIN`** for CPU-only / all-mode coverage.
+- **Face Recognition (`FACENP_V3_PCS16` vs `FACENP_V2` vs `FACENP` vs `FACEMDL_A1A`)**: Use **`FACENP_V3_PCS16.BIN`** by default on `128-D` firmware builds (strict `pcs + extra <= 16` across all `736` NeuPro-S channels, eliminating INT16 hardware shift wrap-around while delivering `96×96` `128-D` Re-ID + 5-pt eye refinement); use **`FACENP_V2.BIN`** when maintaining a legacy `64-D` gallery (`96×64`); use **`FACENP.BIN`** when v1 compatibility is required; pair with **`FACEMDL_A1A.BIN` + `LAND5MDL.BIN`** for CPU-only coverage and mandatory dual-model cross-verification.
+- **Bird Eye Refiner (`BIRDNP_V2` vs `BIRDNP`)**: Use **`BIRDNP_V2.BIN`** (`96×96` dual-scale, `pcs <= 16`) on current firmware builds with dedicated `96×96` workspace routing; keep **`BIRDNP.BIN`** (`96×64`) for legacy v1 runtime compatibility.
 
 ### Host-Threshold Calibrated Profiles (`*_CAL.BIN`, 4 files)
 
-Four alternative files contributed via PR #3 and PR #4 in addition to the 16 core models above (derived from `PCNNP744_V3.BIN`, `PCNNP750.BIN`, and `QDATA_*` v1, prior to `PCNNP744_V4` and `QDATA_*_V2`). Each is a copy of the corresponding model with only its output "presence" biases shifted per box size so that its scores sit against the fixed score thresholds the camera body applies after the detector (800 idle / 600–400 AF-active in Birds mode; 950 for unmatched subjects in Auto/Vehicle modes; 900/800 in Animal mode). No retraining, same size, same latency. All numbers in the table below are offline, from [`measurement/`](measurement/README.md); none has been tested on a camera yet.
+Four alternative files contributed via PR #3 and PR #4 in addition to the 18 core models above (derived from `PCNNP744_V3.BIN`, `PCNNP750.BIN`, and `QDATA_*` v1, prior to `PCNNP744_V4` and `QDATA_*_V2`). Each is a copy of the corresponding model with only its output "presence" biases shifted per box size so that its scores sit against the fixed score thresholds the camera body applies after the detector (800 idle / 600–400 AF-active in Birds mode; 950 for unmatched subjects in Auto/Vehicle modes; 900/800 in Animal mode). No retraining, same size, same latency. All numbers in the table below are offline, from [`measurement/`](measurement/README.md); none has been tested on a camera yet.
 
 | File | Derived from | Change | Found / empty frames clean, good light | Same, 3 stops under |
 |---|---|---|---|---|
@@ -306,7 +311,7 @@ All models were evaluated on strictly held-out unseen test sets (zero train/test
 | **BBox Drift** | `10.32%` | **`8.26%`** (**-20.0%**) | `11.98%` | **`9.02%`** (**-24.7%**) | `46.7%` | **`22.6%`** (**Halved**) |
 | **Low-Res Defocus** | `9.12%` | **`7.48%`** (**-18.0%**) | `10.62%` | **`8.34%`** (**-21.5%**) | `40.7%` | **`19.6%`** (**Halved**) |
 
-> Quantization Fidelity: Zero INT32 overflows and zero INT16 wrap-arounds across `53,941` evaluated faces (`30,838` for `FACENP.BIN` + `23,103` for `FACENP_V2.BIN`), with FP32-vs-INT16 mean cosine similarity of **`0.9963`**.
+> Quantization Fidelity & EXPEED 7 NeuPro-S `pcs <= 16` Hardware Constraint: Zero INT32 overflows and zero INT16 wrap-arounds across `53,941` evaluated faces (`FACENP.BIN` + `FACENP_V2.BIN`, FP32-vs-INT16 mean cosine **`0.9963`**). On EXPEED 7 NeuPro-S silicon, per-channel `pcs + extra > 16` triggers a 16-bit post-shift wrap-around (`clip(vr << (32 - p)) ^ 0x8000`) that collapses downstream features; both **`FACENP_V3_PCS16.BIN`** (`96×96` `128-D`, `736/736` channels `pcs ∈ [15, 16]`, `extra = 0`, `pss = 14`, Q7-vs-FP cosine **`0.99965`**, 5-pt max error `0.021 px`, Rank-1 `100%` / `AUC 1.0000` under exact silicon simulation) and **`BIRDNP_V2.BIN`** (`96×96`, `736/736` channels `pcs <= 16`) strictly satisfy this rule with `0` overflows and `0` wraps.
 
 ---
 
