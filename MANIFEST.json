@@ -106,7 +106,7 @@
       "task": "7-Class AE / AWB / ADL Scene & Lighting Classifier",
       "status": "skipped",
       "priority": "none",
-      "reason": "Full silicon unpack (0x449a broadcast LeakyReLU 1/8 + 2-layer 0x7e/0x7f RLE FC head) and 1,000-image COCO inference audit proved PCNNP 760 is Nikon's 7-class Scene/Lighting classifier (Blue Sky, Backlit Horizon, Overcast, Sunset/Warm, Nightscape, General, Extreme Backlight) for AE/AWB/ADL — NOT an Auto subject-detection router. Retraining it as a People/Animal/Airplane classifier would break camera metering and white balance, so it is intentionally kept stock."
+      "reason": "Full silicon unpack (0x449a broadcast LeakyReLU 1/8 + 2-layer 0x7e/0x7f RLE FC head) and 1,000-image COCO inference audit proved PCNNP 760 is Nikon's 7-class Scene/Lighting classifier (Blue Sky, Backlit Horizon, Overcast, Sunset/Warm, Nightscape, General, Extreme Backlight) for AE/AWB/ADL \u2014 NOT an Auto subject-detection router. Retraining it as a People/Animal/Airplane classifier would break camera metering and white balance, so it is intentionally kept stock."
     },
     {
       "model_id": "PCNNP 710",
@@ -300,6 +300,17 @@
       "sha256": "41731497b0e59ee9df327f962d3c143133a55437c96743f622696e4f9718b341"
     },
     {
+      "path": "optimized_models/neupro_s/BIRDNP_V2.BIN",
+      "group": "new_neupro_s",
+      "model_id": "BIRDNP v2 (96x96 Dual-Scale Refiner)",
+      "task": "Dual-Scale 96x96 Bird Eye Sub-Pixel Refiner + Twig Hard-Negative Verifier (736/736 ch pcs<=16, 0 wraps)",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "96x96 Crop",
+      "precision": "INT16 QAT (pcs<=16)",
+      "bytes": 1116992,
+      "sha256": "144873ec35165a36bc5de12ea01fd09d07e8560ca05c0e04c5da07ccdd15c52c"
+    },
+    {
       "path": "optimized_models/neupro_s/FACENP.BIN",
       "group": "new_neupro_s",
       "model_id": "FACENP v1",
@@ -320,6 +331,17 @@
       "precision": "INT16 QAT",
       "bytes": 853952,
       "sha256": "3bf4fd6eddd0ce267895c9e20574adece2cf81cf4d09d0a5f597176166c614ef"
+    },
+    {
+      "path": "optimized_models/neupro_s/FACENP_V3_PCS16.BIN",
+      "group": "new_neupro_s",
+      "model_id": "FACENP v3 (96x96 128-D + LM5, pcs<=16)",
+      "task": "Dual-Scale 96x96 128-D VIP Face Re-ID + 5-Pt Eye Refiner (736/736 ch pcs<=16, 0 wraps, silicon Q7-vs-FP cos 0.99965, Rank-1 100%)",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "96x96 Aligned",
+      "precision": "INT16 QAT (pcs<=16)",
+      "bytes": 1219136,
+      "sha256": "9cd998e8cb258557e7d76232085f2aaa448a53cf16beb22977c59f5ec3534eca"
     },
     {
       "path": "optimized_models/arm64/LAND5MDL.BIN",
