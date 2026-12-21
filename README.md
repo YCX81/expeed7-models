@@ -452,3 +452,15 @@ All 8 visual comparison sheets below were rendered directly on strictly held-out
 ```bash
 shasum -a 256 -c SHA256SUMS.txt
 ```
+
+---
+
+## 6. License & Usage Terms
+
+All original model weights (`optimized_models/`), benchmark data/charts (`benchmarks/`), measurement records (`measurement/`), and documentation (`Copyright (c) 2026 YCX81`) are licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`CC BY-NC-SA 4.0`)** with an explicit **Commercial Photography & Video Production Exception**:
+
+- **Allowed**: Personal and commercial photographers/filmmakers may freely load and use these models on their cameras to shoot, deliver, and sell photos, video, and audio (captured media output is completely unrestricted — see [EXCEPTIONS.md](EXCEPTIONS.md)).
+- **Not allowed**: Selling, paywalling, commercially redistributing, bundling into paid firmware/card kits, or offering paid flashing/installation services using these model files without separate written permission.
+- **Attribution & ShareAlike**: Any redistribution or derivative weights must keep clear attribution to **`YCX81/expeed7-models`** and be shared under `CC BY-NC-SA 4.0`.
+- **Third-party exclusion**: Baseline reference weights under `e7_weights/` are excluded from this license grant; see [LICENSE](LICENSE), [EXCEPTIONS.md](EXCEPTIONS.md), and [NOTICE.md](NOTICE.md) for full terms.
+

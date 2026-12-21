@@ -1,5 +1,8 @@
 {
   "name": "expeed7-models",
+  "license": "CC-BY-NC-SA-4.0",
+  "license_exceptions": "EXCEPTIONS.md",
+  "license_scope": "Applies to original optimized_models/, benchmarks/, measurement/, and documentation authored by YCX81; excludes third-party baseline reference weights under e7_weights/ (see NOTICE.md).",
   "description": "EXPEED 7 Baseline Subject-Detection Weights, Optimized Drop-In IPU/NeuPro-S/Core-2-HD/ARM64 Models, High-Resolution Refiners & VIP Face/Body Re-ID Models, and Benchmarks",
   "e7_stock_weights": [
     {
