@@ -12,10 +12,12 @@
   - 鸟类 `PCNNP744_V3` 将非鸟误报率降低 **14.5×**（零误报净帧率 `59.0% → 94.5%`）；
   - 飞机 `PCNNP754` 暗光 mAP 提升 **+21.8 pp**，座舱 AP 由 `0.513` 提升至 `0.649`；
   - 自动模式 **`QDATA_VEH_V2` + `QDATA_ANI_V2`** 将 497 帧严格未见飞机上的 **Auto 模式端到端飞机锁定率** 从原厂 `38.8%` → v1 `54.9%` 大幅拉升至 **`71.8%`**（其中远景 `<64px` 天空小飞机由 `4.0% → 24.5%` 跃升至 **`55.0%`**，达 v1 的 **2.24×**、原厂的 **13.8×**），并将 `QDATA_ANI_V2` 天空小飞机误判鸟框降低 **7.75×**（`62 → 8` 框）、同时保持原厂 INT16 溢出回绕彻底清零（`6,973 → 0`）。
-- **新增 7 款高分辨率精定位与人脸识别模型**：
-  - **`BIRDNP.BIN`（`96×64`）与 `BIRDNP_V2.BIN`（`96×96`）**：高分辨率鸟眼亚像素精定位 + 树枝硬负样本过滤（v1 NPU `495 µs` / 端到端 `< 1.0 ms`），级联 `744 v2` 将小鸟眼部中位误差从 `6.50 px` 降至 **`2.40 px`**，级联 `744 v3` 将非鸟纯净帧率提升至 **`96.0%`**；**`BIRDNP_V2.BIN`** 升级为 `96×96` 双尺度零模板结构（全 `736/736` 通道严格满足 `pcs <= 16`，`0` INT16 回绕）。
-  - **`FACENP.BIN`（v1）、`FACENP_V2.BIN`（v2，`96×64`）与 `FACENP_V3_PCS16.BIN`（v3，`96×96` `128-D`）**：NeuPro-S 指定人脸识别 + 5 点人眼精定位。`v1`/`v2` LFW 10-Fold 达 **`95.52% / 95.62%`**（`v2` 漂移眼部误差降 **`-20.0%`**、失效率腰斩 `46.7% → 22.6%`）；**`FACENP_V3_PCS16.BIN`** 升级至 `96×96` 双尺度 `128-D` 嵌入 + 5 点 LM5，并严格遵守 EXPEED 7 NeuPro-S **`pcs + extra <= 16` 硬件量化铁律**（全 `736/736` 通道 `pcs ∈ [15, 16]`、`0` 溢出、`0` 回绕），精确硅片仿真下 Q7-vs-FP 余弦保真度 **`0.99965`**、多人场景 Rank-1 **`100%`（`AUC 1.0000`）**。
-  - **`LAND5MDL.BIN` & `FACEMDL_A1A.BIN`**：超轻量 ARM64 INT8 5 点对齐（`0.32 MMACs`）与全模式通用 CPU 人脸识别 / 双模型交叉复核兜底模型（`92.03%` LFW）。
+- **新增全系高分辨率精定位、Core 2 高清副 NPU 检测与人体/人脸 Re-ID 矩阵（优化与新增模型增至 40 款）**：
+  - **IPU 鸟类高召回雷达与大参数矩阵**：新增 **`PCNNP744_RADAR1.BIN`**（基于 **`PCNNP744_TRUNK1.BIN`** 做的外科级 BA2 安全校准——`9,749` 帧 `1.132 亿` FP16 头输出 `0` 危险越界、`RawIpuExecutor` 逐位 `0-diff`、小鸟 Top-1 `235/355`、极小鸟 `12–32px` Top-1 `50/103`、枯枝单眼误报 `0`）、**`PCNNP744_V5_1.BIN`**（硬负样本强化 `v5.1`）、**`PCNNP744_V5_384.BIN`**（高清蒸馏）以及冷启动大参数 **`PCNNP744_LARGE_V4.BIN` / `PCNNP744_LARGE_V5_384.BIN`**（`3.57 MiB`）。
+  - **Core 2 Slot 36 高清副 NPU 矩阵（`optimized_models/core2_hd/`）**：新增 **`BIRD_C2_V5_BC2U.BIN`**、**`BIRD_C2_V6_BC2U.BIN`**（实机 `15.5 ms` / `27.9 FPS`）、**`BIRD_V4L_576_V1.BIN`**（`1.10 MiB` `576×384` 轻量高清）、**`FACE_C2_384_V2.BIN`**（照片+视频人物高清变焦，`3,345` 负样本净帧 `99.4% / 98.3%`）、**`M1U384.BIN`**、**`M1U480_V3.BIN`**（`480×320` 56ch Auto 高清）与 **`V4L_AUTO_576_V1.BIN`**（`1.10 MiB` `576×384` Auto 高清），全系严格 `pcs <= 16`、零 INT16 回绕。
+  - **`BIRDNP.BIN`（`96×64`）与 `BIRDNP_V2.BIN`（`96×96`）**：高分辨率鸟眼亚像素精定位 + 树枝硬负样本过滤（v1 NPU `495 µs` / 端到端 `< 1.0 ms`），`v2` 升级为 `96×96` 双尺度零模板结构（全 `736/736` 通道 `pcs <= 16`，`0` 回绕）。
+  - **`FACENP.BIN`（v1）、`FACENP_V2.BIN`（v2）、`FACENP_V3_PCS16.BIN`（v3）与 `FACENP_V4.BIN`（v4，退化专精）**：NeuPro-S 指定人脸识别 + 5 点人眼精定位，`v3`/`v4` 全 `736/736` 通道严格满足 `pcs <= 16` 且 NEON `0-LSB` 一致。
+  - **ARM64 NEON 辅助与躯干 Re-ID 矩阵**：新增实机验证的 Slot 3 常驻躯干 Re-ID **`BODYMDL_V1_COMPACT89K.BIN`**（`89.6 KiB`、`~6.7 ms` NEON、实机余弦 `0.9954`）与标准档 **`BODYMDL_V1_STD142K.BIN`**（`142 KiB`），以及退化强化版 **`LAND5MDL_V2.BIN`** 与 **`FACEMDL_A1A_V2.BIN`**。
 
 ---
 
@@ -33,18 +35,32 @@ expeed7-models/
 │   └── neupro_s/                      # 2 个 NeuPro-S 自动模式原厂检测模型 (INT16)
 │       ├── qdata_animal.bin           # 自动模式动物/鸟类检测（30 通道）
 │       └── qdata_vehicle.bin          # 自动模式车辆检测（26 通道）
-├── optimized_models/                  # 18 个核心优化/新增模型 + 4 个机身阈值校准档位
-│   ├── ipu/                           # 9 个优化版 IPU 检测模型（含 744 v2 / v3 / v3_cal / v4 与 750_cal）
+├── optimized_models/                  # 36 个核心优化/新增模型 + 4 个机身阈值校准档位（共 40 个）
+│   ├── ipu/                           # 15 个优化版 IPU 检测模型（含 744 全系与冷启动 Large-744）
 │   │   ├── PCNNP700.BIN
 │   │   ├── PCNNP740.BIN
 │   │   ├── PCNNP744_V2.BIN            # 高召回档
 │   │   ├── PCNNP744_V3.BIN            # 极低误报档
 │   │   ├── PCNNP744_V3_CAL.BIN        # v3，按待机与 AF 激活双状态分尺度校准（PR #3/#4）
-│   │   ├── PCNNP744_V4.BIN            # 姿态均衡档（默认推荐）
+│   │   ├── PCNNP744_V4.BIN            # 姿态均衡档（单路默认推荐）
+│   │   ├── PCNNP744_V5_384.BIN        # 高清蒸馏 384×256 热切换档
+│   │   ├── PCNNP744_V5_1.BIN          # 硬负样本强化 v5.1 档
+│   │   ├── PCNNP744_TRUNK1.BIN        # 原始高召回小鸟雷达骨干（BA2 校准前原始版）
+│   │   ├── PCNNP744_RADAR1.BIN        # TRUNK1 外科级 BA2 安全校准版（双 NPU 雷达推荐 -> PCNNP74R.BIN）
+│   │   ├── PCNNP744_LARGE_V4.BIN      # 3.57 MiB 冷启动大参数 Large-744 v4 Model Soup
+│   │   ├── PCNNP744_LARGE_V5_384.BIN  # 3.57 MiB 冷启动大参数 Large-744 v5 高清蒸馏版
 │   │   ├── PCNNP750.BIN
 │   │   ├── PCNNP750_CAL.BIN           # 750，按机身 950 阈值校准（PR #4）
 │   │   └── PCNNP754.BIN
-│   ├── neupro_s/                      # 6 个自动模式优化检测（v1 / v1_cal / v2）+ 5 个高分辨率专用模型
+│   ├── core2_hd/                      # 7 个 Core 2 Slot 36 高清副 NPU 检测模型（INT16 QAT，pcs<=16）
+│   │   ├── BIRD_C2_V5_BC2U.BIN        # 384×256 鸟类 Core 2 复核器 v5（BC2U -> BIRD_C2.BIN）
+│   │   ├── BIRD_C2_V6_BC2U.BIN        # 384×256 鸟类 Core 2 复核器 v6（实机 15.5 ms -> BIRD_C2.BIN）
+│   │   ├── BIRD_V4L_576_V1.BIN        # 576×384 轻量鸟类 Core 2 高清版（1.10 MiB，27.6 ms -> BIRD_C2.BIN）
+│   │   ├── FACE_C2_384_V2.BIN         # 384×256 照片+视频人物高清变焦 Core 2 v2（-> FACE_C2.BIN）
+│   │   ├── M1U384.BIN                 # 384×256 统一自动主体 Core 2 副 NPU（56ch，M1U3）
+│   │   ├── M1U480_V3.BIN              # 480×320 统一自动主体高清 Core 2 v3（56ch，M1U3 -> M1U480.BIN）
+│   │   └── V4L_AUTO_576_V1.BIN        # 576×384 轻量自动主体高清 Core 2（1.10 MiB，56ch）
+│   ├── neupro_s/                      # 6 个自动模式优化检测（v1 / v1_cal / v2）+ 6 个 Slot 35 高分辨率模型
 │   │   ├── QDATA_ANI.BIN              # 自动模式动物 v1
 │   │   ├── QDATA_ANI_CAL.BIN          # 自动模式动物 v1，按 Auto 950 与 Animal 900/800 阈值校准（PR #3/#4）
 │   │   ├── QDATA_ANI_V2.BIN           # 自动模式动物 v2（防飞机误判鸟，默认推荐）
@@ -55,10 +71,15 @@ expeed7-models/
 │   │   ├── BIRDNP_V2.BIN              # 96×96 双尺度鸟眼精定位 v2（pcs<=16）
 │   │   ├── FACENP.BIN                 # 96×64 指定人脸识别 v1
 │   │   ├── FACENP_V2.BIN              # 96×64 指定人脸识别 + 5 点眼部精定位 v2
-│   │   └── FACENP_V3_PCS16.BIN        # 96×96 128-D 指定人脸识别 + 5 点眼部精定位 v3（pcs<=16，默认推荐）
-│   └── arm64/                         # 2 个轻量级 CPU 辅助/通用兜底模型 (INT8)
-│       ├── LAND5MDL.BIN
-│       └── FACEMDL_A1A.BIN
+│   │   ├── FACENP_V3_PCS16.BIN        # 96×96 128-D 指定人脸识别 + 5 点精定位 v3（pcs<=16）
+│   │   └── FACENP_V4.BIN              # 96×96 128-D 退化强化指定人脸识别 + 5 点精定位 v4（pcs<=16）
+│   └── arm64/                         # 6 个轻量级 ARM64 INT8 辅助/Re-ID 模型
+│       ├── BODYMDL_V1_COMPACT89K.BIN  # 48×96 -> 64-D 躯干 Re-ID（89.6 KiB，Slot 3 常驻 -> BODYNP.BIN）
+│       ├── BODYMDL_V1_STD142K.BIN     # 48×96 -> 64-D 躯干 Re-ID 标准档（142 KiB）
+│       ├── LAND5MDL.BIN               # 48×48 5 点人脸关键点对齐 v1
+│       ├── LAND5MDL_V2.BIN            # 48×48 退化强化 5 点人脸关键点对齐 v2
+│       ├── FACEMDL_A1A.BIN            # 64×64 CPU 人脸识别兜底 v1
+│       └── FACEMDL_A1A_V2.BIN         # 64×64 退化强化 CPU 人脸识别与双模型防火墙 v2
 ├── benchmarks/                        # 结构化 Benchmark JSON 与对比图表
 │   ├── benchmark_summary.json         # 全系核心指标汇总
 │   ├── ipu_pcnnp_benchmark.json       # IPU 五大检测模型全分项评测
@@ -112,7 +133,9 @@ expeed7-models/
 
 ---
 
-## 二、优化与新增模型总览（18 个核心模型）
+## 二、优化与新增模型总览（36 个核心模型 + 4 个校准档）
+
+### 2.1 主 IPU、NeuPro-S Slot 35 与 ARM64 模型
 
 | 类别 | 模型 | 文件路径 | 引擎 / 精度 | 输入规格 | 文件大小 | 核心提升与定位 |
 |---|---|---|---|---|---:|---|
@@ -121,6 +144,12 @@ expeed7-models/
 | **IPU 检测升级** | **PCNNP 744 v2** | `optimized_models/ipu/PCNNP744_V2.BIN` | IPU / FP16 | `384×256` | `1,543,790 B` | 鸟类检测（**高召回档**）：CUB-5 Body AP `0.869`、Eye30 `0.593` |
 | **IPU 检测升级** | **PCNNP 744 v3** | `optimized_models/ipu/PCNNP744_V3.BIN` | IPU / FP16 | `384×256` | `1,543,790 B` | 鸟类检测（**极低误报档**）：94.5% 零误报净帧、误报降 **14.5×**、野外精度 `0.830` |
 | **IPU 检测升级** | **PCNNP 744 v4** | `optimized_models/ipu/PCNNP744_V4.BIN` | IPU / FP16 | `384×256` | `1,543,790 B` | 鸟类检测（**姿态均衡档，默认推荐**）：**#1 总 Eye30 (`0.5934`)**、正面/缩颈/暗羽全面第一、`91.0%` 净帧（`+BIRDNP` `92.5%`） |
+| **IPU 检测升级** | **PCNNP 744 v5 (`384` 高清蒸馏)** | `optimized_models/ipu/PCNNP744_V5_384.BIN` | IPU / FP16 | `384×256` | `1,543,790 B` | 鸟类检测（**HD-KD**）：林鸟/小鸟召回大幅提升（`B6 80.2%`、`B5 48.11`，`0-bit` 硬件一致）；建议配合眼部复核 |
+| **IPU 检测升级** | **PCNNP 744 v5.1** | `optimized_models/ipu/PCNNP744_V5_1.BIN` | IPU / FP16 | `384×256` | `1,543,790 B` | 鸟类检测（**硬负样本强化**）：Neg800 待机 `94.9%` / AF-ON `89.4%`、野外召回强（`2,510/2,963`） |
+| **IPU 检测升级** | **PCNNP 744 TRUNK1** | `optimized_models/ipu/PCNNP744_TRUNK1.BIN` | IPU / FP16 | `384×256` | `1,543,790 B` | 鸟类检测（**原始雷达骨干**）：小鸟 `252/355`、`B5 80.39`（BA2 校准前原始版；实机推荐下方 `PCNNP744_RADAR1.BIN`） |
+| **IPU 检测升级** | **PCNNP 744 RADAR1** | `optimized_models/ipu/PCNNP744_RADAR1.BIN` | IPU / FP16 | `384×256` | `1,543,790 B` | 鸟类检测（**BA2 安全双 NPU 雷达**，`PCNNP74R.BIN`）：`TRUNK1` 外科级校准（`9,749` 帧 `0` 危险越界、`0-diff` 硬件一致、小鸟 Top-1 `235/355`、极小鸟 `50/103`、枯枝单眼误报 `0`） |
+| **IPU 冷启动大参数** | **PCNNP 744 Large v4** | `optimized_models/ipu/PCNNP744_LARGE_V4.BIN` | IPU / FP16 | `384×256` | `3,745,040 B` | 扩容 `3.57 MiB` 单 NPU 鸟类 Model Soup（Neg800 `96.9% / 94.1%`、LaSOT 动物 `89.1% / 69.8%`；需冷启动 Large-744 加载器） |
+| **IPU 冷启动大参数** | **PCNNP 744 Large v5** | `optimized_models/ipu/PCNNP744_LARGE_V5_384.BIN` | IPU / FP16 | `384×256` | `3,745,040 B` | 扩容 `3.57 MiB` 冷启动鸟类高清蒸馏版（`0-bit` 硬件一致；需冷启动 Large-744 加载器） |
 | **IPU 检测升级** | **PCNNP 750 Opt** | `optimized_models/ipu/PCNNP750.BIN` | IPU / FP16 | `384×256` | `1,130,174 B` | 车辆检测：暗光驾驶舱 +12.1 pp、小目标 2.9×、模糊/遮挡头盔由 `0` 升至 `0.071 / 0.056` |
 | **IPU 检测升级** | **PCNNP 754 Opt** | `optimized_models/ipu/PCNNP754.BIN` | IPU / FP16 | `384×256` | `1,540,614 B` | 飞机检测：Clean +9.4 pp、暗光 +21.8 pp、小目标 27×、座舱 `0.513 → 0.649` |
 | **NeuPro-S 升级** | **QData Animal Opt v1** | `optimized_models/neupro_s/QDATA_ANI.BIN` | NeuPro-S / INT16 | `384×256` | `1,083,248 B` | 自动模式动物 v1：小目标 F1 3.46×、暗光 27.9×、CUB 鸟眼召回 `81.3%`、0 溢出 |
@@ -132,8 +161,42 @@ expeed7-models/
 | **NeuPro-S 新增** | **FACENP v1** | `optimized_models/neupro_s/FACENP.BIN` | NeuPro-S / INT16 | `96×64` | `849,088 B` | 高精度指定人脸识别 VIP Re-ID（95.52% LFW 10-Fold，大侧脸 `94.77%`） |
 | **NeuPro-S 新增** | **FACENP v2** | `optimized_models/neupro_s/FACENP_V2.BIN` | NeuPro-S / INT16 | `96×64` | `853,952 B` | 双任务人脸识别（95.62% LFW）+ `96×64` 5 点人眼精定位（零额外 NPU 开销） |
 | **NeuPro-S 新增** | **FACENP v3 (`pcs<=16`)** | `optimized_models/neupro_s/FACENP_V3_PCS16.BIN` | NeuPro-S / INT16 | `96×96` | `1,219,136 B` | 双尺度 `96×96` `128-D` 人脸识别 + 5 点精定位（**默认推荐**，全 `736/736` 通道 `pcs<=16`，Q7-vs-FP `0.99965`） |
-| **ARM64 新增** | **LAND5MDL** | `optimized_models/arm64/LAND5MDL.BIN` | ARM64 / INT8 | `48×48` | `29,984 B` | 超轻量 5 点人脸关键点对齐（`0.32 MMACs`，`< 1 ms`） |
-| **ARM64 新增** | **FACEMDL A1a** | `optimized_models/arm64/FACEMDL_A1A.BIN` | ARM64 / INT8 | `64×64` | `106,592 B` | 全模式通用 CPU 人脸识别（92.03% LFW，`2.98 MMACs`） |
+| **NeuPro-S 新增** | **FACENP v4** | `optimized_models/neupro_s/FACENP_V4.BIN` | NeuPro-S / INT16 | `96×96` | `1,219,136 B` | 退化强化 `96×96` `128-D` 人脸识别 + 5 点精定位（全 `736/736` 通道 `pcs<=16`，NEON `0-LSB` 一致；升级时请同步核验旧图库迁移） |
+| **ARM64 新增** | **BODYMDL v1 Compact 89K** | `optimized_models/arm64/BODYMDL_V1_COMPACT89K.BIN` | ARM64 / INT8 | `48×96` | `91,744 B` | **实机验证** Slot 3 常驻 `64-D` 躯干 Re-ID（`3.04 MMACs`、`~6.7 ms` NEON、实机余弦 `0.9954`；卡名 `BODYNP.BIN`） |
+| **ARM64 新增** | **BODYMDL v1 Std 142K** | `optimized_models/arm64/BODYMDL_V1_STD142K.BIN` | ARM64 / INT8 | `48×96` | `145,184 B` | 标准 `142 KiB` `64-D` 躯干 Re-ID 归档（`Market-1501` QAT Rank-1 `58.91%`） |
+| **ARM64 新增** | **LAND5MDL v1 / v2** | `optimized_models/arm64/LAND5MDL.BIN` · `LAND5MDL_V2.BIN` | ARM64 / INT8 | `48×48` | `29,984 B` | 超轻量 5 点人脸关键点对齐（`0.32 MMACs`，`< 1 ms`）；`v2` 为退化强化版（`0-LSB` 一致，`15/15` 工况胜出） |
+| **ARM64 新增** | **FACEMDL A1a v1 / v2** | `optimized_models/arm64/FACEMDL_A1A.BIN` · `FACEMDL_A1A_V2.BIN` | ARM64 / INT8 | `64×64` | `106,592 B` | 全模式通用 CPU 人脸识别与双模型交叉防火墙（`2.98 MMACs`）；`v2` 为退化强化版（`2,048` 输出 `0-LSB` 一致） |
+
+### 2.2 Core 2 Slot 36 高清副 NPU 模型（`optimized_models/core2_hd/`，7 款）
+
+专为 [`YCX81/z8-extended`](https://github.com/YCX81/z8-extended)（`C 4.71`）非对称双 NPU 流水线打造，运行于 EXPEED 7 NeuPro-S Core 2 Slot 36（严格 `pcs <= 16`、`0` 回绕、五重门禁 `0-LSB` 通过）：
+
+| 领域 | 模型 | 文件路径 | 卡内文件名 (`A:\FWEXT\`) | 输入规格 / 格式 | 文件大小 | 核心特性与验证状态 |
+|---|---|---|---|---|---:|---|
+| **鸟类高清** | **BIRD_C2 v5** | `optimized_models/core2_hd/BIRD_C2_V5_BC2U.BIN` | `BIRD_C2.BIN` | `384×256` (`BC2U`) | `3,049,408 B` | **实机验证**生产主力鸟类 Core 2 复核器与自适应裁切检测（搭配 `RADAR1` / `V4`） |
+| **鸟类高清** | **BIRD_C2 v6** | `optimized_models/core2_hd/BIRD_C2_V6_BC2U.BIN` | `BIRD_C2.BIN` | `384×256` (`BC2U`) | `3,049,408 B` | **实机验证**（`15.5 ms` / `27.9 FPS`、`NegClean 85.1/85.0%`，五重门禁 `0-LSB`） |
+| **鸟类高清** | **BIRD_V4L_576 v1** | `optimized_models/core2_hd/BIRD_V4L_576_V1.BIN` | `BIRD_C2.BIN` | `576×384` (`BC2U`) | `1,150,528 B` | **实机验证**轻量 `1.10 MiB` `576×384` 鸟类高清副 NPU（`27.6 ms` / `22.9 FPS`，实机 GT 眼部领先 `25.7% / 26.0%`） |
+| **人物高清** | **FACE_C2 384 v2** | `optimized_models/core2_hd/FACE_C2_384_V2.BIN` | `FACE_C2.BIN` | `384×256` (`BC2U`) | `3,049,408 B` | 退化强化照片+视频人物高清变焦 Core 2（`3,345` 负样本待机 `99.4%` / AF-ON `98.3%`，五重门禁 `0-LSB`） |
+| **自动高清** | **M1U384** | `optimized_models/core2_hd/M1U384.BIN` | `M1U384.BIN` | `384×256` (`M1U3`, 56ch) | `3,063,424 B` | 统一多主体自动模式副 NPU（`30ch` 动物 + `26ch` 车辆/飞机） |
+| **自动高清** | **M1U480 v3** | `optimized_models/core2_hd/M1U480_V3.BIN` | `M1U480.BIN` | `480×320` (`M1U3`, 56ch) | `3,459,264 B` | 高清 `480×320` 56ch 自动主体副 NPU（`C 4.71` `30 Hz` 主动流水线，五重门禁 `0-LSB`） |
+| **自动高清** | **V4L_AUTO_576 v1** | `optimized_models/core2_hd/V4L_AUTO_576_V1.BIN` | `M1U480.BIN` | `576×384` (`BC2U`, 56ch) | `1,157,888 B` | 轻量 `1.10 MiB` `576×384` 56ch 自动主体 ResFPN（`0` 硬件违规，五重门禁 `0-LSB`） |
+
+### 2.3 存储卡快速部署对照表（`YCX81/z8-extended` `C 4.71`，`A:\FWEXT\`）
+
+将所选权重按以下精确 FAT32 8.3 文件名拷入存储卡根目录的 `A:\FWEXT\` 即可：
+
+| 卡内文件名 (`A:\FWEXT\`) | 推荐源文件 | 用途 |
+|---|---|---|
+| `PCNNP744.BIN` | `optimized_models/ipu/PCNNP744_V4.BIN` *(或 `V5_1` / `V3_CAL` / `V3` / `V2`)* | 鸟类主路 IPU0 检测器（均衡默认档） |
+| `PCNNP74R.BIN` | `optimized_models/ipu/PCNNP744_RADAR1.BIN` | 双 NPU 鸟类雷达主路检测器（菜单可选，BA2 安全版 `TRUNK1`） |
+| `BIRD_C2.BIN` | `optimized_models/core2_hd/BIRD_C2_V5_BC2U.BIN` *(或 `BIRD_C2_V6_BC2U.BIN` / `BIRD_V4L_576_V1.BIN`)* | Core 2 Slot 36 鸟类高清复核与自适应裁切 |
+| `FACE_C2.BIN` | `optimized_models/core2_hd/FACE_C2_384_V2.BIN` | Core 2 Slot 36 照片与视频人物高清变焦 |
+| `M1U480.BIN` | `optimized_models/core2_hd/M1U480_V3.BIN` | Core 2 Slot 36 自动主体 480 高清副 NPU |
+| `BODYNP.BIN` | `optimized_models/arm64/BODYMDL_V1_COMPACT89K.BIN` | Slot 3 常驻 ARM64 INT8 躯干 Re-ID |
+| `FACENP.BIN` | `optimized_models/neupro_s/FACENP_V3_PCS16.BIN` *(或 `FACENP_V4.BIN`)* | Slot 35 `96×96` 128-D 指定人脸识别 + 5 点眼部精定位 |
+| `BIRDNP.BIN` | `optimized_models/neupro_s/BIRDNP_V2.BIN` | Slot 35 `96×96` 鸟眼亚像素精定位 + 树枝过滤 |
+| `LAND5MDL.BIN` | `optimized_models/arm64/LAND5MDL.BIN` *(或 `LAND5MDL_V2.BIN`)* | ARM64 INT8 5 点人脸关键点对齐 |
+| `FACEMDL_A1A.BIN` | `optimized_models/arm64/FACEMDL_A1A.BIN` *(或 `FACEMDL_A1A_V2.BIN`)* | ARM64 INT8 CPU 人脸识别兜底与双模型防火墙 |
 
 ### 档位选型建议
 
