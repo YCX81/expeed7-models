@@ -12,7 +12,7 @@ A standalone repository of **EXPEED 7 baseline subject-detection weights**, **op
   - `PCNNP744_V3` reduces non-bird false positives by **14.5×** (`59.0% → 94.5%` zero-FP clean frames);
   - `PCNNP754` improves low-light airplane mAP by **+21.8 pp** and cockpit AP from `0.513 → 0.649`;
   - `QDATA_VEH_V2` + `QDATA_ANI_V2` boost **Auto-mode end-to-end airplane lock rate** across 497 unseen aircraft frames from `38.8%` (Stock) → `54.9%` (v1) → **`71.8%` (v2)** — and **13.8× over Stock / 2.24× over v1** on distant `<64px` banked sky jets (`4.0% → 24.5% → 55.0%`) by combining FGVC-Aircraft + `PCNNP754` Nose/Cockpit distillation with **7.75× lower small-jet-as-bird hijack** in `QDATA_ANI_V2` (`62 → 8` bird FP boxes) and **0 INT16 wrap-arounds** (`6,973 → 0`).
-- **18 New High-Resolution Refiners, Core 2 HD Sub-NPU Detectors & Re-ID Models (40 Optimized Models Total)**:
+- **18 New High-Resolution Refiners, Core 2 HD Sub-NPU Detectors & Re-ID Models (42 Optimized Models Total)**:
   - **IPU Bird Search & Large-NPU Fleet**: Adds **`PCNNP744_RADAR1.BIN`** (surgical BA2-safe calibration of **`PCNNP744_TRUNK1.BIN`** — `0` danger logits across `113.2M` FP16 head logits / `9,749` frames, `0-diff` hardware parity, `235/355` small-bird Top-1, `50/103` tiny `12–32px` Top-1, `0` dead-branch solo false eyes), **`PCNNP744_V5_1.BIN`** (hard-negative refined `v5.1`), **`PCNNP744_V5_384.BIN`** (HD-KD), and cold-boot `3.57 MiB` **`PCNNP744_LARGE_V4.BIN` / `PCNNP744_LARGE_V5_384.BIN`**.
   - **Core 2 Slot 36 HD Sub-NPU Fleet (`optimized_models/core2_hd/`)**: Adds **`BIRD_C2_V5_BC2U.BIN`**, **`BIRD_C2_V6_BC2U.BIN`** (`15.5 ms` / `27.9 FPS` silicon-verified), **`BIRD_V4L_576_V1.BIN`** (`1.10 MiB`, `576×384` lightweight HD), **`FACE_C2_384_V2.BIN`** (Photo + Video People Zoom HD, `99.4% / 98.3%` clean on `3,345` negatives), **`M1U384.BIN`**, **`M1U480_V3.BIN`** (`480×320` 56ch Auto-Area HD), and **`V4L_AUTO_576_V1.BIN`** (`1.10 MiB`, `576×384` Auto HD) — all strictly `pcs <= 16` with `0` INT16 wrap-arounds.
   - **`BIRDNP.BIN` (`96×64`) & `BIRDNP_V2.BIN` (`96×96`)**: Sub-pixel bird eye refiner + twig hard-negative filter (`495 µs` NPU / `< 1.0 ms` total for v1), reducing small-bird median eye error from `6.50 px` to **`2.40 px`** (2.71× drop) and raising `744 v3` non-bird clean frames to **`96.0%`**; `v2` upgrades to a dual-scale `96×96` zero-template architecture (`736/736` channels strictly `pcs <= 16`, `0` INT16 wrap-arounds).
@@ -35,8 +35,8 @@ expeed7-models/
 │   └── neupro_s/                      # 2 Auto-mode NeuPro-S detectors (INT16)
 │       ├── qdata_animal.bin
 │       └── qdata_vehicle.bin
-├── optimized_models/                  # 36 core optimized/new models + 4 host-threshold calibrated profiles (40 total)
-│   ├── ipu/                           # 15 upgraded IPU models (700/740/744 fleet/750/754 + Large-744 cold-boot)
+├── optimized_models/                  # 38 core optimized/new models + 4 host-threshold calibrated profiles (42 total)
+│   ├── ipu/                           # 16 upgraded IPU models (700/740/744 fleet/750/754 + Large-744 cold-boot)
 │   │   ├── PCNNP700.BIN
 │   │   ├── PCNNP740.BIN
 │   │   ├── PCNNP744_V2.BIN            # High-Recall profile
@@ -49,13 +49,15 @@ expeed7-models/
 │   │   ├── PCNNP744_RADAR1.BIN        # BA2-safe surgical calibration of TRUNK1 (Recommended dual-NPU radar -> PCNNP74R.BIN)
 │   │   ├── PCNNP744_LARGE_V4.BIN      # Expanded 3.57 MiB cold-boot Large-744 v4 Model Soup
 │   │   ├── PCNNP744_LARGE_V5_384.BIN  # Expanded 3.57 MiB cold-boot Large-744 v5 HD-KD
+│   │   ├── BIRDFIND.BIN               # Finder of bird-af, goes with core2_hd/BIRDEXAM.BIN
 │   │   ├── PCNNP750.BIN
 │   │   ├── PCNNP750_CAL.BIN           # 750 calibrated to the camera's 950 host threshold (PR #4)
 │   │   └── PCNNP754.BIN
-│   ├── core2_hd/                      # 7 Core 2 Slot 36 HD Sub-NPU detectors (INT16 QAT, pcs<=16)
+│   ├── core2_hd/                      # 7 Core 2 Slot 36 HD Sub-NPU detectors (INT16 QAT, pcs<=16) + BIRDEXAM (Slot 35)
 │   │   ├── BIRD_C2_V5_BC2U.BIN        # 384×256 Bird Core 2 Verifier v5 (BC2U -> BIRD_C2.BIN)
 │   │   ├── BIRD_C2_V6_BC2U.BIN        # 384×256 Bird Core 2 Verifier v6 (15.5 ms silicon-verified -> BIRD_C2.BIN)
 │   │   ├── BIRD_V4L_576_V1.BIN        # 576×384 Lightweight Bird Core 2 HD (1.10 MiB, 27.6 ms -> BIRD_C2.BIN)
+│   │   ├── BIRDEXAM.BIN               # Examiner of bird-af (Slot 35), goes with ipu/BIRDFIND.BIN
 │   │   ├── FACE_C2_384_V2.BIN         # 384×256 Photo + Video People/Face Zoom Core 2 v2 (-> FACE_C2.BIN)
 │   │   ├── M1U384.BIN                 # 384×256 Unified Auto-Area Sub-NPU (56ch, M1U3)
 │   │   ├── M1U480_V3.BIN              # 480×320 Unified Auto-Area HD Sub-NPU v3 (56ch, M1U3 -> M1U480.BIN)
@@ -133,7 +135,7 @@ expeed7-models/
 
 ---
 
-## 2. Optimized & New Models Summary (36 Core Models + 4 Calibrated Profiles)
+## 2. Optimized & New Models Summary (38 Core Models + 4 Calibrated Profiles)
 
 ### 2.1 Primary IPU, NeuPro-S Slot 35 & ARM64 Models
 
@@ -150,6 +152,7 @@ expeed7-models/
 | **IPU Upgrade** | **PCNNP 744 RADAR1** | `optimized_models/ipu/PCNNP744_RADAR1.BIN` | IPU / FP16 | `384×256` | `1,543,790 B` | Bird (**BA2-Safe Dual-NPU Radar**, `PCNNP74R.BIN`): Surgical calibration of `TRUNK1` (`0` danger logits / `9,749` frames, `0-diff` parity, `235/355` small Top-1, `50/103` tiny `12–32px`, `0` dead-branch solo false eyes) |
 | **IPU Cold-Boot** | **PCNNP 744 Large v4** | `optimized_models/ipu/PCNNP744_LARGE_V4.BIN` | IPU / FP16 | `384×256` | `3,745,040 B` | Expanded `3.57 MiB` single-NPU Bird Model Soup (`96.9% / 94.1%` Neg800, `89.1% / 69.8%` LaSOT Animal; requires cold-boot Large-744 loader) |
 | **IPU Cold-Boot** | **PCNNP 744 Large v5** | `optimized_models/ipu/PCNNP744_LARGE_V5_384.BIN` | IPU / FP16 | `384×256` | `3,745,040 B` | Expanded `3.57 MiB` cold-boot Bird HD-KD (`0-bit` hardware parity; requires cold-boot Large-744 loader) |
+| **IPU New** | **BIRDFIND** | `optimized_models/ipu/BIRDFIND.BIN` | IPU / FP16 | `384×256` | `1,543,790 B` | Finder of [`bird-af`](https://github.com/YCX81/z8-extended): best hit on the bird `92.7%` sharp / `88.9%` out of focus (stock 744 `72.8%` / `56.9%`); goes with `BIRDEXAM.BIN` |
 | **IPU Upgrade** | **PCNNP 750 Opt** | `optimized_models/ipu/PCNNP750.BIN` | IPU / FP16 | `384×256` | `1,130,174 B` | Vehicle: +12.1 pp Low-Light FrontCab, 2.9× Small, Blur/Occl Rider Helmet `0 → 0.071 / 0.056` |
 | **IPU Upgrade** | **PCNNP 754 Opt** | `optimized_models/ipu/PCNNP754.BIN` | IPU / FP16 | `384×256` | `1,540,614 B` | Airplane: +9.4 pp Clean, +21.8 pp Low-Light, 27× Small, Cockpit `0.513 → 0.649` |
 | **NeuPro-S Upgrade** | **QData Animal Opt v1** | `optimized_models/neupro_s/QDATA_ANI.BIN` | NeuPro-S / INT16 | `384×256` | `1,083,248 B` | Auto Animal v1: 3.46× Small F1, 27.9× Low-Light F1, 81.3% Bird Eye Recall, 0 Wraps |
@@ -167,15 +170,16 @@ expeed7-models/
 | **ARM64 New** | **LAND5MDL v1 / v2** | `optimized_models/arm64/LAND5MDL.BIN` · `LAND5MDL_V2.BIN` | ARM64 / INT8 | `48×48` | `29,984 B` | Lightweight 5-Point Facial Landmark Aligner (`0.32 MMACs`, `<1 ms`); `v2` is degradation-hardened (`0-LSB` parity, won `15/15` regimes) |
 | **ARM64 New** | **FACEMDL A1a v1 / v2** | `optimized_models/arm64/FACEMDL_A1A.BIN` · `FACEMDL_A1A_V2.BIN` | ARM64 / INT8 | `64×64` | `106,592 B` | All-Mode CPU Face Re-ID Fallback & Dual-Model Firewall (`2.98 MMACs`); `v2` is degradation-hardened (`0-LSB` parity across `2,048` outputs) |
 
-### 2.2 Core 2 Slot 36 HD Sub-NPU Models (`optimized_models/core2_hd/`, 7 Models)
+### 2.2 Core 2 HD Sub-NPU Models (`optimized_models/core2_hd/`, 8 Models)
 
-Designed for the asymmetric dual-NPU pipeline in [`YCX81/z8-extended`](https://github.com/YCX81/z8-extended) (`C 4.71`), running on EXPEED 7 NeuPro-S Core 2 Slot 36 (`pcs <= 16`, `0` wraps, 5-gate `0-LSB` verified):
+Designed for the asymmetric dual-NPU pipeline in [`YCX81/z8-extended`](https://github.com/YCX81/z8-extended) (`C 4.71`), running on EXPEED 7 NeuPro-S Core 2 Slot 36 (`pcs <= 16`, `0` wraps, 5-gate `0-LSB` verified). `BIRDEXAM.BIN` runs through Slot 35 and belongs to `modules/bird-af`.
 
 | Domain | Model | Path | Card Name (`A:\FWEXT\`) | Input / Format | Size | Highlights & Verification |
 |---|---|---|---|---|---:|---|
 | **Birds HD** | **BIRD_C2 v5** | `optimized_models/core2_hd/BIRD_C2_V5_BC2U.BIN` | `BIRD_C2.BIN` | `384×256` (`BC2U`) | `3,049,408 B` | **Silicon-Verified** production Bird Core 2 verifier & adaptive-crop detector (paired with `RADAR1` / `V4`) |
 | **Birds HD** | **BIRD_C2 v6** | `optimized_models/core2_hd/BIRD_C2_V6_BC2U.BIN` | `BIRD_C2.BIN` | `384×256` (`BC2U`) | `3,049,408 B` | **Silicon-Verified** (`15.5 ms` / `27.9 FPS`, `NegClean 85.1/85.0%`, 5-gate `0-LSB`) |
 | **Birds HD** | **BIRD_V4L_576 v1** | `optimized_models/core2_hd/BIRD_V4L_576_V1.BIN` | `BIRD_C2.BIN` | `576×384` (`BC2U`) | `1,150,528 B` | **Silicon-Verified** lightweight `1.10 MiB` `576×384` Bird HD (`27.6 ms` / `22.9 FPS`, top live GT-Eye `25.7% / 26.0%`) |
+| **Birds HD** | **BIRDEXAM** | `optimized_models/core2_hd/BIRDEXAM.BIN` | `BIRDEXAM.BIN` | `384×256` (`BC2U`, 6 parts) | `1,455,408 B` | Examiner of `bird-af`, runs through Slot 35: looks closely at each find of `BIRDFIND.BIN` and gives body, head and eyes |
 | **People HD** | **FACE_C2 384 v2** | `optimized_models/core2_hd/FACE_C2_384_V2.BIN` | `FACE_C2.BIN` | `384×256` (`BC2U`) | `3,049,408 B` | Degradation-hardened Photo & Video People/Face Zoom Core 2 (`99.4%` Idle / `98.3%` AF-ON clean on `3,345` negatives, 5-gate `0-LSB`) |
 | **Auto HD** | **M1U384** | `optimized_models/core2_hd/M1U384.BIN` | `M1U384.BIN` | `384×256` (`M1U3`, 56ch) | `3,063,424 B` | Unified multi-subject Auto-Area Sub-NPU (`30ch` Animal + `26ch` Vehicle/Airplane) |
 | **Auto HD** | **M1U480 v3** | `optimized_models/core2_hd/M1U480_V3.BIN` | `M1U480.BIN` | `480×320` (`M1U3`, 56ch) | `3,459,264 B` | High-res `480×320` 56ch Auto-Area HD Sub-NPU (`30 Hz` active pipeline in `C 4.71`, 5-gate `0-LSB`) |
@@ -190,6 +194,7 @@ Copy the chosen binary to `A:\FWEXT\` on the CFexpress/SD card using its exact F
 | `PCNNP744.BIN` | `optimized_models/ipu/PCNNP744_V4.BIN` *(or `V5_1` / `V3_CAL` / `V3` / `V2`)* | Primary Bird IPU0 detector (Balanced default) |
 | `PCNNP74R.BIN` | `optimized_models/ipu/PCNNP744_RADAR1.BIN` | Dual-NPU Bird Radar IPU0 detector (selectable in menu, BA2-safe `TRUNK1`) |
 | `BIRD_C2.BIN` | `optimized_models/core2_hd/BIRD_C2_V5_BC2U.BIN` *(or `BIRD_C2_V6_BC2U.BIN` / `BIRD_V4L_576_V1.BIN`)* | Core 2 Slot 36 Bird HD Verifier & Adaptive Crop |
+| `BIRDFIND.BIN` + `BIRDEXAM.BIN` | `optimized_models/ipu/BIRDFIND.BIN` + `optimized_models/core2_hd/BIRDEXAM.BIN` | The pair of `modules/bird-af`; always copy both |
 | `FACE_C2.BIN` | `optimized_models/core2_hd/FACE_C2_384_V2.BIN` | Core 2 Slot 36 Photo & Video People/Face Zoom |
 | `M1U480.BIN` | `optimized_models/core2_hd/M1U480_V3.BIN` | Core 2 Slot 36 Auto-Area 480 HD Sub-NPU |
 | `BODYNP.BIN` | `optimized_models/arm64/BODYMDL_V1_COMPACT89K.BIN` | Slot-3-resident ARM64 INT8 Torso Re-ID |
