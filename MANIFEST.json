@@ -442,6 +442,18 @@
       "card_name": "PCNNP744.BIN"
     },
     {
+      "path": "optimized_models/ipu/BIRDFIND.BIN",
+      "group": "optimized_ipu",
+      "model_id": "BIRDFIND (finder of bird-af)",
+      "task": "Bird Detection for modules/bird-af of z8-extended: searches the whole picture in place of the stock 744; goes with BIRDEXAM.BIN",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1543790,
+      "sha256": "cd2a44c3965b6a6f5eca720b28194cf28fa92a8b2339193443a6a7964de100de",
+      "card_name": "BIRDFIND.BIN"
+    },
+    {
       "path": "optimized_models/core2_hd/BIRD_C2_V5_BC2U.BIN",
       "group": "new_core2_hd",
       "model_id": "BIRD_C2 v5 (384x256 BC2U)",
@@ -476,6 +488,18 @@
       "bytes": 1150528,
       "sha256": "692b5f40e7d01e2cd87a3fc267f2896d56e1cd66eab8fc87a026614f3e45792e",
       "card_name": "BIRD_C2.BIN"
+    },
+    {
+      "path": "optimized_models/core2_hd/BIRDEXAM.BIN",
+      "group": "new_core2_hd",
+      "model_id": "BIRDEXAM (examiner of bird-af, BC2U, 6 parts)",
+      "task": "Close look at each find of BIRDFIND.BIN for modules/bird-af of z8-extended: bird or not, body, head and eyes",
+      "engine": "EXPEED 7 NeuPro-S (Core 2 Slot 35)",
+      "input": "384x256 Crop",
+      "precision": "INT16",
+      "bytes": 1455408,
+      "sha256": "52ee1a036913483bfb2e076f8e11887a65ef9761c4cc5e7d7e791c8972e6b23f",
+      "card_name": "BIRDEXAM.BIN"
     },
     {
       "path": "optimized_models/core2_hd/FACE_C2_384_V2.BIN",
