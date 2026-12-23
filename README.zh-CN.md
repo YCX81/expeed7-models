@@ -194,7 +194,7 @@ expeed7-models/
 | `PCNNP744.BIN` | `optimized_models/ipu/PCNNP744_V4.BIN` *(或 `V5_1` / `V3_CAL` / `V3` / `V2`)* | 鸟类主路 IPU0 检测器（均衡默认档） |
 | `PCNNP74R.BIN` | `optimized_models/ipu/PCNNP744_RADAR1.BIN` | 双 NPU 鸟类雷达主路检测器（菜单可选，BA2 安全版 `TRUNK1`） |
 | `BIRD_C2.BIN` | `optimized_models/core2_hd/BIRD_C2_V5_BC2U.BIN` *(或 `BIRD_C2_V6_BC2U.BIN` / `BIRD_V4L_576_V1.BIN`)* | Core 2 Slot 36 鸟类高清复核与自适应裁切 |
-| `BIRDFIND.BIN` + `BIRDEXAM.BIN` | `optimized_models/ipu/BIRDFIND.BIN` + `optimized_models/core2_hd/BIRDEXAM.BIN` | `modules/bird-af` 的一对网络，须同时放置 |
+| `BIRDFIND.BIN` + `BIRDEXAM.BIN` | `optimized_models/ipu/BIRDFIND.BIN` + `optimized_models/core2_hd/BIRDEXAM.BIN` | `modules/bird-af` 的 CRC 成对网络——需要包含 `modules/bird-af` 的 `z8-extended` 固件版本（`feat/bird-af` / 后续版本），且两文件须同时拷入（旧版固件会安全忽略） |
 | `FACE_C2.BIN` | `optimized_models/core2_hd/FACE_C2_384_V2.BIN` | Core 2 Slot 36 照片与视频人物高清变焦 |
 | `M1U480.BIN` | `optimized_models/core2_hd/M1U480_V3.BIN` | Core 2 Slot 36 自动主体 480 高清副 NPU |
 | `BODYNP.BIN` | `optimized_models/arm64/BODYMDL_V1_COMPACT89K.BIN` | Slot 3 常驻 ARM64 INT8 躯干 Re-ID |
@@ -220,7 +220,7 @@ expeed7-models/
 
 ### 按机身阈值校准的档位（`*_CAL.BIN`，4 个文件）
 
-在上述 18 个核心模型之外通过 PR #3 与 PR #4 额外贡献的 4 个备选文件（分别基于 `PCNNP744_V3.BIN`、`PCNNP750.BIN` 与早于 `V2` 的 `QDATA_*` v1 衍生）。每个文件都是对应模型的副本，仅按尺度平移了输出层的“存在性”偏置，使分数与机身在检测器之后施加的固定分数阈值对齐（鸟类模式待机 800 / AF 激活 600–400；Auto/车辆模式下未匹配目标 950；动物模式 900/800）。未重新训练，文件大小与延迟不变。下表数字均为离线测量，见 [`measurement/`](measurement/README.md)；尚未在相机上实测。
+在上述 38 个核心模型之外通过 PR #3 与 PR #4 额外贡献的 4 个备选文件（分别基于 `PCNNP744_V3.BIN`、`PCNNP750.BIN` 与早于 `V2` 的 `QDATA_*` v1 衍生）。每个文件都是对应模型的副本，仅按尺度平移了输出层的“存在性”偏置，使分数与机身在检测器之后施加的固定分数阈值对齐（鸟类模式待机 800 / AF 激活 600–400；Auto/车辆模式下未匹配目标 950；动物模式 900/800）。未重新训练，文件大小与延迟不变。下表数字均为离线测量，见 [`measurement/`](measurement/README.md)；尚未在相机上实测。
 
 | 文件 | 来源 | 改动 | 检出率 / 空画面无误报率（正常光照） | 同上（欠曝 3 档） |
 |---|---|---|---|---|
@@ -462,7 +462,7 @@ shasum -a 256 -c SHA256SUMS.txt
 
 ## 六、开源协议与使用边界
 
-本仓库中所有由 `YCX81` 原创训练、蒸馏、量化与整理的模型权重（`optimized_models/`）、评测数据与对比图（`benchmarks/`）、实测记录（`measurement/`）及文档，统一采用 **知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（`CC BY-NC-SA 4.0`）**，并附带明确的 **商业拍摄产出豁免条款**：
+本仓库中所有由 `YCX81` 及仓库贡献者原创训练、蒸馏、量化与整理的模型权重（`optimized_models/`）、评测数据与对比图（`benchmarks/`）、实测记录（`measurement/`）及文档，统一采用 **知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（`CC BY-NC-SA 4.0`）**，并附带明确的 **商业拍摄产出豁免条款**：
 
 - **允许**：个人及商业摄影师/视频创作者可免费将本仓库模型装入相机用于日常与商业接单拍摄；使用本模型拍摄并交付/出售的照片、视频与音频作品不受协议限制，亦无需署名（详见 [EXCEPTIONS.md](EXCEPTIONS.md)）。
 - **禁止**：未经书面许可，严禁直接售卖、付费分发、打包进收费固件/存储卡套装、提供收费刷机/安装服务，或将模型权重本身集成至商业产品或服务中。

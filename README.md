@@ -12,7 +12,7 @@ A standalone repository of **EXPEED 7 baseline subject-detection weights**, **op
   - `PCNNP744_V3` reduces non-bird false positives by **14.5×** (`59.0% → 94.5%` zero-FP clean frames);
   - `PCNNP754` improves low-light airplane mAP by **+21.8 pp** and cockpit AP from `0.513 → 0.649`;
   - `QDATA_VEH_V2` + `QDATA_ANI_V2` boost **Auto-mode end-to-end airplane lock rate** across 497 unseen aircraft frames from `38.8%` (Stock) → `54.9%` (v1) → **`71.8%` (v2)** — and **13.8× over Stock / 2.24× over v1** on distant `<64px` banked sky jets (`4.0% → 24.5% → 55.0%`) by combining FGVC-Aircraft + `PCNNP754` Nose/Cockpit distillation with **7.75× lower small-jet-as-bird hijack** in `QDATA_ANI_V2` (`62 → 8` bird FP boxes) and **0 INT16 wrap-arounds** (`6,973 → 0`).
-- **18 New High-Resolution Refiners, Core 2 HD Sub-NPU Detectors & Re-ID Models (42 Optimized Models Total)**:
+- **20 New High-Resolution Refiners, Core 2 HD Sub-NPU Detectors & Re-ID Models (42 Optimized Models Total)**:
   - **IPU Bird Search & Large-NPU Fleet**: Adds **`PCNNP744_RADAR1.BIN`** (surgical BA2-safe calibration of **`PCNNP744_TRUNK1.BIN`** — `0` danger logits across `113.2M` FP16 head logits / `9,749` frames, `0-diff` hardware parity, `235/355` small-bird Top-1, `50/103` tiny `12–32px` Top-1, `0` dead-branch solo false eyes), **`PCNNP744_V5_1.BIN`** (hard-negative refined `v5.1`), **`PCNNP744_V5_384.BIN`** (HD-KD), and cold-boot `3.57 MiB` **`PCNNP744_LARGE_V4.BIN` / `PCNNP744_LARGE_V5_384.BIN`**.
   - **Core 2 Slot 36 HD Sub-NPU Fleet (`optimized_models/core2_hd/`)**: Adds **`BIRD_C2_V5_BC2U.BIN`**, **`BIRD_C2_V6_BC2U.BIN`** (`15.5 ms` / `27.9 FPS` silicon-verified), **`BIRD_V4L_576_V1.BIN`** (`1.10 MiB`, `576×384` lightweight HD), **`FACE_C2_384_V2.BIN`** (Photo + Video People Zoom HD, `99.4% / 98.3%` clean on `3,345` negatives), **`M1U384.BIN`**, **`M1U480_V3.BIN`** (`480×320` 56ch Auto-Area HD), and **`V4L_AUTO_576_V1.BIN`** (`1.10 MiB`, `576×384` Auto HD) — all strictly `pcs <= 16` with `0` INT16 wrap-arounds.
   - **`BIRDNP.BIN` (`96×64`) & `BIRDNP_V2.BIN` (`96×96`)**: Sub-pixel bird eye refiner + twig hard-negative filter (`495 µs` NPU / `< 1.0 ms` total for v1), reducing small-bird median eye error from `6.50 px` to **`2.40 px`** (2.71× drop) and raising `744 v3` non-bird clean frames to **`96.0%`**; `v2` upgrades to a dual-scale `96×96` zero-template architecture (`736/736` channels strictly `pcs <= 16`, `0` INT16 wrap-arounds).
@@ -194,7 +194,7 @@ Copy the chosen binary to `A:\FWEXT\` on the CFexpress/SD card using its exact F
 | `PCNNP744.BIN` | `optimized_models/ipu/PCNNP744_V4.BIN` *(or `V5_1` / `V3_CAL` / `V3` / `V2`)* | Primary Bird IPU0 detector (Balanced default) |
 | `PCNNP74R.BIN` | `optimized_models/ipu/PCNNP744_RADAR1.BIN` | Dual-NPU Bird Radar IPU0 detector (selectable in menu, BA2-safe `TRUNK1`) |
 | `BIRD_C2.BIN` | `optimized_models/core2_hd/BIRD_C2_V5_BC2U.BIN` *(or `BIRD_C2_V6_BC2U.BIN` / `BIRD_V4L_576_V1.BIN`)* | Core 2 Slot 36 Bird HD Verifier & Adaptive Crop |
-| `BIRDFIND.BIN` + `BIRDEXAM.BIN` | `optimized_models/ipu/BIRDFIND.BIN` + `optimized_models/core2_hd/BIRDEXAM.BIN` | The pair of `modules/bird-af`; always copy both |
+| `BIRDFIND.BIN` + `BIRDEXAM.BIN` | `optimized_models/ipu/BIRDFIND.BIN` + `optimized_models/core2_hd/BIRDEXAM.BIN` | CRC-paired pair for `modules/bird-af` — requires a `z8-extended` firmware build with `modules/bird-af` (`feat/bird-af` / upcoming release) and both files must be copied together (older releases ignore them harmlessly) |
 | `FACE_C2.BIN` | `optimized_models/core2_hd/FACE_C2_384_V2.BIN` | Core 2 Slot 36 Photo & Video People/Face Zoom |
 | `M1U480.BIN` | `optimized_models/core2_hd/M1U480_V3.BIN` | Core 2 Slot 36 Auto-Area 480 HD Sub-NPU |
 | `BODYNP.BIN` | `optimized_models/arm64/BODYMDL_V1_COMPACT89K.BIN` | Slot-3-resident ARM64 INT8 Torso Re-ID |
@@ -220,7 +220,7 @@ Copy the chosen binary to `A:\FWEXT\` on the CFexpress/SD card using its exact F
 
 ### Host-Threshold Calibrated Profiles (`*_CAL.BIN`, 4 files)
 
-Four alternative files contributed via PR #3 and PR #4 in addition to the 18 core models above (derived from `PCNNP744_V3.BIN`, `PCNNP750.BIN`, and `QDATA_*` v1, prior to `PCNNP744_V4` and `QDATA_*_V2`). Each is a copy of the corresponding model with only its output "presence" biases shifted per box size so that its scores sit against the fixed score thresholds the camera body applies after the detector (800 idle / 600–400 AF-active in Birds mode; 950 for unmatched subjects in Auto/Vehicle modes; 900/800 in Animal mode). No retraining, same size, same latency. All numbers in the table below are offline, from [`measurement/`](measurement/README.md); none has been tested on a camera yet.
+Four alternative files contributed via PR #3 and PR #4 in addition to the 38 core models above (derived from `PCNNP744_V3.BIN`, `PCNNP750.BIN`, and `QDATA_*` v1, prior to `PCNNP744_V4` and `QDATA_*_V2`). Each is a copy of the corresponding model with only its output "presence" biases shifted per box size so that its scores sit against the fixed score thresholds the camera body applies after the detector (800 idle / 600–400 AF-active in Birds mode; 950 for unmatched subjects in Auto/Vehicle modes; 900/800 in Animal mode). No retraining, same size, same latency. All numbers in the table below are offline, from [`measurement/`](measurement/README.md); none has been tested on a camera yet.
 
 | File | Derived from | Change | Found / empty frames clean, good light | Same, 3 stops under |
 |---|---|---|---|---|
@@ -462,7 +462,7 @@ shasum -a 256 -c SHA256SUMS.txt
 
 ## 6. License & Usage Terms
 
-All original model weights (`optimized_models/`), benchmark data/charts (`benchmarks/`), measurement records (`measurement/`), and documentation (`Copyright (c) 2026 YCX81`) are licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`CC BY-NC-SA 4.0`)** with an explicit **Commercial Photography & Video Production Exception**:
+All original model weights (`optimized_models/`), benchmark data/charts (`benchmarks/`), measurement records (`measurement/`), and documentation (`Copyright (c) 2026 YCX81 and repository contributors`) are licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`CC BY-NC-SA 4.0`)** with an explicit **Commercial Photography & Video Production Exception**:
 
 - **Allowed**: Personal and commercial photographers/filmmakers may freely load and use these models on their cameras to shoot, deliver, and sell photos, video, and audio (captured media output is completely unrestricted — see [EXCEPTIONS.md](EXCEPTIONS.md)).
 - **Not allowed**: Selling, paywalling, commercially redistributing, bundling into paid firmware/card kits, or offering paid flashing/installation services using these model files without separate written permission.

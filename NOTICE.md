@@ -4,10 +4,10 @@
 
 ## License & Mandatory Attribution (`CC BY-NC-SA 4.0` + Photography Exception)
 
-Unless explicitly excluded below, all original model weights, benchmark data, visual comparisons, manifests, and documentation in this repository (`Copyright (c) 2026 YCX81`) are licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`CC BY-NC-SA 4.0`)**, subject to the additional commercial photography and video production permission in [EXCEPTIONS.md](EXCEPTIONS.md). See [LICENSE](LICENSE) for the unmodified license text.
+Unless explicitly excluded below, all original model weights, benchmark data, visual comparisons, manifests, and documentation in this repository (`Copyright (c) 2026 YCX81 and repository contributors`) are licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`CC BY-NC-SA 4.0`)**, subject to the additional commercial photography and video production permission in [EXCEPTIONS.md](EXCEPTIONS.md). See [LICENSE](LICENSE) for the unmodified license text.
 
 ### Covered Original Material
-- `optimized_models/` — all 40 newly trained, distilled, calibrated, and quantized EXPEED 7 IPU, NeuPro-S, Core 2 HD, and ARM64 NEON model weights authored by `YCX81`;
+- `optimized_models/` — all 42 newly trained, distilled, calibrated, and quantized EXPEED 7 IPU, NeuPro-S, Core 2 HD, and ARM64 NEON model weights authored by `YCX81` and repository contributors;
 - `benchmarks/` and `measurement/` — benchmark JSON reports, comparison charts, visual grids, and silicon measurement records;
 - `MANIFEST.json`, `SHA256SUMS.txt`, `README.md`, and `README.zh-CN.md`.
 
@@ -20,5 +20,5 @@ Any redistribution, mirror, firmware/model pack, or derivative work (including f
 
 ## Third-Party & Baseline Exclusions
 
-- **`e7_weights/` (Baseline Reference Weights)**: The 7 EXPEED 7 baseline reference files under `e7_weights/` are third-party reference baselines retained solely for reproducible stock-vs-optimized benchmarking. They are **not authored by `YCX81`** and are **excluded** from the `CC BY-NC-SA 4.0` grant in [LICENSE](LICENSE) and the additional permission in [EXCEPTIONS.md](EXCEPTIONS.md). No rights to Nikon firmware, weights, or proprietary assets are granted by this repository.
+- **`e7_weights/` (Baseline Reference Weights)**: The 7 EXPEED 7 baseline reference files under `e7_weights/` are third-party reference baselines retained solely for reproducible stock-vs-optimized benchmarking. They are **not authored by `YCX81` or repository contributors** and are **excluded** from the `CC BY-NC-SA 4.0` grant in [LICENSE](LICENSE) and the additional permission in [EXCEPTIONS.md](EXCEPTIONS.md). No rights to Nikon firmware, weights, or proprietary assets are granted by this repository.
 - **Trademarks**: `Nikon`, `EXPEED`, `Z8`, `Z9`, and `NeuPro` are trademarks of their respective owners and are used strictly to identify hardware/interoperability targets.
