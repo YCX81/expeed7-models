@@ -1,0 +1,20 @@
+{
+  "target": "z50ii-c103",
+  "subject": "loader.z8m1",
+  "layout": "pcnnp754-v1",
+  "revision": "v4.2.1",
+  "runtime": "Z50II two-pass loader",
+  "slot": "—",
+  "media": "—",
+  "features": {},
+  "results": {
+    "offline": "pass",
+    "simulation": "pass",
+    "bad_input_clean": "pass",
+    "exclusive_gate": "partial",
+    "removal": "partial"
+  },
+  "source": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8247350411",
+  "en": "Loader tests only (740/744/754). Invalid input stops before writing. A partial write isolates the slot until reload or cold boot. Hardware pending.",
+  "zh": "仅为 740/744/754 加载器测试。校验失败不写入，部分写入后隔离，需成功重载或冷启恢复。实机待测。"
+}

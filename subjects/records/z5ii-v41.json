@@ -1,0 +1,16 @@
+{
+  "target": "z5ii-c120",
+  "subject": "ye602a.furrykon",
+  "layout": "pcnnp754-v1",
+  "revision": "V4.1",
+  "runtime": "FurryKON exporter",
+  "slot": "—",
+  "media": "—",
+  "features": {},
+  "results": {
+    "offline": "pass"
+  },
+  "source": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8246810808",
+  "en": "Weights checked offline. The Z5II contributor also reports a delayed cold HUD redraw without identifying the exact weight revision.",
+  "zh": "权重离线核对通过。Z5II 另有冷启图标延迟报告，未明确对应权重版本。"
+}

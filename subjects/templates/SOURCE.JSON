@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "revision": "",
+  "weights": {
+    "author": "",
+    "source": "",
+    "license": "",
+    "changes": "",
+    "weights_sha256": "",
+    "weights_crc32": ""
+  },
+  "config": {
+    "author": "",
+    "source": "",
+    "license": "",
+    "changes": "",
+    "subject_json_sha256": "",
+    "focus_json_sha256": ""
+  },
+  "icon": {
+    "author": "",
+    "source": "",
+    "license": "",
+    "changes": "",
+    "icon_png_sha256": ""
+  }
+}

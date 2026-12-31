@@ -1,0 +1,23 @@
+{
+  "target": "z6iii-c201",
+  "subject": "ye602a.furrykon",
+  "layout": "pcnnp754-v1",
+  "revision": "V4.1",
+  "runtime": "Z6III community port",
+  "slot": "—",
+  "media": "—",
+  "features": {
+    "bh02d": "present"
+  },
+  "results": {
+    "cold_attach": "pass",
+    "load_rollback": "partial",
+    "occlusion": "pass",
+    "manual_eye": "pass",
+    "cold_detection": "pass",
+    "cold_hud": "partial"
+  },
+  "source": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8249023046",
+  "en": "Cold attach and eye tests reported. HUD needs a redraw. A four-hour recording does not establish field AF or rollback.",
+  "zh": "报告已完成冷启挂载和基础双眼与遮挡验证。图标仍需重绘。四小时连录不能证明实拍合焦或回退。"
+}

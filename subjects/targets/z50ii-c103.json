@@ -1,0 +1,33 @@
+{
+  "camera": "Z50II",
+  "firmware": "C1.03",
+  "runtime": "Two-pass loader",
+  "status": "report",
+  "directory": null,
+  "slots": null,
+  "layouts": {
+    "pcnnp740-v1": {
+      "max_body_bytes": 1165636,
+      "capabilities": []
+    },
+    "pcnnp744-v1": {
+      "max_body_bytes": 1543726,
+      "capabilities": []
+    },
+    "pcnnp754-v1": {
+      "max_body_bytes": 1540550,
+      "capabilities": []
+    }
+  },
+  "storage": "card",
+  "loading": "two-pass-in-place",
+  "recovery": "cold-boot",
+  "icon_encoding": "source",
+  "dsp_slots": [
+    36,
+    37
+  ],
+  "arena_bytes": null,
+  "io_buffer_bytes": 16384,
+  "evidence": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8247350411"
+}

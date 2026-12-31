@@ -1,0 +1,38 @@
+{
+  "camera": "Z8",
+  "firmware": "C3.11",
+  "runtime": "ZSP2 prototype",
+  "status": "lab",
+  "directory": "FWEXT/SUBJECT",
+  "slots": 8,
+  "layouts": {
+    "pcnnp700-v1": {
+      "max_body_bytes": 1300972,
+      "capabilities": []
+    },
+    "pcnnp740-v1": {
+      "max_body_bytes": 1165636,
+      "capabilities": []
+    },
+    "pcnnp744-v1": {
+      "max_body_bytes": 1543726,
+      "capabilities": []
+    },
+    "pcnnp750-v1": {
+      "max_body_bytes": 1130110,
+      "capabilities": []
+    },
+    "pcnnp754-v1": {
+      "max_body_bytes": 1540550,
+      "capabilities": []
+    }
+  },
+  "storage": "card+optional-internal",
+  "loading": "staged",
+  "recovery": "unknown",
+  "icon_encoding": "source",
+  "dsp_slots": null,
+  "arena_bytes": null,
+  "io_buffer_bytes": null,
+  "evidence": "https://github.com/YCX81/z8-extended/issues/13#issuecomment-8093077140"
+}

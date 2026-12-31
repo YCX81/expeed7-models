@@ -4,6 +4,10 @@
 
 A standalone repository of **EXPEED 7 baseline subject-detection weights**, **optimized drop-in and newly trained high-resolution models**, and **held-out benchmark data and charts**.
 
+[Community subject library](subjects/README.md) · [Camera compatibility](subjects/MATRIX.md) · [Submit a subject](subjects/CONTRIBUTING.md)
+
+The first SDK preview supports offline validation and experimental ZSP2 staging. Check the matrix for evidence by camera and firmware.
+
 ## Key Highlights
 
 - **Zero-Latency Full-Suite Detector Upgrades**: Covers all 5 primary EXPEED 7 IPU subject detectors (People `700`, Animal `740`, Bird `744 v2 / v3 / v4`, Vehicle `750`, Airplane `754`) plus both NeuPro-S Auto-mode detectors (Animal `QDATA_ANI / v2`, Vehicle `QDATA_VEH / v2`) with **`0.0 ms` latency overhead**.

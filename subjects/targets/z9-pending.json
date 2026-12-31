@@ -1,0 +1,17 @@
+{
+  "camera": "Z9",
+  "firmware": "pending",
+  "runtime": "pending",
+  "status": "report",
+  "directory": null,
+  "slots": null,
+  "layouts": {},
+  "storage": "unknown",
+  "loading": "unknown",
+  "recovery": "unknown",
+  "icon_encoding": "source",
+  "dsp_slots": null,
+  "arena_bytes": null,
+  "io_buffer_bytes": null,
+  "evidence": "https://github.com/YCX81/expeed7-models/issues/7"
+}

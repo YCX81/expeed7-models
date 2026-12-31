@@ -1,0 +1,9 @@
+{
+  "schema": 2,
+  "id": "ye602a.furrykon",
+  "template": "pcnnp754-v1",
+  "name": {"en": "FurryKON", "zh-CN": "兽装", "zh-TW": "獸裝", "ja": "ケモノ"},
+  "parts": {"body": "body_alt", "head": "head", "eye_left": "eye_left"},
+  "minimum_capabilities": ["bh02d", "min_eye_px_2", "rank_sidecar"],
+  "enhanced_capabilities": ["coproc_top32", "dynamic_roi", "hud_icon"]
+}

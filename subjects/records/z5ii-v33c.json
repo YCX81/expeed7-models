@@ -1,0 +1,17 @@
+{
+  "target": "z5ii-c120",
+  "subject": "ye602a.furrykon",
+  "layout": "pcnnp754-v1",
+  "revision": "V3.3C",
+  "runtime": "Z5II FurryKON",
+  "slot": "—",
+  "media": "—",
+  "features": {},
+  "results": {
+    "offline": "pass",
+    "field_tracking": "pass"
+  },
+  "source": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8246810808",
+  "en": "Author reports real-world tracking on C1.20. The source submission and the camera loader are separate.",
+  "zh": "作者报告 C1.20 已实拍追焦。投稿数据与机身加载器分开验证。"
+}

@@ -1,0 +1,16 @@
+{
+  "target": "z6iii-c201",
+  "subject": "ye602a.furrykon",
+  "layout": "pcnnp754-v1",
+  "revision": "V3.3C",
+  "runtime": "Z6III community port",
+  "slot": "—",
+  "media": "—",
+  "features": {},
+  "results": {
+    "field_tracking": "pass"
+  },
+  "source": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8249023046",
+  "en": "Contributor reports field tracking with V3.3C. No inference about other versions.",
+  "zh": "贡献者报告 V3.3C 已实拍追焦。此记录只对应该版本。"
+}

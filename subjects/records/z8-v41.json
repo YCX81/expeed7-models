@@ -1,0 +1,18 @@
+{
+  "target": "z8-c311",
+  "subject": "ye602a.furrykon",
+  "layout": "pcnnp754-v1",
+  "revision": "V4.1",
+  "runtime": "Host reader + RFC adapter",
+  "slot": "—",
+  "media": "—",
+  "features": {
+    "rank_sidecar": "absent"
+  },
+  "results": {
+    "offline": "pass"
+  },
+  "source": "https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/tests/test_subject_pack_export.py",
+  "en": "Offline ZSP2 export and readback only. The isolated ZSP2 has no RANK sidecar.",
+  "zh": "仅离线导出并回读 ZSP2。单文件没有安装 RANK 标定。"
+}

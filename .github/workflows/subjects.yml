@@ -1,0 +1,35 @@
+name: Subject SDK
+on:
+  pull_request:
+    paths:
+      - 'subjects/**'
+      - 'e7_weights/ipu/**'
+      - 'optimized_models/ipu/**'
+      - '.github/workflows/subjects.yml'
+  push:
+    paths:
+      - 'subjects/**'
+      - 'e7_weights/ipu/**'
+      - 'optimized_models/ipu/**'
+      - '.github/workflows/subjects.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 -m pip install -r subjects/requirements.txt
+      - run: sh subjects/tests/run.sh
