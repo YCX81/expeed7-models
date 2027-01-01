@@ -13,10 +13,10 @@
   },
   "storage": "card",
   "loading": "staged",
-  "recovery": "unknown",
-  "icon_encoding": "source",
+  "recovery": "cold-boot",
+  "icon_encoding": "rgba",
   "dsp_slots": null,
   "arena_bytes": null,
   "io_buffer_bytes": null,
-  "evidence": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8250250573"
+  "evidence": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8252085203"
 }

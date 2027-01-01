@@ -17,6 +17,10 @@ python3 subjects/catalog.py check
 python3 subjects/catalog.py build --out candidate author.subject
 ```
 
+External exporters can run `hashes <folder>` before creating [`SOURCE.JSON`](templates/SOURCE.JSON). The command prints digests without writing files. Complete the source file before running `check`, `build` or `export`.
+
+For packs with `RANK.JSON`, find the subject ID, layout and `rank_curves.sha256` in [`templates/rank-pairs.json`](templates/rank-pairs.json). Match `weights.weights_crc32` to `parameter_crc` and `weights.weights_sha256` to `sha256` in the same weight entry.
+
 For an existing compatible Z8M1 container, add `--model path/to/model.bin` to init. Only the parameters are extracted, after verifying the container, template and immutable graph. Supply a matching raw FP16 stream directly if available.
 
 | File | Submission requirement |
@@ -36,6 +40,10 @@ Include additional permissions when they apply. Check rights separately for each
 - **Data PR**. Describe training data provenance, test split, failure modes and the differences from the previous revision. For 744 evaluations report both Idle (800/801) and AF-ON (600/400) negative clean-frame rates, including sample counts. Include the check output. Keep V3.3C and the V4.1 update in separate PRs.
 - **Strategy PR**. Follow the [strategy checklist](strategies/). Code is built into a trusted project separately.
 - **Target or test PR**. Copy a [profile](targets/) and a [record](records/), set the firmware and runtime, and link public evidence. Specify the card slot, medium, model revision, loading method, memory budget, isolation and recovery. Leave untested fields unknown. For delayed HUD redraw, report detection and icon refresh independently. Submit redacted summaries only.
+
+When reusing an existing `RANK.JSON` with new weights, append the new pair to the matching `weights` array in [`templates/rank-pairs.json`](templates/rank-pairs.json) in the same PR if it is missing. Keep previous entries and link evidence for the new pairing. Submit changed curves for separate review.
+
+Use `recovery` for the loader mechanism. Record `load_rollback` only for the revision and runtime actually tested. A cold-boot recovery path alone leaves that test unverified.
 
 Regenerate both language versions after editing records or targets.
 

@@ -6,27 +6,30 @@ Generated from target profiles and individual reports. A dash means unverified. 
 
 ## SDK export
 
-| Target | Camera | Firmware | Runtime | Output | Recovery |
-|---|---|---|---|---|---|
-| [z50ii-c103](targets/z50ii-c103.json) | Z50II | C1.03 | Two-pass loader | Report only | cold-boot |
-| [z5ii-c120](targets/z5ii-c120.json) | Z5II | C1.20 | FurryKON card loader | Report only | unknown |
-| [z6iii-c201](targets/z6iii-c201.json) | Z6III | C2.01 | Community card loader | Report only | unknown |
-| [z8-c311](targets/z8-c311.json) | Z8 | C3.11 | ZSP2 prototype | Lab only | unknown |
-| [z9-pending](targets/z9-pending.json) | Z9 | pending | pending | Report only | unknown |
+Recovery describes the loader mechanism. See Load + rollback below for tests on each revision.
+
+| Target | Camera | Firmware | Runtime | Output | Recovery | Evidence |
+|---|---|---|---|---|---|---|
+| [z50ii-c103](targets/z50ii-c103.json) | Z50II | C1.03 | Two-pass loader | Report only | cold-boot | [Source](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8247350411) |
+| [z5ii-c120](targets/z5ii-c120.json) | Z5II | C1.20 | FurryKON card loader | Report only | cold-boot | [Source](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8252085203) |
+| [z6iii-c201](targets/z6iii-c201.json) | Z6III | C2.01 | Community card loader | Report only | cold-boot | [Source](https://github.com/YCX81/expeed7-models/pull/9#discussion_r5108475539) |
+| [z8-c311](targets/z8-c311.json) | Z8 | C3.11 | ZSP2 prototype | Lab only | unknown | [Source](https://github.com/YCX81/z8-extended/issues/13#issuecomment-8093077140) |
+| [z9-pending](targets/z9-pending.json) | Z9 | pending | pending | Report only | unknown | [Source](https://github.com/YCX81/expeed7-models/issues/7) |
 
 ## Evidence by revision
 
 Feature tiers describe the declared AF stack only. Open each row for its original scope. Field results never transfer between versions.
 
-| ID | Target | Subject · layout | Revision | Features | Offline | Simulation | Load + rollback | Field AF |
-|---|---|---|---|---|---|---|---|---|
-| [1](records/z50ii-loader.json) | z50ii-c103 | loader.z8m1 · pcnnp754-v1 | v4.2.1 | — | Pass | Pass | — | — |
-| [2](records/z5ii-v33c.json) | z5ii-c120 | ye602a.furrykon · pcnnp754-v1 | V3.3C | — | Pass | — | — | Pass |
-| [3](records/z5ii-v41.json) | z5ii-c120 | ye602a.furrykon · pcnnp754-v1 | V4.1 | — | Pass | — | — | — |
-| [4](records/z6iii-v33c.json) | z6iii-c201 | ye602a.furrykon · pcnnp754-v1 | V3.3C | — | — | — | — | Pass |
-| [5](records/z6iii-v41.json) | z6iii-c201 | ye602a.furrykon · pcnnp754-v1 | V4.1 | — | — | — | Partial | — |
-| [6](records/z8-v33c.json) | z8-c311 | ye602a.furrykon · pcnnp754-v1 | V3.3C | Load-only / Degraded | Pass | — | — | — |
-| [7](records/z8-v41.json) | z8-c311 | ye602a.furrykon · pcnnp754-v1 | V4.1 | Load-only / Degraded | Pass | — | — | — |
+| ID | Target | Subject · layout | Revision | Runtime | Features | Offline | Simulation | Load + rollback | Field AF |
+|---|---|---|---|---|---|---|---|---|---|
+| [1](records/z50ii-loader.json) | z50ii-c103 | loader.z8m1 · pcnnp754-v1 | v4.2.1 | Z50II two-pass loader | — | Pass | Pass | — | — |
+| [2](records/z5ii-v33c.json) | z5ii-c120 | ye602a.furrykon · pcnnp754-v1 | V3.3C | Z5II FurryKON | — | Pass | — | — | Pass |
+| [3](records/z5ii-v41-osd.json) | z5ii-c120 | ye602a.furrykon · pcnnp754-v1 | V4.1 | Konestra-Z5II v0.6.0 RC3 | — | — | — | — | — |
+| [4](records/z5ii-v41.json) | z5ii-c120 | ye602a.furrykon · pcnnp754-v1 | V4.1 | FurryKON exporter | — | Pass | — | — | — |
+| [5](records/z6iii-v33c.json) | z6iii-c201 | ye602a.furrykon · pcnnp754-v1 | V3.3C | Z6III community port | — | — | — | — | Pass |
+| [6](records/z6iii-v41.json) | z6iii-c201 | ye602a.furrykon · pcnnp754-v1 | V4.1 | Z6III community port | — | — | — | Partial | — |
+| [7](records/z8-v33c.json) | z8-c311 | ye602a.furrykon · pcnnp754-v1 | V3.3C | Host reader + RFC adapter | Load-only / Degraded | Pass | — | — | — |
+| [8](records/z8-v41.json) | z8-c311 | ye602a.furrykon · pcnnp754-v1 | V4.1 | Host reader + RFC adapter | Load-only / Degraded | Pass | — | — | — |
 
 Only rows with reported details are shown below. Feature flags describe the specific runtime above.
 
@@ -34,29 +37,31 @@ Only rows with reported details are shown below. Feature flags describe the spec
 
 | ID | BH-02d | 2 px | RANK | Top-32 | ROI | HUD |
 |---|---|---|---|---|---|---|
-| 5 | Yes | — | — | — | — | — |
-| 6 | — | — | No | — | — | — |
+| 6 | Yes | — | — | — | — | — |
 | 7 | — | — | No | — | — | — |
+| 8 | — | — | No | — | — | — |
 
 ## Switching and media
 
 | ID | Slot · card | Hot | Cold | Bad input clean | Exclusive gate | Removal | Format |
 |---|---|---|---|---|---|---|---|
 | 1 | — · — | — | — | Pass | Partial | Partial | — |
-| 5 | — · — | — | Pass | — | — | — | — |
+| 6 | — · — | — | Pass | — | — | — | — |
 
 ## Eye tracking and display
 
 | ID | Manual eyes | Occlusion | Cold AF | Menu | Hot HUD | Cold HUD |
 |---|---|---|---|---|---|---|
-| 5 | Pass | Pass | Pass | — | — | Partial |
+| 3 | — | — | — | — | — | Partial |
+| 6 | Pass | Pass | Pass | — | — | Partial |
 
 ## What was tested
 
-1. [Z50II two-pass loader](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8247350411) · Loader tests only (740/744/754). Invalid input stops before writing. A partial write isolates the slot until reload or cold boot. Hardware pending.
+1. [Z50II two-pass loader](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8259442347) · 740/744/754 loader tests reject invalid input before writing and isolate partial writes until reload or cold boot. On camera, the loader started and the exclusive gate rejected an unknown busy state (−19, zero DRAM writes). Weight writes and field AF are pending.
 2. [Z5II FurryKON](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8246810808) · Author reports real-world tracking on C1.20. The source submission and the camera loader are separate.
-3. [FurryKON exporter](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8246810808) · Weights checked offline. The Z5II contributor also reports a delayed cold HUD redraw without identifying the exact weight revision.
-4. [Z6III community port](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8249023046) · Contributor reports field tracking with V3.3C. No inference about other versions.
-5. [Z6III community port](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8249023046) · Cold attach and eye tests reported. HUD needs a redraw. A four-hour recording does not establish field AF or rollback.
-6. [Host reader + RFC adapter](https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/tests/test_subject_pack_export.py) · Offline ZSP2 export and readback only. The isolated ZSP2 has no RANK sidecar.
+3. [Konestra-Z5II v0.6.0 RC3](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8252085203) · With V4.1 in S01, the contributor traced the delayed cold-boot HUD icon to the host OSD cache refresh. Field AF remains untested in this report.
+4. [FurryKON exporter](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8246810808) · V4.1 weights checked offline. See the separate Konestra record for the cold-boot HUD test.
+5. [Z6III community port](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8249023046) · Contributor reports field tracking with V3.3C. No inference about other versions.
+6. [Z6III community port](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8249023046) · Cold attach and eye tests reported. HUD needs a redraw. A four-hour recording does not establish field AF or rollback.
 7. [Host reader + RFC adapter](https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/tests/test_subject_pack_export.py) · Offline ZSP2 export and readback only. The isolated ZSP2 has no RANK sidecar.
+8. [Host reader + RFC adapter](https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/tests/test_subject_pack_export.py) · Offline ZSP2 export and readback only. The isolated ZSP2 has no RANK sidecar.

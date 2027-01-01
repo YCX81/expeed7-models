@@ -268,6 +268,51 @@ class Catalog(unittest.TestCase):
                 (ROOT / file).read_text(encoding="utf8"), matrix.render(self.ts, rows, zh)
             )
 
+    def test_hashes_before_source(self):
+        source = self.p / "SOURCE.JSON"
+        original = source.read_bytes()
+        expected = validate(self.p, hashes_only=True)
+        source.unlink()
+        (self.p / "S01.ZSP").write_bytes(zsp.compile_pack(self.p))
+        with patch("sys.argv", ["catalog.py", "hashes", str(self.p)]), patch(
+            "sys.stdout", new_callable=io.StringIO
+        ) as output:
+            catalog.main()
+        self.assertEqual(json.loads(output.getvalue()), expected)
+        self.assertFalse(source.exists())
+        source.write_bytes(original)
+        self.assertEqual(validate(self.p, external=True, hashes_only=True), expected)
+
+    def test_hashes_still_checks_assets(self):
+        (self.p / "SOURCE.JSON").unlink()
+        icon = self.p / "ICON.PNG"
+        icon.rename(self.root / "ICON.PNG")
+        with self.assertRaisesRegex(ValueError, r"missing \['ICON.PNG'\]"):
+            validate(self.p, hashes_only=True)
+        (self.root / "ICON.PNG").rename(icon)
+        (self.p / "extra.txt").write_text("unexpected")
+        with self.assertRaisesRegex(ValueError, r"unexpected \['extra.txt'\]"):
+            validate(self.p, hashes_only=True)
+
+    def test_missing_source_blocks_submission(self):
+        (self.p / "SOURCE.JSON").unlink()
+        with self.assertRaisesRegex(ValueError, "missing .*SOURCE.JSON"):
+            catalog.catalog(self.packs)
+        for action in ("check", "build", "export"):
+            argv = ["catalog.py", action, "--pack", str(self.p)]
+            if action != "check":
+                argv += ["--out", str(self.out)]
+            if action == "export":
+                argv += ["--target", "z8-c311"]
+            with self.subTest(action=action), patch("sys.argv", argv), patch(
+                "sys.stdout", new_callable=io.StringIO
+            ), patch("sys.stderr", new_callable=io.StringIO) as err:
+                with self.assertRaises(SystemExit) as exited:
+                    catalog.main()
+                self.assertEqual(exited.exception.code, 2)
+                self.assertIn("missing ['SOURCE.JSON']", err.getvalue())
+                self.assertFalse(self.out.exists())
+
     def test_new_submission(self):
         p = self.root / "new"
         catalog.init(

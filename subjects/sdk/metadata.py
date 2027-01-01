@@ -225,9 +225,10 @@ def rules():
 def validate(folder, external=False, hashes_only=False):
     files = directory(folder)
     allowed = REQUIRED | OPTIONAL | ({"S01.ZSP"} if external else set())
+    required = REQUIRED - {"SOURCE.JSON"} if hashes_only else REQUIRED
     require(
-        REQUIRED <= files <= allowed,
-        f"{folder.name}: missing {sorted(REQUIRED-files)}, " f"unexpected {sorted(files-allowed)}",
+        required <= files <= allowed,
+        f"{folder.name}: missing {sorted(required - files)}, unexpected {sorted(files - allowed)}",
     )
     for name in files - {"icons"}:
         limit = {

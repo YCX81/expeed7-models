@@ -1,0 +1,16 @@
+{
+  "target": "z5ii-c120",
+  "subject": "ye602a.furrykon",
+  "layout": "pcnnp754-v1",
+  "revision": "V4.1",
+  "runtime": "Konestra-Z5II v0.6.0 RC3",
+  "slot": "—",
+  "media": "—",
+  "features": {},
+  "results": {
+    "cold_hud": "partial"
+  },
+  "source": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8252085203",
+  "en": "With V4.1 in S01, the contributor traced the delayed cold-boot HUD icon to the host OSD cache refresh. Field AF remains untested in this report.",
+  "zh": "S01 使用 V4.1。贡献者将冷启图标延迟定位到宿主 OSD 缓存刷新。本次报告未验证实拍追焦。"
+}

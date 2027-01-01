@@ -120,11 +120,16 @@ def render(targets, rows, zh=False):
         ),
         "",
         tr("## SDK export", "## SDK 导出范围"),
+        "",
+        tr(
+            "Recovery describes the loader mechanism. See Load + rollback below for tests on each revision.",
+            "恢复方式描述加载器的设计。各版本的实测结果见下表的“加载与回退”列。",
+        ),
     ]
     table(
         tr(
-            ["Target", "Camera", "Firmware", "Runtime", "Output", "Recovery"],
-            ["机型配置", "机身", "固件", "运行环境", "输出", "恢复方式"],
+            ["Target", "Camera", "Firmware", "Runtime", "Output", "Recovery", "Evidence"],
+            ["机型配置", "机身", "固件", "运行环境", "输出", "恢复方式", "证据"],
         ),
         (
             [
@@ -138,6 +143,7 @@ def render(targets, rows, zh=False):
                     if zh
                     else t["recovery"]
                 ),
+                f"[{tr('Source', '来源')}]({t['evidence']})",
             ]
             for key, t in sorted(targets.items())
         ),
@@ -168,13 +174,14 @@ def render(targets, rows, zh=False):
                 "Target",
                 "Subject · layout",
                 "Revision",
+                "Runtime",
                 "Features",
                 "Offline",
                 "Simulation",
                 "Load + rollback",
                 "Field AF",
             ],
-            ["编号", "机型", "主体 · 布局", "版本", "功能覆盖", "离线", "仿真", "加载与回退", "实拍追焦"],
+            ["编号", "机型", "主体 · 布局", "版本", "运行环境", "功能覆盖", "离线", "仿真", "加载与回退", "实拍追焦"],
         ),
         (
             [
@@ -182,6 +189,7 @@ def render(targets, rows, zh=False):
                 r["target"],
                 r["subject"] + " · " + r["layout"],
                 r["revision"],
+                r["runtime"],
                 level(r),
                 *checks(r, STAGES),
             ]

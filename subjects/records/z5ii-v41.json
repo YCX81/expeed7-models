@@ -11,6 +11,6 @@
     "offline": "pass"
   },
   "source": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8246810808",
-  "en": "Weights checked offline. The Z5II contributor also reports a delayed cold HUD redraw without identifying the exact weight revision.",
-  "zh": "权重离线核对通过。Z5II 另有冷启图标延迟报告，未明确对应权重版本。"
+  "en": "V4.1 weights checked offline. See the separate Konestra record for the cold-boot HUD test.",
+  "zh": "V4.1 权重离线核对通过。冷启图标测试单独记录在 Konestra 条目中。"
 }

@@ -25,6 +25,8 @@ Start from [a report](../targets/z50ii-c103.json) or [the lab profile](../target
 
 Set storage to card, card+optional-internal or unknown. A writable internal copy is never a trusted recovery source. The two-pass-in-place loader is a separate low-memory experiment. A failed second read can require isolation and cold boot. No lab export is allowed for that path. A staged Port finishes file I/O before closing submissions.
 
+Set `recovery` to the loader's documented fallback. Use `cold-boot` if a cold start restores stock weights, even when a menu action can also restore them. Use `runtime` for a documented runtime-only path and `unknown` without evidence. Report `load_rollback` independently for each tested revision and runtime. Mark it `pass` only when both loading and rollback were verified. A startup check or a rejected write alone leaves that result untested.
+
 Each [result](../records/z6iii-v41.json) is scoped to one camera profile, runtime, revision, layout, card slot and media type. Mark features present, absent or unknown. FurryKON 754 requires bh02d, min_eye_px_2 and rank_sidecar for Usable. Full Parity adds coproc_top32, dynamic_roi and hud_icon. Known missing prerequisites give Load-only / Degraded. Missing evidence stays unverified. Field tracking is a separate result.
 
 Use pass, partial, fail, untested or na for tests. The supported keys are listed in [matrix.py](../sdk/matrix.py). `bad_input_clean` covers a rejection before any write. Describe partial writes and cold recovery separately. Link results to a reproducible public source. Do not count long recordings or icon changes as eye-focus evidence.
