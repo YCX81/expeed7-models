@@ -29,8 +29,10 @@
 | [5](records/z6iii-v33c.json) | z6iii-c201 | ye602a.furrykon · pcnnp754-v1 | V3.3C | Z6III community port | — | — | — | — | 通过 |
 | [6](records/z6iii-v41.json) | z6iii-c201 | ye602a.furrykon · pcnnp754-v1 | V4.1 | Z6III community port | — | — | — | 部分 | — |
 | [7](records/z8-v33c-prototype.json) | z8-c311 | ye602a.furrykon.v33c.zsp2 · pcnnp754-v1 | V3.3C | ZSP2 prototype · QEMU 11.1.1 | — | — | 通过 | — | — |
-| [8](records/z8-v33c.json) | z8-c311 | ye602a.furrykon · pcnnp754-v1 | V3.3C | Host reader + RFC adapter | Load-only / Degraded | 通过 | — | — | — |
-| [9](records/z8-v41.json) | z8-c311 | ye602a.furrykon · pcnnp754-v1 | V4.1 | Host reader + RFC adapter | Load-only / Degraded | 通过 | — | — | — |
+| [8](records/z8-v33c-qemu.json) | z8-c311 | ye602a.furrykon · pcnnp754-v1 | V3.3C | ZSP2 prototype · QEMU 11.1.1 | Load-only / Degraded | — | 通过 | — | — |
+| [9](records/z8-v33c.json) | z8-c311 | ye602a.furrykon · pcnnp754-v1 | V3.3C | Host reader + RFC adapter | Load-only / Degraded | 通过 | — | — | — |
+| [10](records/z8-v41-qemu.json) | z8-c311 | ye602a.furrykon · pcnnp754-v1 | V4.1 | ZSP2 prototype · QEMU 11.1.1 | Load-only / Degraded | — | 通过 | — | — |
+| [11](records/z8-v41.json) | z8-c311 | ye602a.furrykon · pcnnp754-v1 | V4.1 | Host reader + RFC adapter | Load-only / Degraded | 通过 | — | — | — |
 
 以下分表仅显示有细项记录的行。功能按上表中的具体运行环境记录。
 
@@ -41,6 +43,8 @@
 | 6 | 有 | — | — | — | — | — |
 | 8 | — | — | 无 | — | — | — |
 | 9 | — | — | 无 | — | — | — |
+| 10 | — | — | 无 | — | — | — |
+| 11 | — | — | 无 | — | — | — |
 
 ## 切换与介质
 
@@ -48,6 +52,8 @@
 |---|---|---|---|---|---|---|---|
 | 1 | — · — | — | — | 通过 | 部分 | 部分 | — |
 | 6 | — · — | — | 通过 | — | — | — | — |
+| 8 | — · Virtual card | — | 通过 | — | — | — | — |
+| 10 | — · Virtual card | — | 通过 | — | — | — | — |
 
 ## 眼部追踪与显示
 
@@ -55,6 +61,8 @@
 |---|---|---|---|---|---|---|
 | 3 | — | — | — | — | — | 部分 |
 | 6 | 通过 | 通过 | 通过 | — | — | 部分 |
+| 8 | — | — | — | 通过 | — | — |
+| 10 | — | — | — | 通过 | — | — |
 
 ## 证据与边界
 
@@ -65,5 +73,7 @@
 5. [Z6III community port](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8249023046) · 贡献者报告 V3.3C 已实拍追焦。此记录只对应该版本。
 6. [Z6III community port](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8249023046) · 报告已完成冷启挂载和基础双眼与遮挡验证。图标仍需重绘。四小时连录不能证明实拍合焦或回退。
 7. [ZSP2 prototype · QEMU 11.1.1](https://github.com/YCX81/z8-extended/issues/13#issuecomment-8093077140) · 原型加载旧版 V3.3C 包后，选回“飞机”恢复原厂模型。旧包与当前 V3.3C 导出的权重相同，主体 ID 和包头不同。仿真结论仅适用于旧包。
-8. [Host reader + RFC adapter](https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/tests/test_subject_pack_export.py) · 仅离线导出并回读 ZSP2。单文件没有安装 RANK 标定。
+8. [ZSP2 prototype · QEMU 11.1.1](https://github.com/YCX81/expeed7-models/blob/4e1e784b81032da00bc84b8261336be518164df0/subjects/evidence/z8-c311-furrykon.md) · 稳定 ID 6fd05601，包头 CRC 265242eb。照片菜单载入、恢复原厂、冷启重选通过。取消选择或换版后冷启均未误载。
 9. [Host reader + RFC adapter](https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/tests/test_subject_pack_export.py) · 仅离线导出并回读 ZSP2。单文件没有安装 RANK 标定。
+10. [ZSP2 prototype · QEMU 11.1.1](https://github.com/YCX81/expeed7-models/blob/4e1e784b81032da00bc84b8261336be518164df0/subjects/evidence/z8-c311-furrykon.md) · 稳定 ID 6fd05601，包头 CRC 8e806a22。照片菜单载入、恢复原厂、冷启重选通过。取消选择或换版后冷启均未误载。
+11. [Host reader + RFC adapter](https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/tests/test_subject_pack_export.py) · 仅离线导出并回读 ZSP2。单文件没有安装 RANK 标定。

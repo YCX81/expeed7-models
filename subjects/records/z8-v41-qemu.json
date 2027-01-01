@@ -1,0 +1,20 @@
+{
+  "target": "z8-c311",
+  "subject": "ye602a.furrykon",
+  "layout": "pcnnp754-v1",
+  "revision": "V4.1",
+  "runtime": "ZSP2 prototype · QEMU 11.1.1",
+  "slot": "—",
+  "media": "Virtual card",
+  "features": {
+    "rank_sidecar": "absent"
+  },
+  "results": {
+    "simulation": "pass",
+    "menu": "pass",
+    "cold_attach": "pass"
+  },
+  "source": "https://github.com/YCX81/expeed7-models/blob/4e1e784b81032da00bc84b8261336be518164df0/subjects/evidence/z8-c311-furrykon.md",
+  "en": "Stable ID 6fd05601, header CRC 8e806a22. Photo menu load, stock restore and cold resume passed. Cancellation and a change of revision both kept the pack inactive.",
+  "zh": "稳定 ID 6fd05601，包头 CRC 8e806a22。照片菜单载入、恢复原厂、冷启重选通过。取消选择或换版后冷启均未误载。"
+}
