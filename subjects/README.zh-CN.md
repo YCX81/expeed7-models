@@ -38,4 +38,6 @@ python3 subjects/catalog.py export --target z8-c311 --allow-degraded --pack "$PA
 
 若上游附带 `S01.ZSP`，SDK 会逐字节比对。原生图标和声明式标定仍随投稿保留，输出到独立的 `review/`。ZSP2 v2 的字节格式不变。工具不会安装 RANK 或 AF 代码。仅记录证据的机型无法导出卡目录。详见[验证边界](MATRIX.zh-CN.md)。
 
+Z8 C3.11 原型切回“飞机”时，在运行中从 ROM 恢复原厂模型。冷启动可能重新应用卡上记忆的选择。[机内存储实验](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8246932465)只说明可选的资源来源。ZSP2 v2 从卡读取，机内可写副本不作为原厂恢复源。
+
 主机工具与 C 头文件按各自的 [GPL-3.0-only](sdk/GPL-3.0-only.txt) 声明使用。资产授权见[仓库声明](../NOTICE.md)及各项投稿的来源记录。

@@ -38,4 +38,6 @@ python3 subjects/catalog.py export --target z8-c311 --allow-degraded --pack "$PA
 
 The exporter compares a supplied `S01.ZSP` byte for byte. Keep the four native icons and declarative calibration in the submission. They appear separately under `review/` and never extend the ZSP2 v2 file. The SDK does not install RANK or AF code. No report-only target can export a card tree. See [verification limits](MATRIX.md).
 
+On the Z8 C3.11 prototype, selecting Airplane restores the stock model from ROM at runtime. A cold start may reapply a saved card selection. The [internal storage experiment](https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8246932465) covers an optional resource source. ZSP2 v2 loads from the card. Writable internal copies never serve as the stock recovery source.
+
 Host code and C headers carry their own [GPL-3.0-only](sdk/GPL-3.0-only.txt) notices. See [asset attribution](../NOTICE.md) and the source records for each submission.

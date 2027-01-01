@@ -29,7 +29,7 @@
   },
   "storage": "card+optional-internal",
   "loading": "staged",
-  "recovery": "unknown",
+  "recovery": "runtime",
   "icon_encoding": "source",
   "dsp_slots": null,
   "arena_bytes": null,

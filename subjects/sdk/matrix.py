@@ -122,8 +122,8 @@ def render(targets, rows, zh=False):
         tr("## SDK export", "## SDK 导出范围"),
         "",
         tr(
-            "Recovery describes the loader mechanism. See Load + rollback below for tests on each revision.",
-            "恢复方式描述加载器的设计。各版本的实测结果见下表的“加载与回退”列。",
+            "Recovery describes the loader mechanism. On-camera load + rollback records hardware tests for each revision.",
+            "恢复方式描述加载器的设计。各版本的“实机加载与回退”只记录机身测试，模拟器结果单列。",
         ),
     ]
     table(
@@ -178,10 +178,10 @@ def render(targets, rows, zh=False):
                 "Features",
                 "Offline",
                 "Simulation",
-                "Load + rollback",
+                "On-camera load + rollback",
                 "Field AF",
             ],
-            ["编号", "机型", "主体 · 布局", "版本", "运行环境", "功能覆盖", "离线", "仿真", "加载与回退", "实拍追焦"],
+            ["编号", "机型", "主体 · 布局", "版本", "运行环境", "功能覆盖", "离线", "仿真", "实机加载与回退", "实拍追焦"],
         ),
         (
             [
