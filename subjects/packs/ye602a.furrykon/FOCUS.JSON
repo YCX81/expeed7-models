@@ -1,0 +1,8 @@
+{
+  "scene": "vehicle",
+  "style": "standard",
+  "sticky": true,
+  "coast": true,
+  "stabilize": true,
+  "depth": true
+}
