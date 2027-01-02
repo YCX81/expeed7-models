@@ -1,0 +1,22 @@
+{
+  "camera": "Z5II",
+  "firmware": "C1.20",
+  "runtime": "FurryKON card loader",
+  "status": "report",
+  "directory": null,
+  "slots": null,
+  "layouts": {
+    "pcnnp754-v1": {
+      "max_body_bytes": null,
+      "capabilities": []
+    }
+  },
+  "storage": "card",
+  "loading": "staged",
+  "recovery": "cold-boot",
+  "icon_encoding": "rgba",
+  "dsp_slots": null,
+  "arena_bytes": null,
+  "io_buffer_bytes": null,
+  "evidence": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8252085203"
+}

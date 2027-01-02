@@ -1,0 +1,20 @@
+{
+  "target": "z50ii-c103",
+  "subject": "loader.z8m1",
+  "layout": "pcnnp754-v1",
+  "revision": "v4.2.1",
+  "runtime": "Z50II two-pass loader",
+  "slot": "—",
+  "media": "—",
+  "features": {},
+  "results": {
+    "offline": "pass",
+    "simulation": "pass",
+    "bad_input_clean": "pass",
+    "exclusive_gate": "partial",
+    "removal": "partial"
+  },
+  "source": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8259442347",
+  "en": "740/744/754 loader tests reject invalid input before writing and isolate partial writes until reload or cold boot. On camera, the loader started and the exclusive gate rejected an unknown busy state (−19, zero DRAM writes). Weight writes and field AF are pending.",
+  "zh": "740/744/754 加载器测试中，校验失败不写入，部分写入后隔离至成功重载或冷启。实机已验证加载器启动，独占门控在忙闲状态未知时拒绝写入（返回 -19，DRAM 写入 0 字节）。权重写入和实拍追焦待测。"
+}

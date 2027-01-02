@@ -1,0 +1,16 @@
+{
+  "target": "z8-c311",
+  "subject": "ye602a.furrykon.v33c.zsp2",
+  "layout": "pcnnp754-v1",
+  "revision": "V3.3C",
+  "runtime": "ZSP2 prototype · QEMU 11.1.1",
+  "slot": "—",
+  "media": "Virtual card",
+  "features": {},
+  "results": {
+    "simulation": "pass"
+  },
+  "source": "https://github.com/YCX81/z8-extended/issues/13#issuecomment-8093077140",
+  "en": "The prototype loaded the earlier V3.3C pack and restored the stock model when Airplane was selected. Its weights match the current V3.3C export, but its ID and header differ. This simulation covers only the earlier pack.",
+  "zh": "原型加载旧版 V3.3C 包后，选回“飞机”恢复原厂模型。旧包与当前 V3.3C 导出的权重相同，主体 ID 和包头不同。仿真结论仅适用于旧包。"
+}

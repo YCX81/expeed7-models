@@ -1,0 +1,16 @@
+{
+  "target": "z5ii-c120",
+  "subject": "ye602a.furrykon",
+  "layout": "pcnnp754-v1",
+  "revision": "V4.1",
+  "runtime": "FurryKON exporter",
+  "slot": "—",
+  "media": "—",
+  "features": {},
+  "results": {
+    "offline": "pass"
+  },
+  "source": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8246810808",
+  "en": "V4.1 weights checked offline. See the separate Konestra record for the cold-boot HUD test.",
+  "zh": "V4.1 权重离线核对通过。冷启图标测试单独记录在 Konestra 条目中。"
+}

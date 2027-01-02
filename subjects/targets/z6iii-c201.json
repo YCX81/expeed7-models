@@ -1,0 +1,22 @@
+{
+  "camera": "Z6III",
+  "firmware": "C2.01",
+  "runtime": "Community card loader",
+  "status": "report",
+  "directory": null,
+  "slots": null,
+  "layouts": {
+    "pcnnp754-v1": {
+      "max_body_bytes": null,
+      "capabilities": []
+    }
+  },
+  "storage": "card",
+  "loading": "staged",
+  "recovery": "cold-boot",
+  "icon_encoding": "gray8",
+  "dsp_slots": null,
+  "arena_bytes": null,
+  "io_buffer_bytes": 32768,
+  "evidence": "https://github.com/YCX81/expeed7-models/pull/9#discussion_r5108475539"
+}

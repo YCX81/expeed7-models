@@ -1,0 +1,14 @@
+{
+  "pairings": [
+    {
+      "id": "ye602a.furrykon",
+      "template": "pcnnp754-v1",
+      "evidence": "https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/tests/test_subject_pack_export.py",
+      "rank_sha256": "364788fbe86fc7e02cc0408900295df8ea394f2b50c76e83d344d8a5d636a9f9",
+      "weights": [
+        {"parameter_crc": "0ecc1cda", "sha256": "6a2587432dae0c773636a6505bc91e03975f4e125231402e2068735d997d1aa7"},
+        {"parameter_crc": "59fe7bc6", "sha256": "cc1b0fdcd1cd10a3fc4b6c898e2c60855a80dd42bf35f87b205e9b6defdeb0ba"}
+      ]
+    }
+  ]
+}
