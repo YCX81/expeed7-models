@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "revision": "V3.3C",
+  "revision": "V4.1",
   "weights": {
     "author": "ye602a (FurryKON)",
-    "source": "https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/model/weights/furrykon_754_v3_3c_weights_fp16.npz",
+    "source": "https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/model/weights/furrykon_754_v4_1_weights_fp16.npz",
     "commit": "e403232fb39aba075ba1ff0dc53ca0814b46c22c",
     "license": "CC-BY-NC-SA-4.0",
     "additional_permission": "https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/EXCEPTIONS.md",
     "changes": "Repacked in pcnnp754-v1 physical order (1,506,336 B; 77,592 B zero extra slots; 0 subnormals)",
-    "npz_sha256": "9969f802b70f797db61fadf1aaa467da5b5659d868c6a740b9f3590dbd2846ba",
-    "weights_sha256": "6a2587432dae0c773636a6505bc91e03975f4e125231402e2068735d997d1aa7",
-    "weights_crc32": "0ecc1cda"
+    "npz_sha256": "7522e4dc2c767ed17edfb916ff06500e9978de87c27f3e35df58a55c5d0d9bd7",
+    "weights_sha256": "cc1b0fdcd1cd10a3fc4b6c898e2c60855a80dd42bf35f87b205e9b6defdeb0ba",
+    "weights_crc32": "59fe7bc6"
   },
   "rank_curves": {
     "author": "ye602a (FurryKON)",
