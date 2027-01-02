@@ -2,21 +2,37 @@
   "camera": "Z6III",
   "firmware": "C2.01",
   "runtime": "Community card loader",
-  "status": "report",
-  "directory": null,
-  "slots": null,
+  "status": "lab",
+  "directory": "FENESTRA/SUBJECT",
+  "slots": 8,
   "layouts": {
+    "pcnnp700-v1": {
+      "max_body_bytes": 1300972,
+      "capabilities": []
+    },
+    "pcnnp740-v1": {
+      "max_body_bytes": 1165636,
+      "capabilities": []
+    },
+    "pcnnp744-v1": {
+      "max_body_bytes": 1543726,
+      "capabilities": []
+    },
+    "pcnnp750-v1": {
+      "max_body_bytes": 1130110,
+      "capabilities": []
+    },
     "pcnnp754-v1": {
-      "max_body_bytes": null,
+      "max_body_bytes": 1540550,
       "capabilities": []
     }
   },
   "storage": "card",
   "loading": "staged",
-  "recovery": "cold-boot",
+  "recovery": "runtime",
   "icon_encoding": "gray8",
   "dsp_slots": null,
   "arena_bytes": null,
   "io_buffer_bytes": 32768,
-  "evidence": "https://github.com/YCX81/expeed7-models/pull/9#discussion_r5108475539"
+  "evidence": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8304129434"
 }
