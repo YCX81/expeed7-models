@@ -1,0 +1,23 @@
+{
+  "target": "z6iii-c201",
+  "subject": "ye602a.furrykon",
+  "layout": "pcnnp754-v1",
+  "revision": "V4.1",
+  "runtime": "Fenestra Z6III ZSP2 v2 loader",
+  "slot": "S01",
+  "media": "CFexpress",
+  "features": {
+    "bh02d": "present"
+  },
+  "results": {
+    "offline": "pass",
+    "bad_input_clean": "pass",
+    "cold_attach": "pass",
+    "load_rollback": "pass",
+    "cold_detection": "pass",
+    "cold_hud": "pass"
+  },
+  "source": "https://github.com/YCX81/expeed7-models/issues/7#issuecomment-8304129434",
+  "en": "Native ZSP2 v2 loader verified on Z6III C2.01 (pcnnp754-v1): hot/cold load for S01.ZSP (V4.1) and S02.ZSP (custom gray8 PNG), runtime toggle/restore-all, Photo/Video and EVF/LCD switching, and ~0.5 s cold-boot LiveView HUD refresh via 0x40435914(0x022a) to 0x4042d1b8(). Cross-slot rename (S01 to S07) and custom payloads on 700/740/744/750 remain untested.",
+  "zh": "Z6III C2.01 原生 ZSP2 v2 加载器实机通过（pcnnp754-v1）：S01.ZSP（V4.1）与 S02.ZSP（自定义 gray8 PNG）热/冷启、运行时开关与恢复全部原厂、拍照/视频及 EVF/LCD 切换均通过；冷启约 0.5 秒自动刷新 LiveView 图标（0x40435914(0x022a) 至 0x4042d1b8()）。S01 改名 S07 跨槽位与 700/740/744/750 自定义权重推理尚未实测。"
+}
