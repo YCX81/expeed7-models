@@ -1,0 +1,57 @@
+{
+  "schema": 2,
+  "revision": "V3.3C",
+  "weights": {
+    "author": "ye602a (FurryKON)",
+    "source": "https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/model/weights/furrykon_754_v3_3c_weights_fp16.npz",
+    "commit": "e403232fb39aba075ba1ff0dc53ca0814b46c22c",
+    "license": "CC-BY-NC-SA-4.0",
+    "additional_permission": "https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/EXCEPTIONS.md",
+    "changes": "Repacked in pcnnp754-v1 physical order (1,506,336 B; 77,592 B zero extra slots; 0 subnormals)",
+    "npz_sha256": "9969f802b70f797db61fadf1aaa467da5b5659d868c6a740b9f3590dbd2846ba",
+    "weights_sha256": "6a2587432dae0c773636a6505bc91e03975f4e125231402e2068735d997d1aa7",
+    "weights_crc32": "0ecc1cda"
+  },
+  "rank_curves": {
+    "author": "ye602a (FurryKON)",
+    "source": "https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/model/weights/furrykon_754_v3_3c_designB_curves.json",
+    "commit": "e403232fb39aba075ba1ff0dc53ca0814b46c22c",
+    "license": "CC-BY-NC-SA-4.0",
+    "additional_permission": "https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/EXCEPTIONS.md",
+    "sha256": "364788fbe86fc7e02cc0408900295df8ea394f2b50c76e83d344d8a5d636a9f9",
+    "note": "Clean-room declarative curve knots and 3 gates (0 vendor bytes)"
+  },
+  "config": {
+    "author": "ye602a (FurryKON)",
+    "source": "https://github.com/ye602a/FurryKON/tree/e403232fb39aba075ba1ff0dc53ca0814b46c22c",
+    "commit": "e403232fb39aba075ba1ff0dc53ca0814b46c22c",
+    "license": "CC-BY-NC-SA-4.0",
+    "additional_permission": "https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/EXCEPTIONS.md",
+    "subject_json_sha256": "f7ff6c3d813ab4c0dcb5d907e7d7b72e1919f4f1cd419f35cca078fd40b65f7d",
+    "focus_json_sha256": "a52f04f58cb373cb984e893d70c754cb48b7351cb682f43763fb427a9051436f"
+  },
+  "icon": {
+    "author": "ye602a (FurryKON)",
+    "source": "https://github.com/ye602a/FurryKON/tree/e403232fb39aba075ba1ff0dc53ca0814b46c22c/z5ii/assets/icons",
+    "commit": "e403232fb39aba075ba1ff0dc53ca0814b46c22c",
+    "license": "CC-BY-NC-SA-4.0",
+    "additional_permission": "https://github.com/ye602a/FurryKON/blob/e403232fb39aba075ba1ff0dc53ca0814b46c22c/EXCEPTIONS.md",
+    "zsp2_mono_32x32_bitmap_sha256": "3b5e9427ee8694488e6fac2c6b8c2c72cb20c1ff915e8a3d4885c3b9b08d83e5",
+    "icon_png_sha256": "bb3eba6ceeb3b3f524f854a3360eb600428b33e6e7dc198e3ffec30459a35d59",
+    "native_png_sha256": {
+      "menu_72x36.png": "395a956e2ceb115f71e7f89c4e4377abc4e7fccfd9e4350aa1522b70411c0443",
+      "imenu_64x32.png": "f25fb9483898677506144163d668a66e362a17f1a3f5742ae44d0d303e62e0ed",
+      "hud_fill_24x32.png": "83496297bb6acbd1a363b106ab0a54b01e60393418bfb6204065db672a48b835",
+      "hud_outline_28x36.png": "e11b318b6dbbd773ede5f05504248bdee8212ba72629b6ae40d841977bd0ff55"
+    }
+  },
+  "runtime_code": [
+    {
+      "strategy": "bh-02d",
+      "author": "ye602a (FurryKON)",
+      "source": "https://github.com/ye602a/FurryKON/tree/e403232fb39aba075ba1ff0dc53ca0814b46c22c/strategies/bh-02d",
+      "license": "GPL-3.0-only OR CC-BY-NC-SA-4.0",
+      "note": "Optional build-time trusted strategy C source and S1-S9 vectors; never packaged in ZSP2"
+    }
+  ]
+}
